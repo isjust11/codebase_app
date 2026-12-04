@@ -1,17 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:codebase_app/blocs/base_bloc/base_state.dart';
+import 'package:codebase_app/features/auth/presentation/cubit/auth_state.dart';
 import 'package:codebase_app/domain/data/models/user_model.dart';
-import 'package:codebase_app/domain/network/api_constant.dart';
+import 'package:codebase_app/core/network/api_constant.dart';
 import 'package:codebase_app/gen/assets.gen.dart';
 import 'package:codebase_app/gen/i18n/generated_locales/l10n.dart';
-import 'package:codebase_app/res/colors.dart';
-import 'package:codebase_app/res/dimens.dart';
-import 'package:codebase_app/ui/widget/base_loading.dart';
-import 'package:codebase_app/ui/widget/base_network_image.dart';
-import 'package:codebase_app/ui/widget/base_screen.dart';
-import 'package:codebase_app/ui/widget/custom_text_label.dart';
+import 'package:codebase_app/core/theme/colors.dart';
+import 'package:codebase_app/core/theme/dimens.dart';
+import 'package:codebase_app/core/widgets/base_loading.dart';
+import 'package:codebase_app/core/widgets/base_network_image.dart';
+import 'package:codebase_app/core/widgets/base_screen.dart';
+import 'package:codebase_app/core/widgets/custom_text_label.dart';
+import 'package:go_router/go_router.dart';
+import 'package:codebase_app/app/router/app_router.dart';
 import 'package:codebase_app/routes.dart';
 import 'package:codebase_app/blocs/cubit.dart';
 import 'package:codebase_app/services/biometric_auth_service.dart';
@@ -63,16 +65,14 @@ class _SettingScreenState extends State<SettingScreen> {
   void _onLogout() async {
     await context.read<AuthCubit>().doLogout();
     if (!mounted) return;
-    Navigator.of(
-      context,
-    ).pushNamedAndRemoveUntil(Routes.loginScreen, (route) => false);
+    context.go(AppRoutes.login);
   }
 
   @override
   Widget build(BuildContext context) {
     return BaseScreen(
-      stateWidget: CustomLoading<AuthCubit>(
-        loadingState: (state) => state is LoadingState,
+      stateWidget: CustomBlocResult<AuthCubit, AuthState>(
+        loadingState: (state) => state is AuthLoading,
         message: AppLocalizations.current.loading,
         size: AppDimens.SIZE_32,
       ),
@@ -83,13 +83,16 @@ class _SettingScreenState extends State<SettingScreen> {
   }
 
   Widget _buildLayoutSection(BuildContext context) {
-    return BlocBuilder<AuthCubit, BaseState>(
+    return BlocBuilder<AuthCubit, AuthState>(
       bloc: context.read<AuthCubit>(),
       builder: (context, state) {
         UserModel? user;
-        if (state is LoadedState) {
-          user = state.data;
-        }
+        user = switch (state) {
+          AuthProfileLoaded(:final user) => user,
+          AuthProfileUpdated(:final user) => user,
+          AuthAuthenticated(:final auth) => auth.user,
+          _ => null,
+        };
         return SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,

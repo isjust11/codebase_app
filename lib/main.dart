@@ -3,36 +3,38 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:codebase_app/blocs/cubit.dart';
-import 'package:codebase_app/blocs/discovery/discovery_bloc.dart';
-import 'package:codebase_app/domain/repositories/repositories.dart';
+import 'package:codebase_app/app/app.dart';
+import 'package:codebase_app/app/di/injection.dart';
+import 'package:codebase_app/blocs/feedback_cubit.dart';
+import 'package:codebase_app/blocs/fcm_cubit.dart';
+import 'package:codebase_app/blocs/language_cubit.dart';
+import 'package:codebase_app/blocs/media_cubit.dart';
+import 'package:codebase_app/blocs/page_cubit.dart';
+import 'package:codebase_app/blocs/theme_cubit.dart';
+import 'package:codebase_app/blocs/user_interaction_cubit.dart';
 import 'package:codebase_app/domain/repositories/fcm_repository.dart';
-import 'package:codebase_app/ui/app.dart';
-import 'package:codebase_app/utils/shared_preference.dart';
-import 'package:codebase_app/injection_container.dart' as getIt;
+import 'package:codebase_app/domain/repositories/repositories.dart';
+import 'package:codebase_app/features/auth/presentation/cubit/auth_cubit.dart';
+import 'package:codebase_app/modules/content/category/presentation/category_cubit.dart';
+import 'package:codebase_app/core/storage/shared_preference.dart';
 import 'package:codebase_app/services/fcm_service.dart';
 import 'package:codebase_app/firebase_options.dart';
 
-// Global FCMService instance
 late FCMService fcmService;
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await dotenv.load(fileName: '.env');
-  await getIt.init();
+  await configureDependencies();
 
-  // Initialize Firebase
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-
-  // Register background message handler
   FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
 
-  // Initialize FCM Service and store the instance
-  fcmService = FCMService(fcmRepository: getIt.getIt.get<FcmRepository>());
+  fcmService = FCMService(fcmRepository: getIt.get<FcmRepository>());
   await fcmService.initialize();
 
-  String language = await SharedPreferenceUtil.getCurrentLanguage();
-  String theme = await SharedPreferenceUtil.getCurrentTheme();
+  final language = await SharedPreferenceUtil.getCurrentLanguage();
+  final theme = await SharedPreferenceUtil.getCurrentTheme();
 
   runApp(
     MultiBlocProvider(
@@ -40,68 +42,32 @@ void main() async {
         BlocProvider(create: (_) => LanguageCubit(language)),
         BlocProvider(create: (_) => ThemeCubit(theme)),
         BlocProvider(
-          create: (_) =>
-              NewsBloc(newsRepository: getIt.getIt.get<NewsRepository>()),
+          create: (_) => AuthCubit(repository: getIt.get<AuthRepository>()),
         ),
         BlocProvider(
           create: (_) =>
-              AuthCubit(repository: getIt.getIt.get<AuthRepository>()),
+              CategoryCubit(repository: getIt.get<CategoryRepository>()),
+        ),
+        BlocProvider(
+          create: (_) => PageCubit(repository: getIt.get<PageRepository>()),
         ),
         BlocProvider(
           create: (_) =>
-              CategoryCubit(repository: getIt.getIt.get<CategoryRepository>()),
+              FeedbackCubit(repository: getIt.get<FeedbackRepository>()),
         ),
         BlocProvider(
-          create: (_) => FolkMedicineBloc(
-            folkMedicineRepository: getIt.getIt.get<FolkMedicineRepository>(),
-          ),
-        ),
-        BlocProvider(
-          create: (_) =>
-              HerbalBloc(repository: getIt.getIt.get<HerbalRepository>()),
-        ),
-        BlocProvider(
-          create: (_) =>
-              AuthorBloc(repository: getIt.getIt.get<AuthorRepository>()),
-        ),
-        BlocProvider(
-          create: (_) =>
-              PageCubit(repository: getIt.getIt.get<PageRepository>()),
-        ),
-        BlocProvider(
-          create: (_) =>
-              FeedbackCubit(repository: getIt.getIt.get<FeedbackRepository>()),
-        ),
-        BlocProvider(
-          create: (_) =>
-              MediaCubit(repository: getIt.getIt.get<MediaRepository>()),
+          create: (_) => MediaCubit(repository: getIt.get<MediaRepository>()),
         ),
         BlocProvider(
           create: (_) => UserInteractionCubit(
-            repository: getIt.getIt.get<UserInteractionRepository>(),
+            repository: getIt.get<UserInteractionRepository>(),
           ),
         ),
         BlocProvider(
-          create: (_) =>
-              KnowledgeBloc(newsRepository: getIt.getIt.get<NewsRepository>()),
-        ),
-        BlocProvider(
-          create: (_) =>
-              TipBloc(tipRepository: getIt.getIt.get<TipRepository>()),
-        ),
-        BlocProvider(
-          create: (_) => DiscoveryBloc(
-            newsRepository: getIt.getIt.get<NewsRepository>(),
-            categoryRepository: getIt.getIt.get<CategoryRepository>(),
-            herbalRepository: getIt.getIt.get<HerbalRepository>(),
-            authorRepository: getIt.getIt.get<AuthorRepository>(),
-          ),
-        ),
-        BlocProvider(
-          create: (_) => FcmCubit(repository: getIt.getIt.get<FcmRepository>()),
+          create: (_) => FcmCubit(repository: getIt.get<FcmRepository>()),
         ),
       ],
-      child: MyApp(),
+      child: const MyApp(),
     ),
   );
 }

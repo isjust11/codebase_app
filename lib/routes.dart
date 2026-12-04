@@ -1,35 +1,28 @@
 import 'package:flutter/material.dart';
 import 'package:codebase_app/domain/data/models/news_model.dart';
 import 'package:codebase_app/ui/screen/screen.dart';
-import 'package:codebase_app/ui/screen/news/news_detail_screen.dart';
-import 'package:codebase_app/ui/screen/news/news_list_screen.dart';
+import 'package:codebase_app/modules/content/news/presentation/screens/news_detail_screen.dart';
+import 'package:codebase_app/modules/content/news/presentation/screens/news_list_screen.dart';
 import 'package:page_transition/page_transition.dart';
-import 'package:codebase_app/ui/screen/shortcut_page/discovery/discovery_screen.dart';
-import 'package:codebase_app/ui/screen/shortcut_page/knowledge/knowledge_screen.dart';
-import 'package:codebase_app/ui/screen/shortcut_page/discovery/quick_action_screen.dart';
+import 'package:codebase_app/modules/content/discovery/presentation/screens/discovery_screen.dart';
+import 'package:codebase_app/modules/content/knowledge/presentation/screens/knowledge_screen.dart';
+import 'package:codebase_app/modules/content/discovery/presentation/screens/quick_action_screen.dart';
 import 'package:codebase_app/ui/screen/test/fcm_test_screen.dart';
+import 'package:codebase_app/features/home/presentation/main_shell.dart';
+import 'package:codebase_app/features/splash/presentation/splash_screen.dart';
+import 'package:codebase_app/features/auth/presentation/screens/signin_screen.dart';
+import 'package:codebase_app/features/auth/presentation/screens/signup_screen.dart';
+import 'package:codebase_app/features/auth/presentation/screens/forgot_password_screen.dart';
 
-import 'domain/data/models/models.dart';
-
+/// Legacy named routes (modules / settings). Prefer [AppRoutes] + go_router for auth/home.
 class Routes {
   Routes._();
 
-  //screen name
   static const String splashScreen = "/splashScreen";
   static const String loginScreen = "/loginScreen";
   static const String signupScreen = "/signupScreen";
   static const String mainScreen = "/mainScreen";
-  static const String introScreen = "/introScreen";
   static const String settingScreen = "/settingScreen";
-  static const String personalScreen = "/personalScreen";
-  static const String contactUsScreen = "/contactUsScreen";
-  static const String helpGuideScreen = "/helpGuideScreen";
-  static const String privacyScreen = "/privacyScreen";
-  static const String termOfUseScreen = "/termOfUseScreen";
-  static const String productResultScreen = "/productResultScreen";
-  static const String qrScannerScreen = "/qrScannerScreen";
-  static const String fakeProductScreen = "/fakeProductScreen";
-  static const String historyScreen = "/historyScreen";
   static const String newsListScreen = "/newsListScreen";
   static const String newsDetailScreen = "/newsDetailScreen";
   static const String forgotPasswordScreen = "/forgotPasswordScreen";
@@ -44,17 +37,16 @@ class Routes {
   static const String tipListScreen = "/tipListScreen";
   static const String tipDetailScreen = "/tipDetailScreen";
   static const String knowledgeListScreen = "/knowledgeListScreen";
-  static const String knowledgeDetailScreen = "/knowledgeDetailScreen";
   static const String discoveryScreen = "/discoveryScreen";
   static const String quickActionScreen = "/quickActionScreen";
-  //init screen name
+
   static String initScreen() => splashScreen;
 
   static Route<dynamic> generateRoute(RouteSettings settings) {
     switch (settings.name) {
       case mainScreen:
         return PageTransition(
-          child: MainScreen(),
+          child: const MainShell(),
           type: PageTransitionType.rightToLeft,
           duration: const Duration(milliseconds: 350),
           reverseDuration: const Duration(milliseconds: 300),
@@ -65,12 +57,12 @@ class Routes {
           duration: const Duration(milliseconds: 350),
           reverseDuration: const Duration(milliseconds: 300),
           curve: Curves.easeOutCubic,
-          child: SplashScreen(),
+          child: const SplashScreen(),
           type: PageTransitionType.fade,
         );
       case loginScreen:
         return PageTransition(
-          child: SignInScreen(),
+          child: const SignInScreen(),
           type: PageTransitionType.rightToLeft,
           duration: const Duration(milliseconds: 350),
           reverseDuration: const Duration(milliseconds: 300),
@@ -78,7 +70,7 @@ class Routes {
         );
       case signupScreen:
         return PageTransition(
-          child: SignUpScreen(),
+          child: const SignUpScreen(),
           type: PageTransitionType.rightToLeft,
           duration: const Duration(milliseconds: 350),
           reverseDuration: const Duration(milliseconds: 300),
@@ -86,13 +78,13 @@ class Routes {
         );
       case settingScreen:
         return PageTransition(
-          child: SettingScreen(),
+          child: const SettingScreen(),
           type: PageTransitionType.fade,
         );
       case newsListScreen:
         final args = settings.arguments as NewsListScreen?;
         return PageTransition(
-          child: args ?? NewsListScreen(),
+          child: args ?? const NewsListScreen(),
           type: PageTransitionType.fade,
         );
       case newsDetailScreen:
@@ -103,52 +95,52 @@ class Routes {
         );
       case forgotPasswordScreen:
         return PageTransition(
-          child: ForgotPasswordScreen(),
+          child: const ForgotPasswordScreen(),
           type: PageTransitionType.fade,
         );
       case fcmTestScreen:
         return PageTransition(
-          child: FCMTestScreen(),
+          child: const FCMTestScreen(),
           type: PageTransitionType.fade,
         );
       case searchScreen:
         return PageTransition(
-          child: SearchScreen(),
+          child: const SearchScreen(),
           type: PageTransitionType.fade,
         );
       case privacySecurityScreen:
         return PageTransition(
-          child: PrivacySecurityScreen(),
+          child: const PrivacySecurityScreen(),
           type: PageTransitionType.fade,
         );
       case supportCenterScreen:
         return PageTransition(
-          child: SupportCenterScreen(),
+          child: const SupportCenterScreen(),
           type: PageTransitionType.fade,
         );
       case aboutAppScreen:
         return PageTransition(
-          child: AboutAppScreen(),
+          child: const AboutAppScreen(),
           type: PageTransitionType.fade,
         );
       case feedbackScreen:
         return PageTransition(
-          child: FeedbackScreen(),
+          child: const FeedbackScreen(),
           type: PageTransitionType.fade,
         );
       case profileScreen:
         return PageTransition(
-          child: ProfileScreen(),
+          child: const ProfileScreen(),
           type: PageTransitionType.fade,
         );
       case updateProfileScreen:
         return PageTransition(
-          child: UpdateProfileScreen(),
+          child: const UpdateProfileScreen(),
           type: PageTransitionType.fade,
         );
       case tipListScreen:
         return PageTransition(
-          child: TipScreen(),
+          child: const TipScreen(),
           type: PageTransitionType.fade,
         );
       case tipDetailScreen:
@@ -159,12 +151,12 @@ class Routes {
         );
       case knowledgeListScreen:
         return PageTransition(
-          child: KnowledgeScreen(),
+          child: const KnowledgeScreen(),
           type: PageTransitionType.fade,
         );
       case discoveryScreen:
         return PageTransition(
-          child: DiscoveryScreen(),
+          child: const DiscoveryScreen(),
           type: PageTransitionType.fade,
         );
       case quickActionScreen:
@@ -177,7 +169,11 @@ class Routes {
           type: PageTransitionType.fade,
         );
       default:
-        return MaterialPageRoute(builder: (context) => Container());
+        return MaterialPageRoute(
+          builder: (_) => const Scaffold(
+            body: Center(child: Text('Route not found')),
+          ),
+        );
     }
   }
 }

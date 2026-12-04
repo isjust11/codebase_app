@@ -3,8 +3,7 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get_storage/get_storage.dart';
-import 'package:codebase_app/services/api_service.dart';
-import 'package:codebase_app/utils/shared_preference.dart';
+import 'package:codebase_app/core/storage/shared_preference.dart';
 import 'package:codebase_app/domain/repositories/fcm_repository.dart';
 
 /// Background message handler - must be a top-level function
@@ -379,10 +378,8 @@ class FCMService {
 
       await _messaging.subscribeToTopic(topic);
 
-      // Also notify server
-      final apiService = ApiService();
-      apiService.initialize();
-      await apiService.subscribeToTopic(topic);
+      // Also notify server via shared Network client
+      await fcmRepository.subscribeToTopic(topic: topic);
 
       debugPrint('Subscribed to topic: $topic');
     } catch (e) {

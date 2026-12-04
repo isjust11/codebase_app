@@ -1,5 +1,5 @@
 import 'package:codebase_app/domain/data/models/fcm_token_model.dart';
-import 'package:codebase_app/domain/network/network.dart';
+import 'package:codebase_app/core/network/network.dart';
 
 class FcmRemoteDataSource {
   final Network network;

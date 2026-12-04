@@ -1,0 +1,71 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:codebase_app/blocs/cubit.dart';
+import 'package:codebase_app/core/widgets/base_appbar.dart';
+import 'package:codebase_app/core/widgets/base_screen.dart';
+import 'package:codebase_app/blocs/base_bloc/base.dart';
+import 'package:codebase_app/gen/i18n/generated_locales/l10n.dart';
+import 'package:codebase_app/blocs/page_cubit.dart';
+import 'package:flutter_html/flutter_html.dart';
+import 'package:codebase_app/core/utils/html_style_helper.dart';
+import 'package:codebase_app/core/utils/html_content_processor.dart';
+import 'package:codebase_app/core/theme/colors.dart';
+
+class AboutAppScreen extends StatelessWidget {
+  const AboutAppScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    context.read<PageCubit>().getPageBySlug('about-app');
+    return BaseScreen(
+      customAppBar: _buildAppBar(context),
+      title: AppLocalizations.current.aboutApp,
+      colorTitle: AppColors.white,
+      body: _buildBody(context),
+    );
+  }
+
+  BaseAppBar _buildAppBar(BuildContext context) {
+    return BaseAppBar(
+      title: AppLocalizations.current.aboutApp,
+      showBackButton: true,
+      onBackTap: () => Navigator.pop(context),
+      backgroundColor: AppColors.secondaryBrand,
+    );
+  }
+
+  Widget _buildBody(BuildContext context) {
+    return BlocBuilder<PageCubit, BaseState>(
+      bloc: context.read<PageCubit>(),
+      builder: (context, state) {
+        if (state is LoadedState) {
+          final rawContent = state.data.content ?? '';
+
+          // Process HTML content to handle encoded entities and code blocks
+          final processedContent = HtmlContentProcessor.processHtmlContent(
+            rawContent,
+          );
+
+          if (processedContent.isEmpty) {
+            return const Center(
+              child: Text(
+                'Không có nội dung để hiển thị',
+                style: TextStyle(fontSize: 16, color: Colors.grey),
+              ),
+            );
+          }
+
+          return SingleChildScrollView(
+            physics: const ScrollPhysics(),
+            padding: const EdgeInsets.symmetric(horizontal: 8.0),
+            child: Html(
+              data: processedContent,
+              style: HtmlStyleHelper.getNewsContentStyle(),
+            ),
+          );
+        }
+        return const SizedBox.shrink();
+      },
+    );
+  }
+}

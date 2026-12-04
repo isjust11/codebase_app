@@ -1,3 +1,1 @@
-export 'knowledge_bloc.dart';
-export 'knowledge_event.dart';
-export 'knowledge_state.dart';
+export 'package:codebase_app/modules/content/knowledge/presentation/bloc/knowledge.dart';

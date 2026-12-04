@@ -2,17 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:intl/intl.dart';
-import 'package:codebase_app/blocs/base_bloc/base_state.dart';
+import 'package:codebase_app/features/auth/presentation/cubit/auth_state.dart';
 import 'package:codebase_app/blocs/cubit.dart';
 import 'package:codebase_app/domain/data/models/models.dart';
-import 'package:codebase_app/domain/network/api_constant.dart';
+import 'package:codebase_app/core/network/api_constant.dart';
 import 'package:codebase_app/gen/assets.gen.dart';
 import 'package:codebase_app/gen/i18n/generated_locales/l10n.dart';
-import 'package:codebase_app/res/colors.dart';
-import 'package:codebase_app/res/dimens.dart';
+import 'package:codebase_app/core/theme/colors.dart';
+import 'package:codebase_app/core/theme/dimens.dart';
 import 'package:codebase_app/routes.dart';
-import 'package:codebase_app/ui/widget/base_appbar.dart';
-import 'package:codebase_app/ui/widget/widget.dart';
+import 'package:codebase_app/core/widgets/base_appbar.dart';
+import 'package:codebase_app/core/widgets/widget.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -41,10 +41,15 @@ class ProfileScreen extends StatelessWidget {
   }
 
   Widget _buildBody(BuildContext context) {
-    return BlocBuilder<AuthCubit, BaseState>(
+    return BlocBuilder<AuthCubit, AuthState>(
       builder: (context, state) {
-        if (state is LoadedState) {
-          UserModel userModel = state.data;
+        final UserModel? userModel = switch (state) {
+          AuthProfileLoaded(:final user) => user,
+          AuthProfileUpdated(:final user) => user,
+          AuthAuthenticated(:final auth) => auth.user,
+          _ => null,
+        };
+        if (userModel != null) {
           return _buildUserInfo(userModel);
         }
         return const SizedBox.shrink();

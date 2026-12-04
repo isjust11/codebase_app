@@ -3,17 +3,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:codebase_app/blocs/base_bloc/base_state.dart';
+import 'package:codebase_app/features/auth/presentation/cubit/auth_state.dart';
 import 'package:codebase_app/blocs/cubit.dart';
 import 'package:codebase_app/domain/data/models/models.dart';
-import 'package:codebase_app/domain/network/api_constant.dart';
+import 'package:codebase_app/core/network/api_constant.dart';
 import 'package:codebase_app/gen/assets.gen.dart';
 import 'package:codebase_app/gen/i18n/generated_locales/l10n.dart';
-import 'package:codebase_app/res/colors.dart';
-import 'package:codebase_app/res/dimens.dart';
-import 'package:codebase_app/ui/widget/base_appbar.dart';
-import 'package:codebase_app/ui/widget/widget.dart';
-import 'package:codebase_app/utils/common.dart';
+import 'package:codebase_app/core/theme/colors.dart';
+import 'package:codebase_app/core/theme/dimens.dart';
+import 'package:codebase_app/core/widgets/base_appbar.dart';
+import 'package:codebase_app/core/widgets/widget.dart';
+import 'package:codebase_app/core/utils/common.dart';
 
 class UpdateProfileScreen extends StatefulWidget {
   const UpdateProfileScreen({super.key});
@@ -98,12 +98,16 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
         title: AppLocalizations.current.updateProfile,
         backgroundColor: AppColors.baseColor,
       ),
-      messageNotify: CustomSnackBar<AuthCubit>(),
-      body: BlocListener<AuthCubit, BaseState>(
+      messageNotify: const SizedBox.shrink() /* snackbar via AuthFailure listener */,
+      body: BlocListener<AuthCubit, AuthState>(
         listener: (context, state) {
-          if (state is LoadedState) {
-            if (state.data is UserModel) {
-              final userModel = state.data as UserModel;
+          final UserModel? userModel = switch (state) {
+            AuthProfileLoaded(:final user) => user,
+            AuthProfileUpdated(:final user) => user,
+            AuthAuthenticated(:final auth) => auth.user,
+            _ => null,
+          };
+          if (userModel != null) {
               _fullNameController.text = userModel.fullName ?? '';
               _emailController.text = userModel.email ?? '';
               _currentAvatarUrl = userModel.isSocialPlatform
@@ -120,8 +124,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
               setState(() {
                 _isLoading = false;
               });
-            }
-          } else if (state is ErrorState) {
+          } else if (state is AuthFailure) {
             setState(() {
               _isLoading = false;
             });

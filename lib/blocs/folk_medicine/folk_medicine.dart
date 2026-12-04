@@ -1,3 +1,1 @@
-export 'folk_medicine_bloc.dart';
-export 'folk_medicine_event.dart';
-export 'folk_medicine_state.dart'; 
+export 'package:codebase_app/modules/content/folk_medicine/presentation/bloc/folk_medicine.dart';

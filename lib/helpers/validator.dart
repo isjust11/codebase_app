@@ -1,76 +1,56 @@
-// matching various patterns for kinds of data
-import 'package:get/get.dart';
-
+/// Simple field validators (no GetX). Prefer AppLocalizations at call site when possible.
 class Validator {
   Validator();
 
   String? email(String? value) {
-    String pattern = r'^[a-zA-Z0-9.]+@[a-zA-Z0-9]+\.[a-zA-Z]+';
-    RegExp regex = RegExp(pattern);
-    if (!regex.hasMatch(value!)) {
-      return 'validator.email'.tr;
-    } else {
-      return null;
+    final pattern = r'^[a-zA-Z0-9.]+@[a-zA-Z0-9]+\.[a-zA-Z]+';
+    if (!RegExp(pattern).hasMatch(value ?? '')) {
+      return 'Invalid email';
     }
+    return null;
   }
 
   String? password(String? value) {
-    String pattern = r'^.{6,}$';
-    RegExp regex = RegExp(pattern);
-    if (!regex.hasMatch(value!)) {
-      return 'validator.password'.tr;
-    } else {
-      return null;
+    if (!RegExp(r'^.{6,}$').hasMatch(value ?? '')) {
+      return 'Password must be at least 6 characters';
     }
+    return null;
   }
 
   String? name(String? value) {
-    String pattern = r"^[a-zA-Z]+(([',. -][a-zA-Z ])?[a-zA-Z]*)*$";
-    RegExp regex = RegExp(pattern);
-    if (!regex.hasMatch(value!)) {
-      return 'validator.name'.tr;
-    } else {
-      return null;
+    final pattern = r"^[a-zA-Z]+(([',. -][a-zA-Z ])?[a-zA-Z]*)*$";
+    if (!RegExp(pattern).hasMatch(value ?? '')) {
+      return 'Invalid name';
     }
+    return null;
   }
 
   String? username(String? value) {
-    String pattern = r'^[a-zA-Z0-9._@]+$';
-    RegExp regex = RegExp(pattern);
-    if (!regex.hasMatch(value!)) {
-      return 'validator.username'.tr;
-    } else {
-      return null;
+    if (!RegExp(r'^[a-zA-Z0-9._@]+$').hasMatch(value ?? '')) {
+      return 'Invalid username';
     }
+    return null;
   }
 
   String? number(String? value) {
-    String pattern = r'^\D?(\d{3})\D?\D?(\d{3})\D?(\d{4})$';
-    RegExp regex = RegExp(pattern);
-    if (!regex.hasMatch(value!)) {
-      return 'validator.number'.tr;
-    } else {
-      return null;
+    final pattern = r'^\D?(\d{3})\D?\D?(\d{3})\D?(\d{4})$';
+    if (!RegExp(pattern).hasMatch(value ?? '')) {
+      return 'Invalid number';
     }
+    return null;
   }
 
   String? amount(String? value) {
-    String pattern = r'^\d+$';
-    RegExp regex = RegExp(pattern);
-    if (!regex.hasMatch(value!)) {
-      return 'validator.amount'.tr;
-    } else {
-      return null;
+    if (!RegExp(r'^\d+$').hasMatch(value ?? '')) {
+      return 'Invalid amount';
     }
+    return null;
   }
 
   String? notEmpty(String? value) {
-    String pattern = r'^\S+$';
-    RegExp regex = RegExp(pattern);
-    if (!regex.hasMatch(value!)) {
-      return 'validator.notEmpty'.tr;
-    } else {
-      return null;
+    if (!RegExp(r'^\S+$').hasMatch(value ?? '')) {
+      return 'Required';
     }
+    return null;
   }
 }

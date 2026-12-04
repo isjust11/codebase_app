@@ -3,17 +3,17 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:codebase_app/blocs/base_bloc/base_state.dart';
 import 'package:codebase_app/blocs/feedback_cubit.dart';
-import 'package:codebase_app/res/dimens.dart';
-import 'package:codebase_app/ui/widget/base_appbar.dart';
-import 'package:codebase_app/ui/widget/base_screen.dart';
+import 'package:codebase_app/core/theme/dimens.dart';
+import 'package:codebase_app/core/widgets/base_appbar.dart';
+import 'package:codebase_app/core/widgets/base_screen.dart';
 import 'package:codebase_app/gen/i18n/generated_locales/l10n.dart';
-import 'package:codebase_app/res/colors.dart';
+import 'package:codebase_app/core/theme/colors.dart';
 import 'package:codebase_app/domain/data/models/models.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'dart:io';
 
-import 'package:codebase_app/ui/widget/custom_text_label.dart';
+import 'package:codebase_app/core/widgets/custom_text_label.dart';
 
 class FeedbackScreen extends StatefulWidget {
   const FeedbackScreen({super.key});

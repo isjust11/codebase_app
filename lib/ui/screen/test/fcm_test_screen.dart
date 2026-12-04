@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:codebase_app/services/fcm_service.dart';
-import 'package:codebase_app/res/colors.dart';
-import 'package:codebase_app/ui/widget/base_appbar.dart';
-import 'package:codebase_app/ui/widget/base_screen.dart';
+import 'package:codebase_app/core/theme/colors.dart';
+import 'package:codebase_app/core/widgets/base_appbar.dart';
+import 'package:codebase_app/core/widgets/base_screen.dart';
 import 'package:codebase_app/injection_container.dart' as getIt;
 import 'package:codebase_app/domain/repositories/fcm_repository.dart';
 import 'package:codebase_app/blocs/fcm_cubit.dart';

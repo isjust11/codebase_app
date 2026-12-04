@@ -1,3 +1,1 @@
-export 'news_bloc.dart';
-export 'news_event.dart';
-export 'news_state.dart';
+export 'package:codebase_app/modules/content/news/presentation/bloc/news.dart';

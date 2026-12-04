@@ -1,3 +1,1 @@
-export 'author_bloc.dart';
-export 'author_event.dart';
-export 'author_state.dart'; 
+export 'package:codebase_app/modules/content/author/presentation/bloc/author.dart';

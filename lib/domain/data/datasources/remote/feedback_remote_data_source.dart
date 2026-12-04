@@ -1,5 +1,5 @@
 import 'package:codebase_app/domain/data/models/models.dart';
-import 'package:codebase_app/domain/network/network.dart';
+import 'package:codebase_app/core/network/network.dart';
 
 class FeedbackRemoteDataSource {
   final Network network;

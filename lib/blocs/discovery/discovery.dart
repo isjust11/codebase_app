@@ -1,3 +1,1 @@
-export 'discovery_bloc.dart';
-export 'discovery_event.dart';
-export 'discovery_state.dart';
+export 'package:codebase_app/modules/content/discovery/presentation/bloc/discovery.dart';
