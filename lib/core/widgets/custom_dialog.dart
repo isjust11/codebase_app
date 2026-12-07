@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' as material;
 import 'package:codebase_app/gen/i18n/generated_locales/l10n.dart';
 import 'package:codebase_app/core/theme/resources.dart';
 import 'package:codebase_app/core/widgets/widget.dart';
@@ -14,6 +15,26 @@ class CustomDialogUtil {
     String? content,
     String? titleSubmit,
   }) {
+    final submit = titleSubmit ?? AppLocalizations.of(context).agree;
+    if (BasePlatform.isCupertino(context)) {
+      return showCupertinoDialog<T>(
+        context: context,
+        barrierDismissible: barrierDismissible,
+        builder: (ctx) => CupertinoAlertDialog(
+          title: title == null ? null : Text(title),
+          content: content == null ? null : Text(content),
+          actions: [
+            CupertinoDialogAction(
+              onPressed: () {
+                Navigator.of(ctx).pop();
+                onSubmit?.call();
+              },
+              child: Text(submit),
+            ),
+          ],
+        ),
+      );
+    }
     return showDialog<T>(
       barrierDismissible: barrierDismissible,
       context: context,
@@ -40,6 +61,36 @@ class CustomDialogUtil {
     bool hideCancel = false,
     String? titleSubmit,
   }) {
+    final submit = titleSubmit ?? AppLocalizations.of(context).agree;
+    final cancel = hideCancel ? null : (titleCancel ?? AppLocalizations.current.close);
+    if (BasePlatform.isCupertino(context)) {
+      return showCupertinoDialog<T>(
+        context: context,
+        barrierDismissible: barrierDismissible,
+        builder: (ctx) => CupertinoAlertDialog(
+          title: title == null ? null : Text(title),
+          content: content == null ? null : Text(content),
+          actions: [
+            if (cancel != null)
+              CupertinoDialogAction(
+                onPressed: () {
+                  Navigator.of(ctx).pop();
+                  onCancel?.call();
+                },
+                child: Text(cancel),
+              ),
+            CupertinoDialogAction(
+              isDefaultAction: true,
+              onPressed: () {
+                if (autoPopWhenPressSubmit) Navigator.of(ctx).pop();
+                onSubmit?.call();
+              },
+              child: Text(submit),
+            ),
+          ],
+        ),
+      );
+    }
     return showDialog<T>(
       barrierDismissible: barrierDismissible,
       context: context,
@@ -66,6 +117,26 @@ class CustomDialogUtil {
     String? content,
     String? titleCancel,
   }) {
+    final cancel = titleCancel ?? AppLocalizations.current.close;
+    if (BasePlatform.isCupertino(context)) {
+      return showCupertinoDialog<T>(
+        context: context,
+        barrierDismissible: barrierDismissible,
+        builder: (ctx) => CupertinoAlertDialog(
+          title: title == null ? null : Text(title),
+          content: content == null ? null : Text(content),
+          actions: [
+            CupertinoDialogAction(
+              onPressed: () {
+                Navigator.of(ctx).pop();
+                onCancel?.call();
+              },
+              child: Text(cancel),
+            ),
+          ],
+        ),
+      );
+    }
     return showDialog<T>(
       barrierDismissible: barrierDismissible,
       context: context,
@@ -96,6 +167,17 @@ class CustomDialogUtil {
     }
     if (initialDate.isBefore(firstDate)) {
       initialDate = firstDate;
+    }
+    if (!BasePlatform.isCupertino(context)) {
+      material.showDatePicker(
+        context: context,
+        initialDate: initialDate,
+        firstDate: firstDate,
+        lastDate: lastDate,
+      ).then((value) {
+        if (value != null) onDateTimeChanged?.call(value);
+      });
+      return;
     }
     showModalBottomSheet(
       isScrollControlled: true,

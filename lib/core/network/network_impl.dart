@@ -38,12 +38,12 @@ class Network {
       InterceptorsWrapper(
         onRequest:
             (RequestOptions options, RequestInterceptorHandler handler) async {
-          final String token = await SharedPreferenceUtil.getAccessToken();
-          if (token.isNotEmpty) {
-            options.headers["Authorization"] = "Bearer $token";
-          }
-          return handler.next(options);
-        },
+              final String token = await SharedPreferenceUtil.getAccessToken();
+              if (token.isNotEmpty) {
+                options.headers["Authorization"] = "Bearer $token";
+              }
+              return handler.next(options);
+            },
         onError: (DioError error, ErrorInterceptorHandler handler) async {
           if (error.response?.statusCode == 401) {
             if (_isRefreshing) {
@@ -58,8 +58,9 @@ class Network {
                       "Bearer $newToken";
 
                   final Dio retryDio = Dio(options);
-                  final Response response =
-                      await retryDio.fetch(error.requestOptions);
+                  final Response response = await retryDio.fetch(
+                    error.requestOptions,
+                  );
                   return handler.resolve(response);
                 } catch (retryError) {
                   if (kDebugMode) {
@@ -82,8 +83,9 @@ class Network {
                     "Bearer $newToken";
 
                 final Dio retryDio = Dio(options);
-                final Response response =
-                    await retryDio.fetch(error.requestOptions);
+                final Response response = await retryDio.fetch(
+                  error.requestOptions,
+                );
                 return handler.resolve(response);
               } catch (retryError) {
                 if (kDebugMode) {
@@ -109,6 +111,7 @@ class Network {
 
   Dio get dio => _dio;
 
+  // todo: get
   Future<ApiResponse> get({
     required String url,
     Map<String, dynamic>? params,
@@ -119,7 +122,7 @@ class Network {
         queryParameters: BaseParamRequest.request(params),
         options: Options(responseType: ResponseType.json),
       );
-      return getApiResponse(response);
+      return _apiResponse(response);
     } on DioError catch (e) {
       if (kDebugMode) {
         print("DioError GET: ${e.toString()}");
@@ -128,6 +131,7 @@ class Network {
     }
   }
 
+  // todo: post
   Future<ApiResponse> post({
     required String url,
     Map<String, dynamic>? body,
@@ -144,7 +148,7 @@ class Network {
           contentType: contentType,
         ),
       );
-      return getApiResponse(response);
+      return _apiResponse(response);
     } on DioError catch (e) {
       if (kDebugMode) {
         print("DioError POST: ${e.toString()}");
@@ -153,6 +157,7 @@ class Network {
     }
   }
 
+  // todo: put
   Future<ApiResponse> put({
     required String url,
     Map<String, dynamic>? body,
@@ -169,7 +174,7 @@ class Network {
           contentType: contentType,
         ),
       );
-      return getApiResponse(response);
+      return _apiResponse(response);
     } on DioError catch (e) {
       if (kDebugMode) {
         print("DioError PUT: ${e.toString()}");
@@ -178,6 +183,7 @@ class Network {
     }
   }
 
+  // todo: delete
   Future<ApiResponse> delete({
     required String url,
     Map<String, dynamic>? body,
@@ -194,7 +200,7 @@ class Network {
           contentType: contentType,
         ),
       );
-      return getApiResponse(response);
+      return _apiResponse(response);
     } on DioError catch (e) {
       if (kDebugMode) {
         print("DioError DELETE: ${e.toString()}");
@@ -203,13 +209,14 @@ class Network {
     }
   }
 
+  // todo: upload file
   Future<ApiResponse> upload({required String url, required File file}) async {
     try {
       final FormData formData = FormData.fromMap({
         'file': await MultipartFile.fromFile(file.path),
       });
       final Response response = await _dio.post(url, data: formData);
-      return getApiResponse(response);
+      return _apiResponse(response);
     } on DioError catch (e) {
       if (kDebugMode) {
         print("DioError UPLOAD: ${e.toString()}");
@@ -218,6 +225,7 @@ class Network {
     }
   }
 
+  // todo: handle error
   ApiResponse getError(DioError e) {
     switch (e.type) {
       case DioErrorType.cancel:
@@ -242,13 +250,14 @@ class Network {
       default:
         return ApiResponse.error(
           e.response?.data["message"] ?? e.message,
-          data: getDataReplace(e.response?.data),
+          data: _getDataReplace(e.response?.data),
           code: e.response?.statusCode,
         );
     }
   }
 
-  ApiResponse getApiResponse(Response response) {
+  // todo: get api response
+  ApiResponse _apiResponse(Response response) {
     return ApiResponse.success(
       data: response.data,
       code: response.statusCode,
@@ -257,6 +266,7 @@ class Network {
     );
   }
 
+  // todo: refresh token
   Future<bool> _refreshToken() async {
     if (_isRefreshing) {
       return await _refreshCompleter?.future ?? false;
@@ -309,6 +319,7 @@ class Network {
     }
   }
 
+  // todo: process request queue
   Future<void> _processRequestQueue() async {
     final List<RequestOptions> queue = List.from(_requestQueue);
     _requestQueue.clear();
@@ -329,6 +340,7 @@ class Network {
     }
   }
 
+  // todo: force logout
   Future<void> _forceLogout() async {
     await SharedPreferenceUtil.clearData();
     final ctx = NavigationService.instance.navigatorKey.currentContext;
@@ -337,7 +349,8 @@ class Network {
     }
   }
 
-  getDataReplace(data) {
+  // todo: get data replace
+  dynamic _getDataReplace(dynamic data) {
     if (data is String) {
       return data.replaceAll("loi:", "").replaceAll(":loi", "").trim();
     }

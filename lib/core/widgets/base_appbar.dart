@@ -1,10 +1,12 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:scale_size/scale_size.dart';
 
 import 'package:codebase_app/core/theme/resources.dart';
+import 'base_platform.dart';
 import 'custom_text_label.dart';
 
-class BaseAppBar extends StatelessWidget implements PreferredSizeWidget {
+class BaseAppBar extends BasePlatformWidget implements PreferredSizeWidget {
   final String? title;
   final bool showBackButton;
   final Widget? customLeading;
@@ -27,7 +29,7 @@ class BaseAppBar extends StatelessWidget implements PreferredSizeWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
+  Widget buildAndroid(BuildContext context) {
     return AppBar(
       title: _buildTitle(context),
       centerTitle: centerTitle,
@@ -37,6 +39,20 @@ class BaseAppBar extends StatelessWidget implements PreferredSizeWidget {
       leadingWidth: AppDimens.SIZE_40,
       leading: _buildLeading(context),
       actions: actions,
+    );
+  }
+
+  @override
+  Widget buildIos(BuildContext context) {
+    return CupertinoNavigationBar(
+      backgroundColor: backgroundColor ?? AppColors.secondaryBrand,
+      border: null,
+      automaticallyImplyLeading: false,
+      middle: _buildTitle(context),
+      leading: _buildLeading(context),
+      trailing: actions == null || actions!.isEmpty
+          ? null
+          : Row(mainAxisSize: MainAxisSize.min, children: actions!),
     );
   }
 

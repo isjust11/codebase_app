@@ -1,8 +1,10 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:codebase_app/core/theme/resources.dart';
-import 'package:codebase_app/core/widgets/widget.dart';
+import 'package:codebase_app/core/widgets/base_platform.dart';
+import 'package:codebase_app/core/widgets/custom_text_label.dart';
 
-class BaseButton extends StatelessWidget {
+class BaseButton extends BasePlatformWidget {
   final String? title;
   final BoxDecoration? decoration;
   final GestureTapCallback? onTap;
@@ -35,7 +37,7 @@ class BaseButton extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
+  Widget buildAndroid(BuildContext context) {
     BorderRadius? borderRadiusInWell = BorderRadius.circular(0);
     if (borderRadius != null) {
       borderRadiusInWell = BorderRadius.circular(borderRadius!);
@@ -46,9 +48,7 @@ class BaseButton extends StatelessWidget {
       decoration:
           decoration ??
           BoxDecoration(
-            gradient: backgroundColor == null
-                ? AppColors.baseColorGradient
-                : null,
+            gradient: backgroundColor == null ? AppColors.baseColorGradient : null,
             color: backgroundColor ?? Colors.white,
             border: Border.all(color: borderColor!),
             borderRadius: BorderRadius.circular(borderRadius ?? 10),
@@ -57,24 +57,47 @@ class BaseButton extends StatelessWidget {
         color: Colors.transparent,
         child: InkWell(
           borderRadius: borderRadiusInWell,
-          onTap: () {
-            FocusScope.of(context).requestFocus(FocusNode());
-            onTap?.call();
-          },
+          onTap: _handleTap(context),
           child: Container(
             alignment: wrapChild ? null : Alignment.center,
             width: width,
             height: height,
-            padding:
-                padding ?? EdgeInsets.symmetric(vertical: 12, horizontal: 10),
-            child: renderChild(),
+            padding: padding ?? const EdgeInsets.symmetric(vertical: 12, horizontal: 10),
+            child: _label(),
           ),
         ),
       ),
     );
   }
 
-  renderChild() {
+  @override
+  Widget buildIos(BuildContext context) {
+    final radius = BorderRadius.circular(borderRadius ?? 10);
+    final button = CupertinoButton(
+      padding: padding ?? const EdgeInsets.symmetric(vertical: 12, horizontal: 10),
+      color: backgroundColor ?? AppColors.baseColor,
+      borderRadius: radius,
+      onPressed: _handleTap(context),
+      child: _label(),
+    );
+    return Container(
+      margin: margin ?? EdgeInsets.zero,
+      alignment: alignment,
+      width: width,
+      decoration: decoration,
+      child: SizedBox(width: width, height: height, child: button),
+    );
+  }
+
+  VoidCallback? _handleTap(BuildContext context) {
+    if (onTap == null) return null;
+    return () {
+      FocusScope.of(context).unfocus();
+      onTap!.call();
+    };
+  }
+
+  Widget _label() {
     if (title != null) {
       return CustomTextLabel(
         title,
@@ -83,6 +106,6 @@ class BaseButton extends StatelessWidget {
         color: AppColors.white,
       );
     }
-    return child ?? Container();
+    return child ?? const SizedBox.shrink();
   }
 }

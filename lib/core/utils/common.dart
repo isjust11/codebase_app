@@ -61,7 +61,7 @@ class Common {
       if (data.isEmpty) return defaultValue;
       return int.parse(data);
     } catch (e) {
-      return defaultValue ?? -1;
+      return defaultValue;
     }
   }
 

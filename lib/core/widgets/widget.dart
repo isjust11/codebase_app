@@ -1,3 +1,4 @@
+export 'base_platform.dart';
 export 'base_button.dart';
 export 'base_dropdown.dart';
 export 'base_loading.dart';
@@ -18,3 +19,4 @@ export 'loading_template.dart';
 export 'card_row_item.dart';
 export 'card_col_item.dart';
 export 'source_reference_widget.dart';
+export 'base_appbar.dart';

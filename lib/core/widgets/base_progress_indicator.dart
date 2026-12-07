@@ -1,5 +1,7 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:codebase_app/core/theme/colors.dart';
+import 'package:codebase_app/core/widgets/base_platform.dart';
 
 class BaseProgressIndicator extends StatefulWidget {
   final double? size;
@@ -17,7 +19,8 @@ class BaseProgressIndicator extends StatefulWidget {
   State<BaseProgressIndicator> createState() => _BaseProgressIndicatorState();
 }
 
-class _BaseProgressIndicatorState extends State<BaseProgressIndicator>
+class _BaseProgressIndicatorState
+    extends BasePlatformState<BaseProgressIndicator>
     with TickerProviderStateMixin {
   late AnimationController _controller;
 
@@ -37,7 +40,18 @@ class _BaseProgressIndicatorState extends State<BaseProgressIndicator>
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget buildIos(BuildContext context) {
+    final indicator = CupertinoActivityIndicator(
+      color: widget.color ?? AppColors.baseColor,
+      radius: (widget.size ?? 20) / 2,
+    );
+    return widget.size == null
+        ? indicator
+        : SizedBox(width: widget.size, height: widget.size, child: indicator);
+  }
+
+  @override
+  Widget buildAndroid(BuildContext context) {
     final color = widget.color ?? AppColors.baseColor;
     final backgroundColor =
         widget.color?.withValues(alpha: 0.2) ??

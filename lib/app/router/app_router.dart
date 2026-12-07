@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:codebase_app/core/navigation/navigation_service.dart';
@@ -6,6 +7,7 @@ import 'package:codebase_app/features/auth/presentation/screens/signup_screen.da
 import 'package:codebase_app/features/auth/presentation/screens/forgot_password_screen.dart';
 import 'package:codebase_app/features/splash/presentation/splash_screen.dart';
 import 'package:codebase_app/features/home/presentation/main_shell.dart';
+import 'package:codebase_app/features/dev_gallery/presentation/ui_gallery_screen.dart';
 import 'package:codebase_app/routes.dart';
 
 class AppRoutes {
@@ -14,6 +16,7 @@ class AppRoutes {
   static const signup = '/signup';
   static const forgotPassword = '/forgot-password';
   static const home = '/home';
+  static const devGallery = '/dev';
 }
 
 GoRouter createAppRouter() {
@@ -41,6 +44,11 @@ GoRouter createAppRouter() {
         path: AppRoutes.home,
         builder: (context, state) => const MainShell(),
       ),
+      if (kDebugMode)
+        GoRoute(
+          path: AppRoutes.devGallery,
+          builder: (context, state) => const UiGalleryScreen(),
+        ),
       // Bridge legacy Routes.* names used by Navigator.pushNamed
       GoRoute(
         path: '/splashScreen',

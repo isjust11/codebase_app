@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:scale_size/scale_size.dart';
@@ -44,6 +45,16 @@ class _MyAppState extends State<MyApp> {
               theme: themeState == 'dark'
                   ? AppThemes.darkTheme
                   : AppThemes.lightTheme,
+              builder: (context, child) {
+                final content = child ?? const SizedBox.shrink();
+                if (!kDebugMode) return content;
+                return Stack(
+                  children: [
+                    content,
+                    _DevGalleryButton(router: _router),
+                  ],
+                );
+              },
             );
           },
         );
@@ -59,5 +70,34 @@ class _MyAppState extends State<MyApp> {
       }
     }
     return supportedLocales.first;
+  }
+}
+
+class _DevGalleryButton extends StatelessWidget {
+  final GoRouter router;
+  const _DevGalleryButton({required this.router});
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: router.routerDelegate,
+      builder: (context, _) {
+        final path = router.routerDelegate.currentConfiguration.uri.path;
+        if (path == AppRoutes.devGallery) return const SizedBox.shrink();
+        return Align(
+          alignment: Alignment.bottomRight,
+          child: Padding(
+            padding: const EdgeInsets.only(right: 16, bottom: 28),
+            child: FloatingActionButton.small(
+              heroTag: 'dev-ui-gallery',
+              backgroundColor: const Color(0xFF390077),
+              foregroundColor: Colors.white,
+              onPressed: () => router.push(AppRoutes.devGallery),
+              child: const Icon(Icons.palette_outlined),
+            ),
+          ),
+        );
+      },
+    );
   }
 }

@@ -1,8 +1,10 @@
 import 'dart:math' as math;
 
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:codebase_app/core/theme/resources.dart';
+import 'package:codebase_app/core/widgets/base_platform.dart';
 import 'package:codebase_app/core/widgets/custom_text_label.dart';
 import 'package:codebase_app/core/utils/common.dart';
 import 'package:intl/intl.dart';
@@ -100,7 +102,7 @@ class CustomTextInput extends StatefulWidget {
   }
 }
 
-class TextFieldState extends State<CustomTextInput> {
+class TextFieldState extends BasePlatformState<CustomTextInput> {
   bool _showText = true;
   late List<TextInputFormatter> inputFormatters;
   String errorText = '';
@@ -159,89 +161,7 @@ class TextFieldState extends State<CustomTextInput> {
             ),
             child: Stack(
               children: [
-                TextField(
-                  inputFormatters: inputFormatters,
-                  maxLength: widget.maxLength,
-                  cursorColor: AppColors.black,
-                  autofocus: widget.autoFocus,
-                  enabled: widget.enabled,
-                  textAlign: widget.align ?? TextAlign.start,
-                  textAlignVertical: TextAlignVertical.center,
-                  style: TextStyle(
-                    color: widget.colorText,
-                    fontSize: widget.fontSize ?? AppDimens.SIZE_14,
-                    fontWeight: widget.fontWeight ?? FontWeight.w600,
-                  ),
-                  decoration: InputDecoration(
-                    counterText: "",
-                    suffixIcon: (widget.isPasswordTF == true)
-                        ? IconButton(
-                            icon: Icon(
-                              !_showText
-                                  ? Icons.visibility
-                                  : Icons.visibility_off,
-                              color: Colors.grey,
-                            ),
-                            onPressed: () {
-                              setState(() {
-                                _showText = !_showText;
-                              });
-                            },
-                          )
-                        : widget.suffixIcon,
-                    prefixIcon: Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: AppDimens.SIZE_12,
-                      ),
-                      child: widget.prefixIcon,
-                    ),
-                    focusColor: Colors.white,
-                    border: InputBorder.none,
-                    suffixIconConstraints: BoxConstraints(
-                      maxHeight: AppDimens.SIZE_35,
-                    ),
-                    prefixIconConstraints: BoxConstraints(
-                      maxHeight: AppDimens.SIZE_35,
-                      minWidth: AppDimens.SIZE_35,
-                    ),
-                    disabledBorder: const OutlineInputBorder(
-                      borderSide: BorderSide(color: AppColors.border),
-                    ),
-                    focusedBorder: const OutlineInputBorder(
-                      borderSide: BorderSide(color: AppColors.baseColor),
-                    ),
-                    enabledBorder: const OutlineInputBorder(
-                      borderSide: BorderSide(color: AppColors.border),
-                    ),
-                    hintStyle: TextStyle(
-                      color: widget.hintTextColor ?? AppColors.hintTextColor,
-                      fontWeight: widget.hintTextFontWeight ?? FontWeight.w400,
-                      fontSize: widget.hintTextFontSize ?? 14,
-                    ),
-                    hintText: widget.hintText,
-                    isDense: true,
-                    contentPadding:
-                        widget.padding ??
-                        EdgeInsets.symmetric(horizontal: 10, vertical: 12),
-                  ),
-                  controller: textController,
-                  obscureText: widget.isPasswordTF == true
-                      ? (_showText)
-                      : widget.obscureText,
-                  keyboardType: widget.formatCurrency
-                      ? TextInputType.number
-                      : widget.keyboardType,
-                  textInputAction: widget.textInputAction,
-                  onSubmitted: widget.onSubmitted,
-                  onEditingComplete: () => FocusScope.of(context).nextFocus(),
-                  maxLines: widget.maxLines,
-                  minLines: widget.minLines,
-                  onChanged: (String text) {
-                    _validate();
-                    String currentText = text.trim();
-                    widget.getTextFieldValue?.call(currentText);
-                  },
-                ),
+                _buildEditor(context),
                 widget.onTapTextField != null
                     ? Positioned(
                         top: 0,
@@ -265,6 +185,136 @@ class TextFieldState extends State<CustomTextInput> {
         ],
       ),
     );
+  }
+
+  Widget _buildEditor(BuildContext context) {
+    if (isCupertino) return _cupertinoField(context);
+    return _materialField(context);
+  }
+
+  Widget _materialField(BuildContext context) {
+    return TextField(
+      inputFormatters: inputFormatters,
+      maxLength: widget.maxLength,
+      cursorColor: AppColors.black,
+      autofocus: widget.autoFocus,
+      enabled: widget.enabled,
+      textAlign: widget.align ?? TextAlign.start,
+      textAlignVertical: TextAlignVertical.center,
+      style: TextStyle(
+        color: widget.colorText,
+        fontSize: widget.fontSize ?? AppDimens.SIZE_14,
+        fontWeight: widget.fontWeight ?? FontWeight.w600,
+      ),
+      decoration: InputDecoration(
+        counterText: "",
+        suffixIcon: (widget.isPasswordTF == true)
+            ? _passwordToggle(Icons.visibility, Icons.visibility_off)
+            : widget.suffixIcon,
+        prefixIcon: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: AppDimens.SIZE_12),
+          child: widget.prefixIcon,
+        ),
+        focusColor: Colors.white,
+        border: InputBorder.none,
+        suffixIconConstraints: const BoxConstraints(
+          maxHeight: AppDimens.SIZE_35,
+        ),
+        prefixIconConstraints: const BoxConstraints(
+          maxHeight: AppDimens.SIZE_35,
+          minWidth: AppDimens.SIZE_35,
+        ),
+        disabledBorder: const OutlineInputBorder(
+          borderSide: BorderSide(color: AppColors.border),
+        ),
+        focusedBorder: const OutlineInputBorder(
+          borderSide: BorderSide(color: AppColors.baseColor),
+        ),
+        enabledBorder: const OutlineInputBorder(
+          borderSide: BorderSide(color: AppColors.border),
+        ),
+        hintStyle: TextStyle(
+          color: widget.hintTextColor ?? AppColors.hintTextColor,
+          fontWeight: widget.hintTextFontWeight ?? FontWeight.w400,
+          fontSize: widget.hintTextFontSize ?? 14,
+        ),
+        hintText: widget.hintText,
+        isDense: true,
+        contentPadding:
+            widget.padding ??
+            const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
+      ),
+      controller: textController,
+      obscureText: widget.isPasswordTF == true ? _showText : widget.obscureText,
+      keyboardType: widget.formatCurrency
+          ? TextInputType.number
+          : widget.keyboardType,
+      textInputAction: widget.textInputAction,
+      onSubmitted: widget.onSubmitted,
+      onEditingComplete: () => FocusScope.of(context).nextFocus(),
+      maxLines: widget.maxLines,
+      minLines: widget.minLines,
+      onChanged: _onChanged,
+    );
+  }
+
+  Widget _cupertinoField(BuildContext context) {
+    return CupertinoTextField(
+      controller: textController,
+      placeholder: widget.hintText,
+      enabled: widget.enabled,
+      autofocus: widget.autoFocus,
+      obscureText: widget.isPasswordTF == true ? _showText : widget.obscureText,
+      textAlign: widget.align ?? TextAlign.start,
+      maxLength: widget.maxLength > 0 ? widget.maxLength : null,
+      maxLines: widget.obscureText || widget.isPasswordTF == true
+          ? 1
+          : widget.maxLines,
+      minLines: widget.minLines,
+      keyboardType: widget.formatCurrency
+          ? TextInputType.number
+          : widget.keyboardType,
+      textInputAction: widget.textInputAction,
+      inputFormatters: inputFormatters,
+      padding:
+          widget.padding ??
+          const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
+      style: TextStyle(
+        color: widget.colorText,
+        fontSize: widget.fontSize ?? AppDimens.SIZE_14,
+        fontWeight: widget.fontWeight ?? FontWeight.w600,
+      ),
+      placeholderStyle: TextStyle(
+        color: widget.hintTextColor ?? AppColors.hintTextColor,
+        fontWeight: widget.hintTextFontWeight ?? FontWeight.w400,
+        fontSize: widget.hintTextFontSize ?? 14,
+      ),
+      prefix: widget.prefixIcon == null
+          ? null
+          : Padding(
+              padding: const EdgeInsets.only(left: AppDimens.SIZE_12),
+              child: widget.prefixIcon,
+            ),
+      suffix: widget.isPasswordTF == true
+          ? _passwordToggle(CupertinoIcons.eye, CupertinoIcons.eye_slash)
+          : widget.suffixIcon,
+      decoration: const BoxDecoration(),
+      onSubmitted: widget.onSubmitted,
+      onEditingComplete: () => FocusScope.of(context).nextFocus(),
+      onChanged: _onChanged,
+    );
+  }
+
+  Widget _passwordToggle(IconData hidden, IconData visible) {
+    return IconButton(
+      icon: Icon(!_showText ? hidden : visible, color: Colors.grey),
+      onPressed: () => setState(() => _showText = !_showText),
+    );
+  }
+
+  void _onChanged(String text) {
+    _validate();
+    widget.getTextFieldValue?.call(text.trim());
   }
 
   String getText(DateTime dateTime) {
