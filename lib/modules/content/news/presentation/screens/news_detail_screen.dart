@@ -147,7 +147,7 @@ class NewsDetailView extends StatelessWidget {
 
   Widget _buildNewsDetail(NewsModel news) {
     return SingleChildScrollView(
-      padding: EdgeInsets.all(AppDimens.SIZE_16),
+      padding: EdgeInsets.all(AppDimens.size_16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -157,10 +157,10 @@ class NewsDetailView extends StatelessWidget {
               height: 250.sh,
               width: double.infinity,
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(AppDimens.SIZE_12),
+                borderRadius: BorderRadius.circular(AppDimens.size_12),
               ),
               child: ClipRRect(
-                borderRadius: BorderRadius.circular(AppDimens.SIZE_12),
+                borderRadius: BorderRadius.circular(AppDimens.size_12),
                 child: BaseNetworkImage(
                   url: ApiConstant.storageHost + (news.thumbnail ?? ''),
                   fit: BoxFit.cover,
@@ -169,17 +169,17 @@ class NewsDetailView extends StatelessWidget {
               ),
             ),
 
-          SizedBox(height: AppDimens.SIZE_16),
+          SizedBox(height: AppDimens.size_16),
 
           // Tiêu đề
           CustomTextLabel(
             news.title,
-            fontSize: AppDimens.SIZE_20,
+            fontSize: AppDimens.size_20,
             fontWeight: FontWeight.bold,
             color: AppColors.textDark,
           ),
 
-          SizedBox(height: AppDimens.SIZE_12),
+          SizedBox(height: AppDimens.size_12),
 
           // Thời gian
           Row(
@@ -189,26 +189,26 @@ class NewsDetailView extends StatelessWidget {
                 size: 16.sw,
                 color: AppColors.textMediumGrey,
               ),
-              SizedBox(width: AppDimens.SIZE_8),
+              SizedBox(width: AppDimens.size_8),
               CustomTextLabel(
                 '${news.formattedDate} - ${news.timeString}',
-                fontSize: AppDimens.SIZE_14,
+                fontSize: AppDimens.size_14,
                 color: AppColors.textMediumGrey,
               ),
             ],
           ),
 
-          SizedBox(height: AppDimens.SIZE_16),
+          SizedBox(height: AppDimens.size_16),
 
           // Mô tả
           if (news.summary != null && news.summary!.isNotEmpty) ...[
-            SizedBox(height: AppDimens.SIZE_8),
+            SizedBox(height: AppDimens.size_8),
             CustomTextLabel(
               news.summary,
-              fontSize: AppDimens.SIZE_14,
+              fontSize: AppDimens.size_14,
               color: AppColors.textDark,
             ),
-            SizedBox(height: AppDimens.SIZE_16),
+            SizedBox(height: AppDimens.size_16),
           ],
 
           Html(

@@ -25,7 +25,7 @@ class SupportCenterScreen extends StatelessWidget {
       colorTitle: AppColors.white,
       stateWidget: CustomLoading<PageCubit>(
         message: AppLocalizations.current.loading,
-        size: AppDimens.SIZE_32,
+        size: AppDimens.size_32,
         loadingType: LoadingType.threeArchedCircle,
       ),
       body: _buildBody(context),

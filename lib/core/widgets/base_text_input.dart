@@ -4,7 +4,9 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:codebase_app/core/theme/resources.dart';
+import 'package:codebase_app/core/widgets/base_motion.dart';
 import 'package:codebase_app/core/widgets/base_platform.dart';
+import 'package:codebase_app/core/widgets/base_progress_indicator.dart';
 import 'package:codebase_app/core/widgets/custom_text_label.dart';
 import 'package:codebase_app/core/utils/common.dart';
 import 'package:intl/intl.dart';
@@ -33,8 +35,8 @@ class CustomTextInput extends StatefulWidget {
   final FontWeight? fontWeight;
   final TextAlign? align;
   final bool enabled;
-  final Color colorBgTextField;
-  final Color colorBgTextFieldDisable;
+  final Color? colorBgTextField;
+  final Color? colorBgTextFieldDisable;
   final bool formatNumber;
   final Color colorText;
   final int maxLength;
@@ -52,6 +54,27 @@ class CustomTextInput extends StatefulWidget {
   final double? hintTextFontSize;
   final FontWeight? hintTextFontWeight;
   final BorderRadius? borderRadius;
+
+  /// Shows a trailing spinner and softens the field while busy.
+  final bool isLoading;
+
+  /// Plays a one-shot slide-in when the field first mounts.
+  final bool animateOnInit;
+
+  /// Floats [title] (or [hintText]) on focus / when text is present.
+  final bool floatLabel;
+
+  /// Shows an animated clear (X) button when the field has text.
+  final bool showClearButton;
+
+  /// Delay enter animation by `staggerIndex * staggerDelayMs` (form stagger).
+  final int staggerIndex;
+
+  /// Milliseconds between staggered fields.
+  final int staggerDelayMs;
+
+  /// Light haptic on error shake (mobile).
+  final bool enableHaptics;
 
   const CustomTextInput({
     super.key,
@@ -82,8 +105,8 @@ class CustomTextInput extends StatefulWidget {
     this.prefixIcon,
     this.isPasswordTF = false,
     this.isRequired = false,
-    this.colorBgTextField = AppColors.white,
-    this.colorBgTextFieldDisable = AppColors.disable,
+    this.colorBgTextField,
+    this.colorBgTextFieldDisable,
     this.formatCurrency = false,
     this.formatNumber = false,
     this.validator,
@@ -94,6 +117,13 @@ class CustomTextInput extends StatefulWidget {
     this.hintTextColor,
     this.hintTextFontWeight,
     this.borderRadius,
+    this.isLoading = false,
+    this.animateOnInit = true,
+    this.floatLabel = true,
+    this.showClearButton = true,
+    this.staggerIndex = 0,
+    this.staggerDelayMs = 70,
+    this.enableHaptics = true,
   });
 
   @override
@@ -102,16 +132,62 @@ class CustomTextInput extends StatefulWidget {
   }
 }
 
-class TextFieldState extends BasePlatformState<CustomTextInput> {
+class TextFieldState extends BasePlatformState<CustomTextInput>
+    with TickerProviderStateMixin {
   bool _showText = true;
+  bool _focused = false;
+  bool _hasText = false;
   late List<TextInputFormatter> inputFormatters;
   String errorText = '';
   late TextEditingController textController;
+  late FocusNode _focusNode;
+  late BaseMotion _motion;
+  late AnimationController _floatController;
+
+  bool get _editable => widget.enabled && !widget.isLoading;
+
+  bool get _labelFloating =>
+      widget.floatLabel && (_focused || _hasText || errorText.isNotEmpty);
+
+  String get _floatLabelText {
+    if (widget.title.isNotEmpty) return widget.title;
+    return widget.hintText;
+  }
+
+  bool get _showFloatingChrome =>
+      widget.floatLabel && _floatLabelText.isNotEmpty;
+
+  bool get _canClear =>
+      widget.showClearButton &&
+      _hasText &&
+      _editable &&
+      !widget.isPasswordTF &&
+      !widget.isLoading &&
+      widget.suffixIcon == null;
 
   @override
   void initState() {
     super.initState();
     textController = widget.textController ?? TextEditingController();
+    _hasText = textController.text.isNotEmpty;
+    textController.addListener(_onControllerChanged);
+    _focusNode = FocusNode()..addListener(_onFocusChanged);
+
+    _motion = BaseMotion(
+      vsync: this,
+      animateOnInit: widget.animateOnInit,
+      staggerIndex: widget.staggerIndex,
+      staggerDelayMs: widget.staggerDelayMs,
+      enableHaptics: widget.enableHaptics,
+      enterOffset: const Offset(-0.06, 0),
+    );
+
+    _floatController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 200),
+      value: _labelFloating ? 1 : 0,
+    );
+
     if (widget.initData != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         textController.text = widget.formatCurrency
@@ -130,59 +206,233 @@ class TextFieldState extends BasePlatformState<CustomTextInput> {
     }
   }
 
+  void _onControllerChanged() {
+    final next = textController.text.isNotEmpty;
+    if (next == _hasText) return;
+    setState(() => _hasText = next);
+    _syncFloat();
+  }
+
+  void _onFocusChanged() {
+    final next = _focusNode.hasFocus;
+    if (next == _focused) return;
+    setState(() => _focused = next);
+    _syncFloat();
+  }
+
+  void _syncFloat() {
+    if (!widget.floatLabel) return;
+    if (_labelFloating) {
+      _floatController.forward();
+    } else {
+      _floatController.reverse();
+    }
+  }
+
+  @override
+  void dispose() {
+    textController.removeListener(_onControllerChanged);
+    _focusNode
+      ..removeListener(_onFocusChanged)
+      ..dispose();
+    _motion.dispose();
+    _floatController.dispose();
+    if (widget.textController == null) textController.dispose();
+    super.dispose();
+  }
+
+  /// Plays the horizontal error shake. Also runs when [isValid] fails.
+  void shake({String? message}) {
+    if (message != null) {
+      setState(() => errorText = message);
+    }
+    _motion.shake();
+    _syncFloat();
+  }
+
+  void _clearText() {
+    textController.clear();
+    _onChanged('');
+    _motion.selectionHaptic();
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Container(
-      // height: widget.height ?? double.infinity,
-      width: widget.width ?? double.infinity,
-      margin: widget.margin ?? EdgeInsets.zero,
-      child: Wrap(
-        children: [
-          if (widget.title.isNotEmpty)
-            Container(
-              padding: EdgeInsets.only(bottom: 5),
-              child: CustomTextLabel(
-                widget.title,
-                color: widget.titleStyle?.color ?? AppColors.ff828282,
-                fontSize: widget.titleStyle?.fontSize ?? 16,
-                fontWeight: widget.titleStyle?.fontWeight ?? FontWeight.w400,
+    final tokens = AppColorTokens.of(context);
+    final hasError = errorText.isNotEmpty;
+    return _motion.wrap(
+      AnimatedBuilder(
+        animation: _floatController,
+        builder: (context, _) {
+          final borderColor = hasError
+              ? tokens.error
+              : _focused || widget.isLoading
+              ? tokens.borderFocus
+              : tokens.border;
+          final borderWidth = hasError || _focused || widget.isLoading
+              ? 1.5
+              : 1.0;
+          return AnimatedScale(
+            scale: _focused ? 1.01 : 1.0,
+            duration: const Duration(milliseconds: 180),
+            curve: Curves.easeOut,
+            alignment: Alignment.centerLeft,
+            child: Container(
+              width: widget.width ?? double.infinity,
+              margin: widget.margin ?? EdgeInsets.zero,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (!_showFloatingChrome && widget.title.isNotEmpty)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 5),
+                      child: AnimatedDefaultTextStyle(
+                        duration: const Duration(milliseconds: 180),
+                        style: TextStyle(
+                          color: _focused
+                              ? tokens.primary
+                              : (widget.titleStyle?.color ?? tokens.hint),
+                          fontSize: _focused
+                              ? (widget.titleStyle?.fontSize ?? 16) - 1
+                              : (widget.titleStyle?.fontSize ?? 16),
+                          fontWeight:
+                              widget.titleStyle?.fontWeight ?? FontWeight.w400,
+                        ),
+                        child: Text(widget.title),
+                      ),
+                    ),
+                  AnimatedOpacity(
+                    duration: const Duration(milliseconds: 200),
+                    opacity: widget.isLoading ? 0.72 : 1,
+                    child: Padding(
+                      // Room so floated label sits on the border, not over it.
+                      padding: EdgeInsets.only(
+                        top: _showFloatingChrome ? 8 : 0,
+                      ),
+                      child: Stack(
+                        clipBehavior: Clip.none,
+                        children: [
+                          AnimatedContainer(
+                            duration: const Duration(milliseconds: 220),
+                            curve: Curves.easeOut,
+                            height:
+                                widget.heightTextInput ??
+                                (_showFloatingChrome ? 48 : null),
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                              color: _editable
+                                  ? (widget.colorBgTextField ?? tokens.surface)
+                                  : (widget.colorBgTextFieldDisable ??
+                                        tokens.surfaceDisabled),
+                              borderRadius:
+                                  widget.borderRadius ??
+                                  BorderRadius.circular(
+                                    widget.enabled ? 10 : 0,
+                                  ),
+                              border: Border.all(
+                                color: borderColor,
+                                width: borderWidth,
+                              ),
+                              boxShadow: _focused && !hasError
+                                  ? [
+                                      BoxShadow(
+                                        color: tokens.borderFocus.withValues(
+                                          alpha: 0.22,
+                                        ),
+                                        blurRadius: 8,
+                                        offset: const Offset(0, 2),
+                                      ),
+                                    ]
+                                  : null,
+                            ),
+                            child: Stack(
+                              children: [
+                                _buildEditor(context),
+                                if (widget.onTapTextField != null)
+                                  Positioned.fill(
+                                    child: InkWell(
+                                      onTap: () {
+                                        if (_editable) {
+                                          widget.onTapTextField?.call();
+                                        }
+                                      },
+                                    ),
+                                  ),
+                              ],
+                            ),
+                          ),
+                          if (_showFloatingChrome)
+                            _buildFloatLabel(
+                              tokens,
+                              fieldBg: _editable
+                                  ? (widget.colorBgTextField ?? tokens.surface)
+                                  : (widget.colorBgTextFieldDisable ??
+                                        tokens.surfaceDisabled),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  AnimatedSize(
+                    duration: const Duration(milliseconds: 200),
+                    curve: Curves.easeOut,
+                    child: hasError
+                        ? Padding(
+                            padding: const EdgeInsets.only(top: 4),
+                            child: ErrorTextWidget(errorText: errorText),
+                          )
+                        : const SizedBox.shrink(),
+                  ),
+                ],
               ),
             ),
-          Container(
-            height: widget.heightTextInput,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: widget.enabled
-                  ? widget.colorBgTextField
-                  : widget.colorBgTextFieldDisable,
-              borderRadius:
-                  widget.borderRadius ??
-                  BorderRadius.circular(widget.enabled ? 10 : 0),
-            ),
-            child: Stack(
-              children: [
-                _buildEditor(context),
-                widget.onTapTextField != null
-                    ? Positioned(
-                        top: 0,
-                        left: 0,
-                        right: 0,
-                        bottom: 0,
-                        child: InkWell(
-                          onTap: () {
-                            if (widget.enabled) widget.onTapTextField?.call();
-                          },
-                          child: Container(),
-                        ),
-                      )
-                    : Container(),
-              ],
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _buildFloatLabel(AppColorTokens tokens, {required Color fieldBg}) {
+    final t = _floatController.value;
+    final hasPrefix = widget.prefixIcon != null;
+    // Rest beside text (after prefix); float to left-top, aligned with icon column.
+    const restingTop = 14.0;
+    const floatingTop = -7.0;
+    final restingLeft = hasPrefix
+        ? AppDimens.size_12 + AppDimens.size_35
+        : 10.0;
+    final floatingLeft = hasPrefix ? AppDimens.size_12 : 10.0;
+    final labelTop = restingTop + (floatingTop - restingTop) * t;
+    final labelLeft = restingLeft + (floatingLeft - restingLeft) * t;
+    final fontSize = 14.0 + (11.0 - 14.0) * t;
+    final color = Color.lerp(
+      widget.hintTextColor ?? tokens.hint,
+      errorText.isNotEmpty
+          ? tokens.error
+          : _focused
+          ? tokens.primary
+          : tokens.hint,
+      t,
+    )!;
+    return Positioned(
+      left: labelLeft,
+      top: labelTop,
+      child: IgnorePointer(
+        child: Container(
+          // Notch: only the label width covers the border segment.
+          padding: EdgeInsets.symmetric(horizontal: 4 + 2 * t),
+          color: Color.lerp(fieldBg.withValues(alpha: 0), fieldBg, t),
+          child: Text(
+            _floatLabelText,
+            style: TextStyle(
+              fontSize: fontSize,
+              fontWeight: FontWeight.w500,
+              color: color,
+              height: 1.1,
             ),
           ),
-          errorText.isNotEmpty
-              ? ErrorTextWidget(errorText: errorText)
-              : Container(),
-        ],
+        ),
       ),
     );
   }
@@ -192,53 +442,67 @@ class TextFieldState extends BasePlatformState<CustomTextInput> {
     return _materialField(context);
   }
 
+  String? get _effectiveHint {
+    if (_showFloatingChrome) {
+      // Label acts as hint until it floats; keep empty while resting.
+      if (!_labelFloating) return null;
+      if (widget.title.isNotEmpty && widget.hintText.isNotEmpty) {
+        return widget.hintText;
+      }
+      return null;
+    }
+    return widget.hintText;
+  }
+
   Widget _materialField(BuildContext context) {
+    final tokens = AppColorTokens.of(context);
     return TextField(
+      focusNode: _focusNode,
       inputFormatters: inputFormatters,
       maxLength: widget.maxLength,
-      cursorColor: AppColors.black,
+      cursorColor: tokens.title,
       autofocus: widget.autoFocus,
-      enabled: widget.enabled,
+      enabled: _editable,
+      readOnly: widget.isLoading,
       textAlign: widget.align ?? TextAlign.start,
       textAlignVertical: TextAlignVertical.center,
       style: TextStyle(
         color: widget.colorText,
-        fontSize: widget.fontSize ?? AppDimens.SIZE_14,
+        fontSize: widget.fontSize ?? AppDimens.size_14,
         fontWeight: widget.fontWeight ?? FontWeight.w600,
       ),
       decoration: InputDecoration(
         counterText: "",
-        suffixIcon: (widget.isPasswordTF == true)
-            ? _passwordToggle(Icons.visibility, Icons.visibility_off)
-            : widget.suffixIcon,
-        prefixIcon: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: AppDimens.SIZE_12),
-          child: widget.prefixIcon,
-        ),
-        focusColor: Colors.white,
+        suffixIcon: _suffix(context),
+        prefixIcon: widget.prefixIcon == null
+            ? null
+            : Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppDimens.size_12,
+                ),
+                child: widget.prefixIcon,
+              ),
+        focusColor: tokens.surface,
         border: InputBorder.none,
         suffixIconConstraints: const BoxConstraints(
-          maxHeight: AppDimens.SIZE_35,
+          maxHeight: AppDimens.size_35,
+          minWidth: AppDimens.size_35,
         ),
-        prefixIconConstraints: const BoxConstraints(
-          maxHeight: AppDimens.SIZE_35,
-          minWidth: AppDimens.SIZE_35,
-        ),
-        disabledBorder: const OutlineInputBorder(
-          borderSide: BorderSide(color: AppColors.border),
-        ),
-        focusedBorder: const OutlineInputBorder(
-          borderSide: BorderSide(color: AppColors.baseColor),
-        ),
-        enabledBorder: const OutlineInputBorder(
-          borderSide: BorderSide(color: AppColors.border),
-        ),
+        prefixIconConstraints: widget.prefixIcon == null
+            ? null
+            : const BoxConstraints(
+                maxHeight: AppDimens.size_35,
+                minWidth: AppDimens.size_35,
+              ),
+        disabledBorder: InputBorder.none,
+        focusedBorder: InputBorder.none,
+        enabledBorder: InputBorder.none,
         hintStyle: TextStyle(
-          color: widget.hintTextColor ?? AppColors.hintTextColor,
+          color: widget.hintTextColor ?? tokens.hint,
           fontWeight: widget.hintTextFontWeight ?? FontWeight.w400,
           fontSize: widget.hintTextFontSize ?? 14,
         ),
-        hintText: widget.hintText,
+        hintText: _effectiveHint,
         isDense: true,
         contentPadding:
             widget.padding ??
@@ -259,10 +523,13 @@ class TextFieldState extends BasePlatformState<CustomTextInput> {
   }
 
   Widget _cupertinoField(BuildContext context) {
+    final tokens = AppColorTokens.of(context);
     return CupertinoTextField(
+      focusNode: _focusNode,
       controller: textController,
-      placeholder: widget.hintText,
-      enabled: widget.enabled,
+      placeholder: _effectiveHint,
+      enabled: _editable,
+      readOnly: widget.isLoading,
       autofocus: widget.autoFocus,
       obscureText: widget.isPasswordTF == true ? _showText : widget.obscureText,
       textAlign: widget.align ?? TextAlign.start,
@@ -281,23 +548,21 @@ class TextFieldState extends BasePlatformState<CustomTextInput> {
           const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
       style: TextStyle(
         color: widget.colorText,
-        fontSize: widget.fontSize ?? AppDimens.SIZE_14,
+        fontSize: widget.fontSize ?? AppDimens.size_14,
         fontWeight: widget.fontWeight ?? FontWeight.w600,
       ),
       placeholderStyle: TextStyle(
-        color: widget.hintTextColor ?? AppColors.hintTextColor,
+        color: widget.hintTextColor ?? tokens.hint,
         fontWeight: widget.hintTextFontWeight ?? FontWeight.w400,
         fontSize: widget.hintTextFontSize ?? 14,
       ),
       prefix: widget.prefixIcon == null
           ? null
           : Padding(
-              padding: const EdgeInsets.only(left: AppDimens.SIZE_12),
+              padding: const EdgeInsets.only(left: AppDimens.size_12),
               child: widget.prefixIcon,
             ),
-      suffix: widget.isPasswordTF == true
-          ? _passwordToggle(CupertinoIcons.eye, CupertinoIcons.eye_slash)
-          : widget.suffixIcon,
+      suffix: _suffix(context),
       decoration: const BoxDecoration(),
       onSubmitted: widget.onSubmitted,
       onEditingComplete: () => FocusScope.of(context).nextFocus(),
@@ -305,15 +570,58 @@ class TextFieldState extends BasePlatformState<CustomTextInput> {
     );
   }
 
+  Widget? _suffix(BuildContext context) {
+    if (widget.isLoading) {
+      return Padding(
+        padding: const EdgeInsets.only(right: 8),
+        child: BaseProgressIndicator(
+          size: 18,
+          color: AppColorTokens.of(context).primary,
+          strokeWidth: 2,
+        ),
+      );
+    }
+    if (widget.isPasswordTF) {
+      return _passwordToggle(
+        isCupertino ? CupertinoIcons.eye : Icons.visibility,
+        isCupertino ? CupertinoIcons.eye_slash : Icons.visibility_off,
+      );
+    }
+    if (_canClear) {
+      return AnimatedScale(
+        scale: _hasText ? 1 : 0.4,
+        duration: const Duration(milliseconds: 180),
+        curve: Curves.easeOutBack,
+        child: AnimatedOpacity(
+          opacity: _hasText ? 1 : 0,
+          duration: const Duration(milliseconds: 160),
+          child: IconButton(
+            visualDensity: VisualDensity.compact,
+            padding: EdgeInsets.zero,
+            icon: Icon(
+              isCupertino ? CupertinoIcons.clear_circled_solid : Icons.cancel,
+              size: 18,
+              color: AppColorTokens.of(context).hint,
+            ),
+            onPressed: _clearText,
+          ),
+        ),
+      );
+    }
+    return widget.suffixIcon;
+  }
+
   Widget _passwordToggle(IconData hidden, IconData visible) {
     return IconButton(
       icon: Icon(!_showText ? hidden : visible, color: Colors.grey),
-      onPressed: () => setState(() => _showText = !_showText),
+      onPressed: _editable
+          ? () => setState(() => _showText = !_showText)
+          : null,
     );
   }
 
   void _onChanged(String text) {
-    _validate();
+    _validate(shakeOnError: false);
     widget.getTextFieldValue?.call(text.trim());
   }
 
@@ -321,20 +629,21 @@ class TextFieldState extends BasePlatformState<CustomTextInput> {
     return Common.datetimeToSting(dateTime);
   }
 
-  bool get isValid => _validate();
+  bool get isValid => _validate(shakeOnError: true);
 
   String get value => textController.text.trim();
 
-  bool _validate() {
-    if (widget.validator != null) {
-      String text = textController.text.trim();
-      String? validate = widget.validator!.call(text);
-      setState(() {
-        errorText = validate ?? "";
-      });
-      return errorText.isEmpty;
+  bool _validate({bool shakeOnError = false}) {
+    if (widget.validator == null) return true;
+    final text = textController.text.trim();
+    final validate = widget.validator!.call(text);
+    final nextError = validate ?? '';
+    final shouldShake = shakeOnError && nextError.isNotEmpty;
+    setState(() => errorText = nextError);
+    if (shouldShake) {
+      shake();
     }
-    return true;
+    return nextError.isEmpty;
   }
 }
 

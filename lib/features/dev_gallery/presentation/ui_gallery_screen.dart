@@ -1,9 +1,9 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
+import 'package:codebase_app/blocs/theme_cubit.dart';
 import 'package:codebase_app/core/theme/resources.dart';
-import 'package:codebase_app/core/widgets/base_appbar.dart';
-import 'package:codebase_app/core/widgets/base_dropdown.dart';
 import 'package:codebase_app/core/widgets/bottom_sheet_dialog_util.dart';
 import 'package:codebase_app/core/widgets/widget.dart';
 
@@ -25,6 +25,7 @@ class _UiGalleryScreenState extends State<UiGalleryScreen> {
     'Buttons',
     'Inputs',
     'Platform',
+    'Theme',
     'Feedback',
     'States',
     'Motion',
@@ -32,25 +33,23 @@ class _UiGalleryScreenState extends State<UiGalleryScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final tokens = AppColorTokens.of(context);
     return Scaffold(
       backgroundColor: AppColors.lightBackground,
       appBar: AppBar(
-        // backgroundColor: AppColors.baseColor,
-        foregroundColor: AppColors.white,
-        title: const Text(
-          'UI Gallery',
-          style: TextStyle(color: AppColors.white),
-        ),
-        actions: const [
+        backgroundColor: tokens.secondary,
+        foregroundColor: tokens.onPrimary,
+        title: Text('UI Gallery', style: TextStyle(color: tokens.onPrimary)),
+        actions: [
           Padding(
-            padding: EdgeInsets.only(right: 16),
+            padding: const EdgeInsets.only(right: 16),
             child: Center(
               child: Text(
                 'DEV',
                 style: TextStyle(
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1.2,
-                  color: AppColors.white,
+                  color: tokens.onPrimary,
                 ),
               ),
             ),
@@ -64,8 +63,8 @@ class _UiGalleryScreenState extends State<UiGalleryScreen> {
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(
-                horizontal: AppDimens.SIZE_12,
-                vertical: AppDimens.SIZE_8,
+                horizontal: AppDimens.size_12,
+                vertical: AppDimens.size_8,
               ),
               itemCount: _sections.length,
               separatorBuilder: (_, __) => const SizedBox(width: 8),
@@ -74,9 +73,9 @@ class _UiGalleryScreenState extends State<UiGalleryScreen> {
                 return ChoiceChip(
                   label: Text(_sections[i]),
                   selected: selected,
-                  selectedColor: AppColors.baseColor,
+                  selectedColor: tokens.primary,
                   labelStyle: TextStyle(
-                    color: selected ? AppColors.white : AppColors.textDark,
+                    color: selected ? tokens.onPrimary : AppColors.textDark,
                     fontWeight: FontWeight.w600,
                   ),
                   onSelected: (_) => setState(() => _index = i),
@@ -85,23 +84,41 @@ class _UiGalleryScreenState extends State<UiGalleryScreen> {
             ),
           ),
           Expanded(
-            child: IndexedStack(
-              index: _index,
-              children: const [
-                _ColorsSection(),
-                _TypeSection(),
-                _ButtonsSection(),
-                _InputsSection(),
-                _PlatformSection(),
-                _FeedbackSection(),
-                _StatesSection(),
-                _MotionSection(),
-              ],
+            // Lazy-build the active tab so enter/stagger runs on first view
+            // (IndexedStack mounts every child up front and finishes off-screen).
+            child: KeyedSubtree(
+              key: ValueKey(_index),
+              child: _sectionAt(_index),
             ),
           ),
         ],
       ),
     );
+  }
+
+  Widget _sectionAt(int index) {
+    switch (index) {
+      case 0:
+        return const _ColorsSection();
+      case 1:
+        return const _TypeSection();
+      case 2:
+        return const _ButtonsSection();
+      case 3:
+        return const _InputsSection();
+      case 4:
+        return const _PlatformSection();
+      case 5:
+        return const _ThemeSection();
+      case 6:
+        return const _FeedbackSection();
+      case 7:
+        return const _StatesSection();
+      case 8:
+        return const _MotionSection();
+      default:
+        return const SizedBox.shrink();
+    }
   }
 }
 
@@ -132,7 +149,7 @@ class _Block extends StatelessWidget {
         children: [
           CustomTextLabel(
             title,
-            fontSize: AppDimens.SIZE_14,
+            fontSize: AppDimens.size_14,
             fontWeight: FontWeight.w700,
             color: AppColors.textDark,
           ),
@@ -219,13 +236,13 @@ class _TypeSection extends StatelessWidget {
         SizedBox(height: 8),
         CustomTextLabel(
           'Body 14 — nội dung mặc định của CustomTextLabel.',
-          fontSize: AppDimens.SIZE_14,
+          fontSize: AppDimens.size_14,
           color: AppColors.textMediumGrey,
         ),
         SizedBox(height: 8),
         CustomTextLabel(
           'Required label',
-          fontSize: AppDimens.SIZE_14,
+          fontSize: AppDimens.size_14,
           isRequired: true,
         ),
       ],
@@ -233,42 +250,87 @@ class _TypeSection extends StatelessWidget {
   }
 }
 
-class _ButtonsSection extends StatelessWidget {
+class _ButtonsSection extends StatefulWidget {
   const _ButtonsSection();
+
+  @override
+  State<_ButtonsSection> createState() => _ButtonsSectionState();
+}
+
+class _ButtonsSectionState extends State<_ButtonsSection> {
+  bool _loading = false;
+  int _epoch = 0;
 
   @override
   Widget build(BuildContext context) {
     return _Section(
       children: [
         _Block(
-          title: 'BaseButton',
+          title: 'BaseButton types',
           child: Column(
             children: [
               BaseButton(
-                title: 'Primary gradient',
+                key: ValueKey('btn-primary-$_epoch'),
+                type: BaseButtonType.primary,
+                title: 'Primary',
                 onTap: () {},
                 borderRadius: 12,
+                staggerIndex: 0,
               ),
               const SizedBox(height: 8),
               BaseButton(
-                title: 'Brand',
-                backgroundColor: AppColors.primaryBrand,
+                key: ValueKey('btn-secondary-$_epoch'),
+                type: BaseButtonType.secondary,
+                title: 'Secondary',
                 onTap: () {},
                 borderRadius: 12,
+                staggerIndex: 1,
               ),
               const SizedBox(height: 8),
               BaseButton(
-                backgroundColor: AppColors.white,
-                borderColor: AppColors.baseColor,
+                key: ValueKey('btn-outline-$_epoch'),
+                type: BaseButtonType.outline,
+                title: 'Outline',
                 onTap: () {},
                 borderRadius: 12,
-                child: const Text(
-                  'Outline',
-                  style: TextStyle(
-                    color: AppColors.baseColor,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
+                staggerIndex: 2,
+              ),
+              const SizedBox(height: 8),
+              BaseButton(
+                key: ValueKey('btn-text-$_epoch'),
+                type: BaseButtonType.text,
+                title: 'Text',
+                onTap: () {},
+                borderRadius: 12,
+                staggerIndex: 3,
+              ),
+              const SizedBox(height: 8),
+              BaseButton(
+                key: ValueKey('btn-danger-$_epoch'),
+                type: BaseButtonType.danger,
+                title: 'Danger',
+                onTap: () {},
+                borderRadius: 12,
+                staggerIndex: 4,
+              ),
+              const SizedBox(height: 8),
+              BaseButton(
+                key: ValueKey('btn-load-$_epoch'),
+                type: BaseButtonType.primary,
+                title: _loading ? 'Loading…' : 'Toggle loading',
+                isLoading: _loading,
+                onTap: () => setState(() => _loading = !_loading),
+                borderRadius: 12,
+                staggerIndex: 5,
+              ),
+              const SizedBox(height: 8),
+              BaseButton(
+                key: ValueKey('btn-replay-$_epoch'),
+                type: BaseButtonType.secondary,
+                title: 'Replay enter',
+                onTap: () => setState(() => _epoch++),
+                borderRadius: 12,
+                staggerIndex: 6,
               ),
             ],
           ),
@@ -321,7 +383,12 @@ class _PlatformSection extends StatelessWidget {
               const SizedBox(height: 12),
               const BaseButton(title: 'Tiếp tục'),
               const SizedBox(height: 12),
-              const CustomTextInput(title: 'Email', hintText: 'name@mail.com'),
+              CustomTextInput(
+                title: 'Email',
+                hintText: 'name@mail.com',
+                validator: (value) =>
+                    value.isEmpty ? 'Email không được để trống' : null,
+              ),
               const SizedBox(height: 12),
               CustomDropDown(
                 title: 'Dropdown',
@@ -353,32 +420,242 @@ class _PlatformSection extends StatelessWidget {
   }
 }
 
-class _InputsSection extends StatelessWidget {
+class _ThemeSection extends StatelessWidget {
+  const _ThemeSection();
+
+  static const _brands = [
+    (AppBrand.purple, 'Purple'),
+    (AppBrand.blue, 'Blue'),
+    (AppBrand.terracotta, 'Terracotta'),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<ThemeCubit, AppThemeState>(
+      builder: (context, themeState) {
+        final tokens = AppColorTokens.of(context);
+        return _Section(
+          children: [
+            _Block(
+              title: 'Brand',
+              child: Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final brand in _brands)
+                    ChoiceChip(
+                      label: Text(brand.$2),
+                      selected: themeState.brand == brand.$1,
+                      selectedColor: tokens.primary,
+                      labelStyle: TextStyle(
+                        color: themeState.brand == brand.$1
+                            ? tokens.onPrimary
+                            : AppColors.textDark,
+                        fontWeight: FontWeight.w600,
+                      ),
+                      onSelected: (_) {
+                        context.read<ThemeCubit>().changeBrand(brand.$1);
+                      },
+                    ),
+                ],
+              ),
+            ),
+            _Block(
+              title: 'Tokens',
+              child: Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  _swatch('primary', tokens.primary),
+                  _swatch('secondary', tokens.secondary),
+                  _swatch('border', tokens.border),
+                  _swatch('focus', tokens.borderFocus),
+                  _swatch('surface', tokens.surface),
+                  _swatch('title', tokens.title),
+                ],
+              ),
+            ),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(8),
+              child: MediaQuery.removePadding(
+                context: context,
+                removeTop: true,
+                child: SizedBox(
+                  height: kToolbarHeight,
+                  child: BaseAppBar(
+                    title: 'Brand ${themeState.brand}',
+                    onBackTap: () {},
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 12),
+            const BaseButton(title: 'Primary button'),
+            const SizedBox(height: 12),
+            const CustomTextInput(title: 'Email', hintText: 'name@mail.com'),
+            const SizedBox(height: 12),
+            CustomDropDown(
+              title: 'Dropdown',
+              hintText: 'Chọn mục',
+              listValues: const ['Một', 'Hai', 'Ba'],
+            ),
+            const SizedBox(height: 12),
+            const Align(
+              alignment: Alignment.centerLeft,
+              child: BaseProgressIndicator(size: 28),
+            ),
+            const SizedBox(height: 12),
+            BaseButton(
+              title: 'Confirm dialog',
+              backgroundColor: tokens.secondary,
+              onTap: () {
+                CustomDialogUtil.showDialogConfirm(
+                  context,
+                  title: 'Theme',
+                  content: 'Dialog theo brand ${themeState.brand}.',
+                );
+              },
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  Widget _swatch(String label, Color color) {
+    return Column(
+      children: [
+        Container(
+          width: 40,
+          height: 40,
+          decoration: BoxDecoration(
+            color: color,
+            borderRadius: BorderRadius.circular(8),
+            border: Border.all(color: AppColors.border),
+          ),
+        ),
+        const SizedBox(height: 4),
+        Text(label, style: const TextStyle(fontSize: 11)),
+      ],
+    );
+  }
+}
+
+class _InputsSection extends StatefulWidget {
   const _InputsSection();
+
+  @override
+  State<_InputsSection> createState() => _InputsSectionState();
+}
+
+class _InputsSectionState extends State<_InputsSection> {
+  GlobalKey<TextFieldState> _emailKey = GlobalKey<TextFieldState>();
+  GlobalKey<CustomDropDownState> _dropdownKey =
+      GlobalKey<CustomDropDownState>();
+  bool _loading = false;
+  int _enterEpoch = 0;
+
+  void _replayEnter() {
+    setState(() {
+      _enterEpoch++;
+      _emailKey = GlobalKey<TextFieldState>();
+      _dropdownKey = GlobalKey<CustomDropDownState>();
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     return _Section(
       children: [
-        const CustomTextInput(title: 'Email', hintText: 'name@mail.com'),
-        SizedBox(height: 12),
         CustomTextInput(
+          key: _emailKey,
+          title: 'Email',
+          hintText: 'name@mail.com',
+          staggerIndex: 0,
+          validator: (value) {
+            if (value.isEmpty) return 'Email bắt buộc';
+            if (!value.contains('@')) return 'Email không hợp lệ';
+            return null;
+          },
+        ),
+        const SizedBox(height: 12),
+        CustomTextInput(
+          key: ValueKey('phone-$_enterEpoch'),
+          title: 'Phone',
+          hintText: '09…',
+          staggerIndex: 1,
+        ),
+        const SizedBox(height: 12),
+        CustomTextInput(
+          key: ValueKey('password-$_enterEpoch'),
           title: 'Password',
           hintText: '••••••',
           isPasswordTF: true,
           obscureText: true,
+          staggerIndex: 2,
         ),
-        SizedBox(height: 12),
+        const SizedBox(height: 8),
+        Row(
+          children: [
+            Expanded(
+              child: BaseButton(
+                key: ValueKey('validate-$_enterEpoch'),
+                title: 'Validate + haptic',
+                onTap: () => _emailKey.currentState?.isValid,
+                staggerIndex: 3,
+              ),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: BaseButton(
+                key: ValueKey('replay-$_enterEpoch'),
+                title: 'Replay stagger',
+                backgroundColor: AppColorTokens.of(context).secondary,
+                onTap: _replayEnter,
+                staggerIndex: 4,
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        BaseButton(
+          key: ValueKey('spinner-$_enterEpoch'),
+          title: _loading ? 'Stop spinner' : 'Spinner',
+          onTap: () => setState(() => _loading = !_loading),
+          staggerIndex: 5,
+        ),
+        const SizedBox(height: 12),
         CustomTextInput(
+          key: ValueKey('async-$_enterEpoch'),
+          title: 'Async field',
+          hintText: 'Đang kiểm tra…',
+          isLoading: _loading,
+          staggerIndex: 6,
+        ),
+        const SizedBox(height: 12),
+        CustomTextInput(
+          key: ValueKey('disabled-$_enterEpoch'),
           title: 'Disabled',
           hintText: 'Không sửa được',
           enabled: false,
+          animateOnInit: false,
         ),
-        SizedBox(height: 16),
+        const SizedBox(height: 16),
         CustomDropDown(
+          key: _dropdownKey,
           title: 'Dropdown',
           hintText: 'Chọn mục',
-          listValues: ['Một', 'Hai', 'Ba'],
+          listValues: const ['Một', 'Hai', 'Ba'],
+          isRequired: true,
+          errorRequired: 'Hãy chọn một mục',
+          staggerIndex: 7,
+        ),
+        const SizedBox(height: 8),
+        BaseButton(
+          key: ValueKey('validate-dd-$_enterEpoch'),
+          title: 'Validate dropdown',
+          staggerIndex: 8,
+          onTap: () => _dropdownKey.currentState?.isValid,
         ),
       ],
     );

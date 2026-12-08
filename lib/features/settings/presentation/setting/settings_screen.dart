@@ -6,6 +6,7 @@ import 'package:codebase_app/domain/data/models/user_model.dart';
 import 'package:codebase_app/core/network/api_constant.dart';
 import 'package:codebase_app/gen/assets.gen.dart';
 import 'package:codebase_app/gen/i18n/generated_locales/l10n.dart';
+import 'package:codebase_app/core/theme/app_color_tokens.dart';
 import 'package:codebase_app/core/theme/colors.dart';
 import 'package:codebase_app/core/theme/dimens.dart';
 import 'package:codebase_app/core/widgets/base_loading.dart';
@@ -74,7 +75,7 @@ class _SettingScreenState extends State<SettingScreen> {
       stateWidget: CustomBlocResult<AuthCubit, AuthState>(
         loadingState: (state) => state is AuthLoading,
         message: AppLocalizations.current.loading,
-        size: AppDimens.SIZE_32,
+        size: AppDimens.size_32,
       ),
       hideAppBar: true,
       colorBg: AppColors.lightBackground,
@@ -98,15 +99,15 @@ class _SettingScreenState extends State<SettingScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               _buildHeader(user),
-              const SizedBox(height: AppDimens.SIZE_12),
+              const SizedBox(height: AppDimens.size_12),
               _buildQuickActions(),
-              const SizedBox(height: AppDimens.SIZE_12),
+              const SizedBox(height: AppDimens.size_12),
               _buildSettingsSection(context),
-              const SizedBox(height: AppDimens.SIZE_12),
+              const SizedBox(height: AppDimens.size_12),
               _buildSupportSection(),
-              const SizedBox(height: AppDimens.SIZE_12),
+              const SizedBox(height: AppDimens.size_12),
               _buildLogoutButton(context),
-              const SizedBox(height: AppDimens.SIZE_12),
+              const SizedBox(height: AppDimens.size_12),
             ],
           ),
         );
@@ -116,7 +117,7 @@ class _SettingScreenState extends State<SettingScreen> {
 
   Widget _buildHeader(UserModel? user) {
     return Container(
-      padding: const EdgeInsets.all(AppDimens.SIZE_18),
+      padding: const EdgeInsets.all(AppDimens.size_18),
       decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topLeft,
@@ -129,7 +130,7 @@ class _SettingScreenState extends State<SettingScreen> {
         boxShadow: [
           BoxShadow(
             color: AppColors.secondaryBrand.withValues(alpha: 0.3),
-            blurRadius: AppDimens.SIZE_20,
+            blurRadius: AppDimens.size_20,
             offset: const Offset(0, 10),
           ),
         ],
@@ -141,15 +142,15 @@ class _SettingScreenState extends State<SettingScreen> {
               Navigator.of(context).pushNamed(Routes.profileScreen);
             },
             child: Container(
-              width: AppDimens.SIZE_60,
-              height: AppDimens.SIZE_60,
+              width: AppDimens.size_60,
+              height: AppDimens.size_60,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 border: Border.all(color: Colors.white, width: 3),
                 boxShadow: [
                   BoxShadow(
                     color: Colors.black.withValues(alpha: 0.1),
-                    blurRadius: AppDimens.SIZE_10,
+                    blurRadius: AppDimens.size_10,
                     offset: const Offset(0, 5),
                   ),
                 ],
@@ -166,7 +167,7 @@ class _SettingScreenState extends State<SettingScreen> {
               ),
             ),
           ),
-          const SizedBox(width: AppDimens.SIZE_16),
+          const SizedBox(width: AppDimens.size_16),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -176,16 +177,16 @@ class _SettingScreenState extends State<SettingScreen> {
                       user?.username ??
                       AppLocalizations.current.noName,
                   fontWeight: FontWeight.bold,
-                  fontSize: AppDimens.SIZE_14,
+                  fontSize: AppDimens.size_14,
                   color: AppColors.white,
                 ),
                 const SizedBox(height: 6),
                 CustomTextLabel(
                   user?.username ?? AppLocalizations.current.noName,
-                  fontSize: AppDimens.SIZE_12,
+                  fontSize: AppDimens.size_12,
                   color: AppColors.white.withValues(alpha: 0.9),
                 ),
-                const SizedBox(height: AppDimens.SIZE_8),
+                const SizedBox(height: AppDimens.size_8),
               ],
             ),
           ),
@@ -196,7 +197,7 @@ class _SettingScreenState extends State<SettingScreen> {
 
   Widget _buildQuickActions() {
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: AppDimens.SIZE_12),
+      margin: const EdgeInsets.symmetric(horizontal: AppDimens.size_12),
       child: Row(
         children: [
           Expanded(
@@ -237,14 +238,14 @@ class _SettingScreenState extends State<SettingScreen> {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.all(AppDimens.SIZE_12),
+        padding: const EdgeInsets.all(AppDimens.size_12),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(AppDimens.SIZE_12),
+          borderRadius: BorderRadius.circular(AppDimens.size_12),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(alpha: 0.05),
-              blurRadius: AppDimens.SIZE_10,
+              blurRadius: AppDimens.size_10,
               offset: const Offset(0, 5),
             ),
           ],
@@ -252,24 +253,24 @@ class _SettingScreenState extends State<SettingScreen> {
         child: Column(
           children: [
             Container(
-              padding: const EdgeInsets.all(AppDimens.SIZE_12),
+              padding: const EdgeInsets.all(AppDimens.size_12),
               decoration: BoxDecoration(
                 color: color.withValues(alpha: 0.1),
-                borderRadius: BorderRadius.circular(AppDimens.SIZE_12),
+                borderRadius: BorderRadius.circular(AppDimens.size_12),
               ),
-              child: Icon(icon, color: color, size: AppDimens.SIZE_24),
+              child: Icon(icon, color: color, size: AppDimens.size_24),
             ),
-            const SizedBox(height: AppDimens.SIZE_12),
+            const SizedBox(height: AppDimens.size_12),
             CustomTextLabel(
               title,
               fontWeight: FontWeight.w600,
-              fontSize: AppDimens.SIZE_14,
+              fontSize: AppDimens.size_14,
               color: AppColors.colorTitle,
             ),
-            const SizedBox(height: AppDimens.SIZE_4),
+            const SizedBox(height: AppDimens.size_4),
             CustomTextLabel(
               subtitle,
-              fontSize: AppDimens.SIZE_12,
+              fontSize: AppDimens.size_12,
               color: AppColors.textMediumGrey,
             ),
           ],
@@ -280,14 +281,14 @@ class _SettingScreenState extends State<SettingScreen> {
 
   Widget _buildSettingsSection(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: AppDimens.SIZE_12),
+      margin: const EdgeInsets.symmetric(horizontal: AppDimens.size_12),
       decoration: BoxDecoration(
         color: AppColors.white,
-        borderRadius: BorderRadius.circular(AppDimens.SIZE_8),
+        borderRadius: BorderRadius.circular(AppDimens.size_8),
         boxShadow: [
           BoxShadow(
             color: AppColors.textDark.withValues(alpha: 0.05),
-            blurRadius: AppDimens.SIZE_10,
+            blurRadius: AppDimens.size_10,
             offset: const Offset(0, 5),
           ),
         ],
@@ -306,6 +307,13 @@ class _SettingScreenState extends State<SettingScreen> {
             title: AppLocalizations.current.theme,
             subtitle: AppLocalizations.current.chooseAppAppearance,
             trailing: _buildThemeDropdown(context),
+          ),
+          _buildDivider(),
+          _buildSettingItem(
+            icon: Icons.color_lens_outlined,
+            title: 'Brand',
+            subtitle: 'Purple / Blue / Terracotta',
+            trailing: _buildBrandDropdown(context),
           ),
           _buildDivider(),
           _buildSettingItem(
@@ -377,14 +385,14 @@ class _SettingScreenState extends State<SettingScreen> {
 
   Widget _buildSupportSection() {
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: AppDimens.SIZE_12),
+      margin: const EdgeInsets.symmetric(horizontal: AppDimens.size_12),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(AppDimens.SIZE_8),
+        borderRadius: BorderRadius.circular(AppDimens.size_8),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.05),
-            blurRadius: AppDimens.SIZE_10,
+            blurRadius: AppDimens.size_10,
             offset: const Offset(0, 5),
           ),
         ],
@@ -397,7 +405,7 @@ class _SettingScreenState extends State<SettingScreen> {
             subtitle: AppLocalizations.current.getHelpAndSupport,
             trailing: const Icon(
               Icons.arrow_forward_ios,
-              size: AppDimens.SIZE_16,
+              size: AppDimens.size_16,
             ),
             onTap: () {
               Navigator.of(context).pushNamed(Routes.supportCenterScreen);
@@ -410,7 +418,7 @@ class _SettingScreenState extends State<SettingScreen> {
             subtitle: AppLocalizations.current.shareYourThoughts,
             trailing: const Icon(
               Icons.arrow_forward_ios,
-              size: AppDimens.SIZE_16,
+              size: AppDimens.size_16,
             ),
             onTap: () {
               Navigator.of(context).pushNamed(Routes.feedbackScreen);
@@ -423,7 +431,7 @@ class _SettingScreenState extends State<SettingScreen> {
             subtitle: AppLocalizations.current.version,
             trailing: const Icon(
               Icons.arrow_forward_ios,
-              size: AppDimens.SIZE_16,
+              size: AppDimens.size_16,
             ),
             onTap: () {
               Navigator.of(context).pushNamed(Routes.aboutAppScreen);
@@ -443,27 +451,27 @@ class _SettingScreenState extends State<SettingScreen> {
   }) {
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(AppDimens.SIZE_12),
+      borderRadius: BorderRadius.circular(AppDimens.size_12),
       child: Container(
         padding: const EdgeInsets.symmetric(
-          horizontal: AppDimens.SIZE_20,
-          vertical: AppDimens.SIZE_12,
+          horizontal: AppDimens.size_20,
+          vertical: AppDimens.size_12,
         ),
         child: Row(
           children: [
             Container(
-              padding: const EdgeInsets.all(AppDimens.SIZE_8),
+              padding: const EdgeInsets.all(AppDimens.size_8),
               decoration: BoxDecoration(
                 color: AppColors.secondaryBrand.withValues(alpha: 0.1),
-                borderRadius: BorderRadius.circular(AppDimens.SIZE_8),
+                borderRadius: BorderRadius.circular(AppDimens.size_8),
               ),
               child: Icon(
                 icon,
                 color: AppColors.secondaryBrand,
-                size: AppDimens.SIZE_20,
+                size: AppDimens.size_20,
               ),
             ),
-            const SizedBox(width: AppDimens.SIZE_16),
+            const SizedBox(width: AppDimens.size_16),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -471,13 +479,13 @@ class _SettingScreenState extends State<SettingScreen> {
                   CustomTextLabel(
                     title,
                     fontWeight: FontWeight.w600,
-                    fontSize: AppDimens.SIZE_16,
+                    fontSize: AppDimens.size_16,
                     color: AppColors.colorTitle,
                   ),
                   const SizedBox(height: 2),
                   CustomTextLabel(
                     subtitle,
-                    fontSize: AppDimens.SIZE_14,
+                    fontSize: AppDimens.size_14,
                     color: AppColors.textMediumGrey,
                   ),
                 ],
@@ -502,10 +510,10 @@ class _SettingScreenState extends State<SettingScreen> {
     return BlocBuilder<LanguageCubit, String>(
       builder: (context, lang) {
         return Container(
-          padding: const EdgeInsets.symmetric(horizontal: AppDimens.SIZE_12),
+          padding: const EdgeInsets.symmetric(horizontal: AppDimens.size_12),
           decoration: BoxDecoration(
             color: AppColors.secondaryBrand.withValues(alpha: 0.1),
-            borderRadius: BorderRadius.circular(AppDimens.SIZE_8),
+            borderRadius: BorderRadius.circular(AppDimens.size_8),
             border: Border.all(
               color: AppColors.secondaryBrand.withValues(alpha: 0.3),
             ),
@@ -533,56 +541,101 @@ class _SettingScreenState extends State<SettingScreen> {
   }
 
   Widget _buildThemeDropdown(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: AppDimens.SIZE_12),
-      decoration: BoxDecoration(
-        color: AppColors.secondaryBrand.withValues(alpha: 0.1),
-        borderRadius: BorderRadius.circular(AppDimens.SIZE_8),
-        border: Border.all(
-          color: AppColors.secondaryBrand.withValues(alpha: 0.3),
-        ),
-      ),
-      child: DropdownButton<String>(
-        value: context.read<ThemeCubit>().state,
-        underline: const SizedBox(),
-        icon: Icon(Icons.keyboard_arrow_down, color: AppColors.secondaryBrand),
-        items: [
-          DropdownMenuItem(
-            value: 'light',
-            child: Text(AppLocalizations.current.light),
+    return BlocBuilder<ThemeCubit, AppThemeState>(
+      builder: (context, themeState) {
+        return Container(
+          padding: const EdgeInsets.symmetric(horizontal: AppDimens.size_12),
+          decoration: BoxDecoration(
+            color: AppColors.secondaryBrand.withValues(alpha: 0.1),
+            borderRadius: BorderRadius.circular(AppDimens.size_8),
+            border: Border.all(
+              color: AppColors.secondaryBrand.withValues(alpha: 0.3),
+            ),
           ),
-          DropdownMenuItem(
-            value: 'dark',
-            child: Text(AppLocalizations.current.dark),
+          child: DropdownButton<String>(
+            value: themeState.mode,
+            underline: const SizedBox(),
+            icon: Icon(
+              Icons.keyboard_arrow_down,
+              color: AppColors.secondaryBrand,
+            ),
+            items: [
+              DropdownMenuItem(
+                value: 'light',
+                child: Text(AppLocalizations.current.light),
+              ),
+              DropdownMenuItem(
+                value: 'dark',
+                child: Text(AppLocalizations.current.dark),
+              ),
+            ],
+            onChanged: (String? value) {
+              if (value != null) {
+                context.read<ThemeCubit>().changeMode(value);
+              }
+            },
           ),
-        ],
-        onChanged: (String? value) {
-          if (value != null) {
-            context.read<ThemeCubit>().changeTheme(value);
-          }
-        },
-      ),
+        );
+      },
+    );
+  }
+
+  Widget _buildBrandDropdown(BuildContext context) {
+    return BlocBuilder<ThemeCubit, AppThemeState>(
+      builder: (context, themeState) {
+        return Container(
+          padding: const EdgeInsets.symmetric(horizontal: AppDimens.size_12),
+          decoration: BoxDecoration(
+            color: AppColors.secondaryBrand.withValues(alpha: 0.1),
+            borderRadius: BorderRadius.circular(AppDimens.size_8),
+            border: Border.all(
+              color: AppColors.secondaryBrand.withValues(alpha: 0.3),
+            ),
+          ),
+          child: DropdownButton<String>(
+            value: themeState.brand,
+            underline: const SizedBox(),
+            icon: Icon(
+              Icons.keyboard_arrow_down,
+              color: AppColors.secondaryBrand,
+            ),
+            items: const [
+              DropdownMenuItem(value: AppBrand.purple, child: Text('Purple')),
+              DropdownMenuItem(value: AppBrand.blue, child: Text('Blue')),
+              DropdownMenuItem(
+                value: AppBrand.terracotta,
+                child: Text('Terracotta'),
+              ),
+            ],
+            onChanged: (String? value) {
+              if (value != null) {
+                context.read<ThemeCubit>().changeBrand(value);
+              }
+            },
+          ),
+        );
+      },
     );
   }
 
   Widget _buildLogoutButton(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: AppDimens.SIZE_12),
+      margin: const EdgeInsets.symmetric(horizontal: AppDimens.size_12),
       child: ElevatedButton.icon(
         onPressed: _onLogout,
         style: ElevatedButton.styleFrom(
           backgroundColor: AppColors.errorRed,
           foregroundColor: Colors.white,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppDimens.SIZE_8),
+            borderRadius: BorderRadius.circular(AppDimens.size_8),
           ),
           elevation: 0,
           shadowColor: Colors.red.withValues(alpha: 0.3),
         ),
-        icon: const Icon(Icons.logout, size: AppDimens.SIZE_18),
+        icon: const Icon(Icons.logout, size: AppDimens.size_18),
         label: CustomTextLabel(
           AppLocalizations.current.logout,
-          fontSize: AppDimens.SIZE_14,
+          fontSize: AppDimens.size_14,
           fontWeight: FontWeight.bold,
           color: AppColors.white,
         ),

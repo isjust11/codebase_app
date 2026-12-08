@@ -43,8 +43,8 @@ class _SplashState extends State<SplashScreen> {
               top: -150,
               left: -50,
               child: Container(
-                width: AppDimens.SIZE_480,
-                height: AppDimens.SIZE_480,
+                width: AppDimens.size_480,
+                height: AppDimens.size_480,
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     colors: [
@@ -52,19 +52,19 @@ class _SplashState extends State<SplashScreen> {
                       AppColors.secondaryBrand.withValues(alpha: 0.2),
                     ],
                   ),
-                  borderRadius: BorderRadius.circular(AppDimens.SIZE_240),
+                  borderRadius: BorderRadius.circular(AppDimens.size_240),
                 ),
               ),
             ),
 
             Positioned(
-              top: AppDimens.SIZE_120,
-              left: AppDimens.SIZE_16,
+              top: AppDimens.size_120,
+              left: AppDimens.size_16,
               child: Column(
                 children: [
                   CustomTextLabel(
                     AppLocalizations.current.welcomeTo,
-                    fontSize: AppDimens.SIZE_24,
+                    fontSize: AppDimens.size_24,
                     color: AppColors.white,
                     fontWeight: FontWeight.bold,
                   ),
@@ -72,14 +72,14 @@ class _SplashState extends State<SplashScreen> {
               ),
             ),
             Positioned(
-              top: AppDimens.SIZE_150,
-              left: AppDimens.SIZE_26,
+              top: AppDimens.size_150,
+              left: AppDimens.size_26,
               child: Column(
                 children: [
-                  const SizedBox(height: AppDimens.SIZE_16),
+                  const SizedBox(height: AppDimens.size_16),
                   CustomTextLabel(
                     AppLocalizations.current.appName,
-                    fontSize: AppDimens.SIZE_36,
+                    fontSize: AppDimens.size_36,
                     color: AppColors.baseColor,
                     fontWeight: FontWeight.w900,
                   ),

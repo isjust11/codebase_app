@@ -107,15 +107,15 @@ class _ConfirmPinBodyState extends State<ConfirmPinBody> {
         if (state is AuthPinVerified && state.result.code == 'verify') {
           Navigator.popUntil(context, (route) => route.isFirst);
         } else if (state is AuthFailure) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(state.message)),
-          );
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text(state.message)));
         }
       },
       child: BaseScreen(
         stateWidget: CustomBlocResult<AuthCubit, AuthState>(
           loadingState: (state) => state is AuthLoading,
-          size: AppDimens.SIZE_32,
+          size: AppDimens.size_32,
           loadingType: LoadingType.threeArchedCircle,
           message: AppLocalizations.current.loading,
           backgroundColor: Colors.black.withValues(alpha: 0.4),
@@ -126,7 +126,7 @@ class _ConfirmPinBodyState extends State<ConfirmPinBody> {
         body: Container(
           decoration: BoxDecoration(color: AppColors.white),
           child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: AppDimens.SIZE_24),
+            padding: EdgeInsets.symmetric(horizontal: AppDimens.size_24),
             child: Center(
               child: SingleChildScrollView(
                 child: Column(
@@ -134,16 +134,16 @@ class _ConfirmPinBodyState extends State<ConfirmPinBody> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: <Widget>[
                     _buildHeader(),
-                    SizedBox(height: AppDimens.SIZE_32),
+                    SizedBox(height: AppDimens.size_32),
 
                     _buildPinInputs(),
-                    SizedBox(height: AppDimens.SIZE_32),
+                    SizedBox(height: AppDimens.size_32),
 
                     _buildVerifyButton(),
-                    SizedBox(height: AppDimens.SIZE_24),
+                    SizedBox(height: AppDimens.size_24),
 
                     _buildResendButton(),
-                    SizedBox(height: AppDimens.SIZE_24),
+                    SizedBox(height: AppDimens.size_24),
 
                     _buildBackToLogin(),
                   ],
@@ -173,30 +173,30 @@ class _ConfirmPinBodyState extends State<ConfirmPinBody> {
             color: AppColors.baseColor,
           ),
         ),
-        SizedBox(height: AppDimens.SIZE_24),
+        SizedBox(height: AppDimens.size_24),
 
         // Title
         CustomTextLabel(
           AppLocalizations.current.verifyAccount,
-          fontSize: AppDimens.SIZE_24,
+          fontSize: AppDimens.size_24,
           fontWeight: FontWeight.w700,
           color: AppColors.textDark,
         ),
-        SizedBox(height: AppDimens.SIZE_12),
+        SizedBox(height: AppDimens.size_12),
 
         // Description
         CustomTextLabel(
           AppLocalizations.current.weHaveSentThePinTo,
-          fontSize: AppDimens.SIZE_16,
+          fontSize: AppDimens.size_16,
           fontWeight: FontWeight.w500,
           color: AppColors.textMediumGrey,
           textAlign: TextAlign.center,
         ),
-        SizedBox(height: AppDimens.SIZE_8),
+        SizedBox(height: AppDimens.size_8),
 
         CustomTextLabel(
           widget.email,
-          fontSize: AppDimens.SIZE_16,
+          fontSize: AppDimens.size_16,
           fontWeight: FontWeight.w600,
           color: AppColors.baseColor,
           textAlign: TextAlign.center,
@@ -210,8 +210,8 @@ class _ConfirmPinBodyState extends State<ConfirmPinBody> {
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: List.generate(4, (index) {
         return Container(
-          width: AppDimens.SIZE_60,
-          height: AppDimens.SIZE_60,
+          width: AppDimens.size_60,
+          height: AppDimens.size_60,
           child: TextFormField(
             controller: _pinControllers[index],
             focusNode: _focusNodes[index],
@@ -219,28 +219,28 @@ class _ConfirmPinBodyState extends State<ConfirmPinBody> {
             keyboardType: TextInputType.number,
             maxLength: 1,
             style: TextStyle(
-              fontSize: AppDimens.SIZE_24,
+              fontSize: AppDimens.size_24,
               fontWeight: FontWeight.w600,
               color: AppColors.textDark,
             ),
             decoration: InputDecoration(
               counterText: '',
               border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(AppDimens.SIZE_12),
+                borderRadius: BorderRadius.circular(AppDimens.size_12),
                 borderSide: BorderSide(
                   color: AppColors.inputBorderLight,
                   width: 2,
                 ),
               ),
               enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(AppDimens.SIZE_12),
+                borderRadius: BorderRadius.circular(AppDimens.size_12),
                 borderSide: BorderSide(
                   color: AppColors.inputBorderLight,
                   width: 2,
                 ),
               ),
               focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(AppDimens.SIZE_12),
+                borderRadius: BorderRadius.circular(AppDimens.size_12),
                 borderSide: BorderSide(color: AppColors.baseColor, width: 2),
               ),
               filled: true,
@@ -272,15 +272,15 @@ class _ConfirmPinBodyState extends State<ConfirmPinBody> {
         foregroundColor: _pinCode.length == 4
             ? AppColors.white
             : AppColors.textMediumGrey,
-        padding: EdgeInsets.symmetric(vertical: AppDimens.SIZE_16),
+        padding: EdgeInsets.symmetric(vertical: AppDimens.size_16),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppDimens.SIZE_16),
+          borderRadius: BorderRadius.circular(AppDimens.size_16),
         ),
       ),
       onPressed: _pinCode.length == 4 ? _verifyPin : null,
       child: CustomTextLabel(
         AppLocalizations.current.verify,
-        fontSize: AppDimens.SIZE_16,
+        fontSize: AppDimens.size_16,
         fontWeight: FontWeight.w600,
         color: _pinCode.length == 4
             ? AppColors.white
@@ -294,7 +294,7 @@ class _ConfirmPinBodyState extends State<ConfirmPinBody> {
       onPressed: _resendPin,
       child: CustomTextLabel(
         AppLocalizations.current.resend,
-        fontSize: AppDimens.SIZE_14,
+        fontSize: AppDimens.size_14,
         fontWeight: FontWeight.w600,
         color: AppColors.baseColor,
       ),
@@ -307,7 +307,7 @@ class _ConfirmPinBodyState extends State<ConfirmPinBody> {
       children: [
         CustomTextLabel(
           AppLocalizations.current.alreadyHaveAccount,
-          fontSize: AppDimens.SIZE_14,
+          fontSize: AppDimens.size_14,
           fontWeight: FontWeight.w500,
           color: AppColors.textMediumGrey,
         ),
@@ -317,7 +317,7 @@ class _ConfirmPinBodyState extends State<ConfirmPinBody> {
           },
           child: CustomTextLabel(
             AppLocalizations.current.login,
-            fontSize: AppDimens.SIZE_14,
+            fontSize: AppDimens.size_14,
             fontWeight: FontWeight.w600,
             color: AppColors.baseColor,
           ),

@@ -105,7 +105,7 @@ class _NewsListScreenState extends State<NewsListScreen>
                     ? Icons.view_list
                     : Icons.view_column,
                 color: AppColors.white,
-                size: AppDimens.SIZE_24,
+                size: AppDimens.size_24,
               ),
             ),
       onSearchCanceled: () {
@@ -201,8 +201,8 @@ class NewsListBlocViewState extends State<NewsListBlocView> {
       child: ListView.separated(
         controller: _scrollController,
         padding: EdgeInsets.symmetric(
-          horizontal: AppDimens.SIZE_16,
-          vertical: AppDimens.SIZE_4,
+          horizontal: AppDimens.size_16,
+          vertical: AppDimens.size_4,
         ),
         itemCount:
             state.newsList.length +
@@ -212,12 +212,12 @@ class NewsListBlocViewState extends State<NewsListBlocView> {
           if (index >= state.newsList.length) {
             return const SizedBox.shrink();
           }
-          return SizedBox(height: AppDimens.SIZE_12);
+          return SizedBox(height: AppDimens.size_12);
         },
         itemBuilder: (context, index) {
           if (index == state.newsList.length && state.isLoadingMore) {
             return const Padding(
-              padding: EdgeInsets.symmetric(vertical: AppDimens.SIZE_12),
+              padding: EdgeInsets.symmetric(vertical: AppDimens.size_12),
               child: Center(child: CircularProgressIndicator()),
             );
           }
@@ -227,11 +227,11 @@ class NewsListBlocViewState extends State<NewsListBlocView> {
               state.newsList.isNotEmpty &&
               state.newsList.length > 10) {
             return Padding(
-              padding: EdgeInsets.symmetric(vertical: AppDimens.SIZE_24),
+              padding: EdgeInsets.symmetric(vertical: AppDimens.size_24),
               child: Center(
                 child: CustomTextLabel(
                   AppLocalizations.current.endOfList,
-                  fontSize: AppDimens.SIZE_14,
+                  fontSize: AppDimens.size_14,
                   color: AppColors.textDark,
                 ),
               ),

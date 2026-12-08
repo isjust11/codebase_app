@@ -50,7 +50,7 @@ class SearchBodyScreen extends StatelessWidget {
       children: [
         Expanded(
           child: ListView.builder(
-            padding: EdgeInsets.all(AppDimens.SIZE_16),
+            padding: EdgeInsets.all(AppDimens.size_16),
             itemCount: state.searchResults.length,
             itemBuilder: (context, index) {
               final result = state.searchResults[index];
@@ -60,7 +60,7 @@ class SearchBodyScreen extends StatelessWidget {
         ),
         if (state.hasMore)
           Padding(
-            padding: EdgeInsets.all(AppDimens.SIZE_16),
+            padding: EdgeInsets.all(AppDimens.size_16),
             child: ElevatedButton(
               onPressed: state.isLoadingMore
                   ? null
@@ -87,20 +87,20 @@ class SearchBodyScreen extends StatelessWidget {
         children: [
           Icon(
             Icons.search_off,
-            size: AppDimens.SIZE_48,
+            size: AppDimens.size_48,
             color: AppColors.textMediumGrey,
           ),
-          SizedBox(height: AppDimens.SIZE_16),
+          SizedBox(height: AppDimens.size_16),
           CustomTextLabel(
             state.message,
-            fontSize: AppDimens.SIZE_16,
+            fontSize: AppDimens.size_16,
             fontWeight: FontWeight.w600,
             color: AppColors.textDark,
           ),
-          SizedBox(height: AppDimens.SIZE_8),
+          SizedBox(height: AppDimens.size_8),
           CustomTextLabel(
             'Thử tìm kiếm với từ khóa khác',
-            fontSize: AppDimens.SIZE_14,
+            fontSize: AppDimens.size_14,
             color: AppColors.textMediumGrey,
           ),
         ],
@@ -115,17 +115,17 @@ class SearchBodyScreen extends StatelessWidget {
         children: [
           Icon(
             Icons.error_outline,
-            size: AppDimens.SIZE_48,
+            size: AppDimens.size_48,
             color: AppColors.errorRed,
           ),
-          SizedBox(height: AppDimens.SIZE_16),
+          SizedBox(height: AppDimens.size_16),
           CustomTextLabel(
             state.message,
-            fontSize: AppDimens.SIZE_16,
+            fontSize: AppDimens.size_16,
             fontWeight: FontWeight.w600,
             color: AppColors.textDark,
           ),
-          SizedBox(height: AppDimens.SIZE_16),
+          SizedBox(height: AppDimens.size_16),
           ElevatedButton(
             onPressed: () =>
                 context.read<SearchBloc>().add(const RefreshSearch()),
@@ -141,10 +141,10 @@ class SearchBodyScreen extends StatelessWidget {
     Map<String, dynamic> result,
   ) {
     return Container(
-      margin: EdgeInsets.only(bottom: AppDimens.SIZE_12),
+      margin: EdgeInsets.only(bottom: AppDimens.size_12),
       decoration: BoxDecoration(
         color: AppColors.white,
-        borderRadius: BorderRadius.circular(AppDimens.SIZE_8),
+        borderRadius: BorderRadius.circular(AppDimens.size_8),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.05),
@@ -154,68 +154,68 @@ class SearchBodyScreen extends StatelessWidget {
         ],
       ),
       child: ListTile(
-        contentPadding: EdgeInsets.all(AppDimens.SIZE_16),
+        contentPadding: EdgeInsets.all(AppDimens.size_16),
         leading: Container(
-          width: AppDimens.SIZE_48,
-          height: AppDimens.SIZE_48,
+          width: AppDimens.size_48,
+          height: AppDimens.size_48,
           decoration: BoxDecoration(
             color: AppColors.lightGreyBackground,
-            borderRadius: BorderRadius.circular(AppDimens.SIZE_8),
+            borderRadius: BorderRadius.circular(AppDimens.size_8),
           ),
           child: Icon(
             _getIconForType(result['type']),
             color: AppColors.primaryBrand,
-            size: AppDimens.SIZE_24,
+            size: AppDimens.size_24,
           ),
         ),
         title: CustomTextLabel(
           result['title'],
-          fontSize: AppDimens.SIZE_14,
+          fontSize: AppDimens.size_14,
           fontWeight: FontWeight.w600,
           color: AppColors.textDark,
         ),
         subtitle: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(height: AppDimens.SIZE_4),
+            SizedBox(height: AppDimens.size_4),
             CustomTextLabel(
               result['description'],
-              fontSize: AppDimens.SIZE_12,
+              fontSize: AppDimens.size_12,
               color: AppColors.textMediumGrey,
               maxLines: 2,
             ),
-            SizedBox(height: AppDimens.SIZE_8),
+            SizedBox(height: AppDimens.size_8),
             Row(
               children: [
                 Container(
                   padding: EdgeInsets.symmetric(
-                    horizontal: AppDimens.SIZE_8,
-                    vertical: AppDimens.SIZE_4,
+                    horizontal: AppDimens.size_8,
+                    vertical: AppDimens.size_4,
                   ),
                   decoration: BoxDecoration(
                     color: AppColors.primaryBrand.withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(AppDimens.SIZE_12),
+                    borderRadius: BorderRadius.circular(AppDimens.size_12),
                   ),
                   child: CustomTextLabel(
                     result['type'],
-                    fontSize: AppDimens.SIZE_10,
+                    fontSize: AppDimens.size_10,
                     color: AppColors.primaryBrand,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
-                SizedBox(width: AppDimens.SIZE_8),
+                SizedBox(width: AppDimens.size_8),
                 if (result['views'] != null)
                   Row(
                     children: [
                       Icon(
                         Icons.visibility,
-                        size: AppDimens.SIZE_12,
+                        size: AppDimens.size_12,
                         color: AppColors.textMediumGrey,
                       ),
-                      SizedBox(width: AppDimens.SIZE_4),
+                      SizedBox(width: AppDimens.size_4),
                       CustomTextLabel(
                         '${result['views']}',
-                        fontSize: AppDimens.SIZE_10,
+                        fontSize: AppDimens.size_10,
                         color: AppColors.textMediumGrey,
                       ),
                     ],
@@ -238,22 +238,22 @@ class SearchBodyScreen extends StatelessWidget {
   ) {
     return Container(
       padding: EdgeInsets.symmetric(
-        horizontal: AppDimens.SIZE_16,
-        vertical: AppDimens.SIZE_8,
+        horizontal: AppDimens.size_16,
+        vertical: AppDimens.size_8,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           CustomTextLabel(
             'Gợi ý tìm kiếm',
-            fontSize: AppDimens.SIZE_14,
+            fontSize: AppDimens.size_14,
             fontWeight: FontWeight.w600,
             color: AppColors.textDark,
           ),
-          SizedBox(height: AppDimens.SIZE_8),
+          SizedBox(height: AppDimens.size_8),
           Wrap(
-            spacing: AppDimens.SIZE_8,
-            runSpacing: AppDimens.SIZE_8,
+            spacing: AppDimens.size_8,
+            runSpacing: AppDimens.size_8,
             children: suggestions.map((suggestion) {
               return GestureDetector(
                 onTap: () => context.read<SearchBloc>().add(
@@ -261,17 +261,17 @@ class SearchBodyScreen extends StatelessWidget {
                 ),
                 child: Container(
                   padding: EdgeInsets.symmetric(
-                    horizontal: AppDimens.SIZE_8,
-                    vertical: AppDimens.SIZE_4,
+                    horizontal: AppDimens.size_8,
+                    vertical: AppDimens.size_4,
                   ),
                   decoration: BoxDecoration(
                     color: AppColors.white,
-                    borderRadius: BorderRadius.circular(AppDimens.SIZE_20),
+                    borderRadius: BorderRadius.circular(AppDimens.size_20),
                     border: Border.all(color: AppColors.border, width: 1),
                   ),
                   child: CustomTextLabel(
                     suggestion,
-                    fontSize: AppDimens.SIZE_12,
+                    fontSize: AppDimens.size_12,
                     color: AppColors.textMediumGrey,
                   ),
                 ),
@@ -287,7 +287,7 @@ class SearchBodyScreen extends StatelessWidget {
     if (searchHistory.isEmpty) return const SizedBox.shrink();
 
     return Container(
-      padding: EdgeInsets.all(AppDimens.SIZE_16),
+      padding: EdgeInsets.all(AppDimens.size_16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -296,7 +296,7 @@ class SearchBodyScreen extends StatelessWidget {
             children: [
               CustomTextLabel(
                 'Lịch sử tìm kiếm',
-                fontSize: AppDimens.SIZE_14,
+                fontSize: AppDimens.size_14,
                 fontWeight: FontWeight.w600,
                 color: AppColors.textDark,
               ),
@@ -308,12 +308,12 @@ class SearchBodyScreen extends StatelessWidget {
                     Icon(
                       Icons.close,
                       color: AppColors.errorRed,
-                      size: AppDimens.SIZE_16,
+                      size: AppDimens.size_16,
                     ),
-                    const SizedBox(width: AppDimens.SIZE_4),
+                    const SizedBox(width: AppDimens.size_4),
                     CustomTextLabel(
                       'Xóa tất cả',
-                      fontSize: AppDimens.SIZE_12,
+                      fontSize: AppDimens.size_12,
                       color: AppColors.errorRed,
                     ),
                   ],
@@ -333,18 +333,18 @@ class SearchBodyScreen extends StatelessWidget {
                 leading: Icon(
                   Icons.history,
                   color: AppColors.textMediumGrey,
-                  size: AppDimens.SIZE_16,
+                  size: AppDimens.size_16,
                 ),
                 title: CustomTextLabel(
                   history,
-                  fontSize: AppDimens.SIZE_14,
+                  fontSize: AppDimens.size_14,
                   color: AppColors.textMediumGrey,
                   fontWeight: FontWeight.w500,
                 ),
                 trailing: Icon(
                   Icons.arrow_forward_ios,
                   color: AppColors.gray,
-                  size: AppDimens.SIZE_12,
+                  size: AppDimens.size_12,
                 ),
                 onTap: () => context.read<SearchBloc>().add(
                   SearchHistoryTapped(history),

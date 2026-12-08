@@ -2,7 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'base_bloc/base_state.dart';
 
-const int DEFAULT_PAGE_SIZE = 12;
+const int default_page_size = 12;
 
 abstract class BaseListCubit<T> extends Cubit<T> {
   int _pageNum = 1;
@@ -46,7 +46,7 @@ abstract class BaseListCubit<T> extends Cubit<T> {
   Map getDataRequest(Map<String, dynamic> mapRequest) {
     Map<String, dynamic> map = {
       "pageNum": _pageNum,
-      "pageSize": DEFAULT_PAGE_SIZE,
+      "pageSize": default_page_size,
     };
     map.addAll(mapRequest);
     return map;

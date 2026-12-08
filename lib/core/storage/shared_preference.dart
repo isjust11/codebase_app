@@ -13,6 +13,7 @@ class SPrefCache {
   static const String PREF_KEY_USER_INFO = "pref_key_user_info";
   static const String PREF_KEY_IS_KEEP_LOGIN = "pref_key_is_keep_login";
   static const String PREF_KEY_THEME = "pref_key_theme";
+  static const String PREF_KEY_BRAND = "pref_key_brand";
   static const String PREF_KEY_REMEMBER_PASSWORD = "pref_key_remember_password";
   static const String PREF_KEY_CARD_VIEW_TYPE = "pref_card_view_type";
   static const String PREF_KEY_SEARCH_DATA = "pref_key_search_data";
@@ -111,6 +112,16 @@ class SharedPreferenceUtil {
   static Future<String> getCurrentTheme() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     return prefs.getString(SPrefCache.PREF_KEY_THEME) ?? 'light';
+  }
+
+  static Future setCurrentBrand(String brand) async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    await prefs.setString(SPrefCache.PREF_KEY_BRAND, brand);
+  }
+
+  static Future<String> getCurrentBrand() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    return prefs.getString(SPrefCache.PREF_KEY_BRAND) ?? 'purple';
   }
 
   static Future setRememberPassword(bool value) async {

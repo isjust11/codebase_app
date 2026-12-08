@@ -16,11 +16,11 @@ class SourceReferenceWidget extends StatelessWidget {
     }
 
     return Container(
-      margin: EdgeInsets.only(top: AppDimens.SIZE_24),
-      padding: EdgeInsets.all(AppDimens.SIZE_16),
+      margin: EdgeInsets.only(top: AppDimens.size_24),
+      padding: EdgeInsets.all(AppDimens.size_16),
       decoration: BoxDecoration(
         color: AppColors.lightBackground,
-        borderRadius: BorderRadius.circular(AppDimens.SIZE_12),
+        borderRadius: BorderRadius.circular(AppDimens.size_12),
         border: Border.all(color: AppColors.lightDividingLine, width: 1),
       ),
       child: Column(
@@ -30,17 +30,17 @@ class SourceReferenceWidget extends StatelessWidget {
           Row(
             children: [
               Icon(Icons.source, size: 20.sw, color: AppColors.primaryBlue),
-              SizedBox(width: AppDimens.SIZE_8),
+              SizedBox(width: AppDimens.size_8),
               CustomTextLabel(
                 'Nguồn tham khảo',
-                fontSize: AppDimens.SIZE_18,
+                fontSize: AppDimens.size_18,
                 fontWeight: FontWeight.bold,
                 color: AppColors.textDark,
               ),
             ],
           ),
 
-          SizedBox(height: AppDimens.SIZE_16),
+          SizedBox(height: AppDimens.size_16),
 
           // Tên/Tiêu đề nguồn
           if (dataSource!.title != null && dataSource!.title!.isNotEmpty)
@@ -115,10 +115,10 @@ class SourceReferenceWidget extends StatelessWidget {
           // Mô tả
           if (dataSource!.description != null &&
               dataSource!.description!.isNotEmpty) ...[
-            SizedBox(height: AppDimens.SIZE_12),
+            SizedBox(height: AppDimens.size_12),
             CustomTextLabel(
               dataSource!.description!,
-              fontSize: AppDimens.SIZE_14,
+              fontSize: AppDimens.size_14,
               color: AppColors.textMediumGrey,
               maxLines: 10,
             ),
@@ -126,22 +126,22 @@ class SourceReferenceWidget extends StatelessWidget {
 
           // Ghi chú
           if (dataSource!.notes != null && dataSource!.notes!.isNotEmpty) ...[
-            SizedBox(height: AppDimens.SIZE_12),
+            SizedBox(height: AppDimens.size_12),
             Container(
-              padding: EdgeInsets.all(AppDimens.SIZE_12),
+              padding: EdgeInsets.all(AppDimens.size_12),
               decoration: BoxDecoration(
                 color: AppColors.cardBackground,
-                borderRadius: BorderRadius.circular(AppDimens.SIZE_8),
+                borderRadius: BorderRadius.circular(AppDimens.size_8),
               ),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Icon(Icons.note, size: 16.sw, color: AppColors.primaryBrand),
-                  SizedBox(width: AppDimens.SIZE_8),
+                  SizedBox(width: AppDimens.size_8),
                   Expanded(
                     child: CustomTextLabel(
                       dataSource!.notes!,
-                      fontSize: AppDimens.SIZE_13,
+                      fontSize: AppDimens.size_13,
                       color: AppColors.textDark,
                     ),
                   ),
@@ -160,26 +160,26 @@ class SourceReferenceWidget extends StatelessWidget {
     required String value,
   }) {
     return Padding(
-      padding: EdgeInsets.only(bottom: AppDimens.SIZE_12),
+      padding: EdgeInsets.only(bottom: AppDimens.size_12),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Icon(icon, size: 16.sw, color: AppColors.textMediumGrey),
-          SizedBox(width: AppDimens.SIZE_8),
+          SizedBox(width: AppDimens.size_8),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 CustomTextLabel(
                   label,
-                  fontSize: AppDimens.SIZE_12,
+                  fontSize: AppDimens.size_12,
                   color: AppColors.textMediumGrey,
                   fontWeight: FontWeight.w500,
                 ),
-                SizedBox(height: AppDimens.SIZE_4),
+                SizedBox(height: AppDimens.size_4),
                 CustomTextLabel(
                   value,
-                  fontSize: AppDimens.SIZE_14,
+                  fontSize: AppDimens.size_14,
                   color: AppColors.textDark,
                 ),
               ],

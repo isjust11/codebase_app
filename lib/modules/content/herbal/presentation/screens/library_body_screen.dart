@@ -120,12 +120,12 @@ class _LibraryBodyScreenState extends State<LibraryBodyScreen>
   Widget _buildTabBar() {
     return Container(
       margin: const EdgeInsets.symmetric(
-        horizontal: AppDimens.SIZE_12,
-        vertical: AppDimens.SIZE_4,
+        horizontal: AppDimens.size_12,
+        vertical: AppDimens.size_4,
       ),
       decoration: BoxDecoration(
         color: AppColors.white,
-        borderRadius: BorderRadius.circular(AppDimens.SIZE_8),
+        borderRadius: BorderRadius.circular(AppDimens.size_8),
       ),
       child: TabBar(
         padding: EdgeInsets.zero,
@@ -133,17 +133,17 @@ class _LibraryBodyScreenState extends State<LibraryBodyScreen>
         indicatorSize: TabBarIndicatorSize.tab,
         indicator: BoxDecoration(
           color: AppColors.secondaryBrand,
-          borderRadius: BorderRadius.circular(AppDimens.SIZE_8),
+          borderRadius: BorderRadius.circular(AppDimens.size_8),
         ),
         dividerColor: Colors.transparent,
         labelStyle: const TextStyle(
           fontWeight: FontWeight.w600,
-          fontSize: AppDimens.SIZE_14,
+          fontSize: AppDimens.size_14,
           color: AppColors.white,
         ),
         unselectedLabelStyle: const TextStyle(
           fontWeight: FontWeight.w500,
-          fontSize: AppDimens.SIZE_14,
+          fontSize: AppDimens.size_14,
           color: AppColors.textDark,
         ),
         onTap: (value) => _tabController.animateTo(value),
@@ -152,8 +152,8 @@ class _LibraryBodyScreenState extends State<LibraryBodyScreen>
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(Icons.eco, size: AppDimens.SIZE_24),
-                const SizedBox(width: AppDimens.SIZE_8),
+                Icon(Icons.eco, size: AppDimens.size_24),
+                const SizedBox(width: AppDimens.size_8),
                 Text(AppLocalizations.current.herbal),
               ],
             ),
@@ -162,8 +162,8 @@ class _LibraryBodyScreenState extends State<LibraryBodyScreen>
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(Icons.admin_panel_settings, size: AppDimens.SIZE_24),
-                const SizedBox(width: AppDimens.SIZE_8),
+                Icon(Icons.admin_panel_settings, size: AppDimens.size_24),
+                const SizedBox(width: AppDimens.size_8),
                 Text(AppLocalizations.current.teacher),
               ],
             ),
@@ -204,7 +204,7 @@ class _LibraryBodyScreenState extends State<LibraryBodyScreen>
             child: CustomTextLabel(
               AppLocalizations.current.noDataAvailable,
               color: AppColors.disabledGrey,
-              fontSize: AppDimens.SIZE_14,
+              fontSize: AppDimens.size_14,
             ),
           ),
         );
@@ -243,7 +243,7 @@ class _LibraryBodyScreenState extends State<LibraryBodyScreen>
             child: CustomTextLabel(
               AppLocalizations.current.noDataAvailable,
               color: AppColors.disabledGrey,
-              fontSize: AppDimens.SIZE_14,
+              fontSize: AppDimens.size_14,
             ),
           ),
         );
@@ -259,8 +259,8 @@ class _LibraryBodyScreenState extends State<LibraryBodyScreen>
       child: ListView.builder(
         controller: _herbalScrollController,
         padding: EdgeInsets.symmetric(
-          horizontal: AppDimens.SIZE_16,
-          vertical: AppDimens.SIZE_4,
+          horizontal: AppDimens.size_16,
+          vertical: AppDimens.size_4,
         ),
         itemCount: herbals.length + 1,
         itemBuilder: (context, index) {
@@ -282,7 +282,7 @@ class _LibraryBodyScreenState extends State<LibraryBodyScreen>
             thumbnail: herbal.thumbnail,
             createdAt: herbal.createdAt,
             summary: herbal.summary,
-            margin: const EdgeInsets.only(bottom: AppDimens.SIZE_8),
+            margin: const EdgeInsets.only(bottom: AppDimens.size_8),
           );
         },
       ),
@@ -297,8 +297,8 @@ class _LibraryBodyScreenState extends State<LibraryBodyScreen>
       child: ListView.builder(
         controller: _authorScrollController,
         padding: EdgeInsets.symmetric(
-          horizontal: AppDimens.SIZE_16,
-          vertical: AppDimens.SIZE_4,
+          horizontal: AppDimens.size_16,
+          vertical: AppDimens.size_4,
         ),
         itemCount: authors.length + 1,
         itemBuilder: (context, index) {
@@ -319,7 +319,7 @@ class _LibraryBodyScreenState extends State<LibraryBodyScreen>
             title: author.name ?? AppLocalizations.current.noDataAvailable,
             thumbnail: author.avatar ?? author.portrait,
             createdAt: author.createdAt?.toIso8601String(),
-            margin: const EdgeInsets.only(bottom: AppDimens.SIZE_8),
+            margin: const EdgeInsets.only(bottom: AppDimens.size_8),
             summary:
                 author.biography ??
                 author.career ??
@@ -332,17 +332,17 @@ class _LibraryBodyScreenState extends State<LibraryBodyScreen>
             //         children: [
             //           Row(
             //             children: [
-            //               const Icon(Icons.visibility, size: AppDimens.SIZE_16),
-            //               const SizedBox(width: AppDimens.SIZE_4),
+            //               const Icon(Icons.visibility, size: AppDimens.size_16),
+            //               const SizedBox(width: AppDimens.size_4),
             //               CustomTextLabel('${author.viewCount}'),
             //             ],
             //           ),
-            //           const SizedBox(width: AppDimens.SIZE_16),
+            //           const SizedBox(width: AppDimens.size_16),
             //           if (author.likeCount != null)
             //             Row(
             //               children: [
-            //                 const Icon(Icons.favorite, size: AppDimens.SIZE_16),
-            //                 const SizedBox(width: AppDimens.SIZE_4),
+            //                 const Icon(Icons.favorite, size: AppDimens.size_16),
+            //                 const SizedBox(width: AppDimens.size_4),
             //                 CustomTextLabel('${author.likeCount}'),
             //               ],
             //             ),

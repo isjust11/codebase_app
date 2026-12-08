@@ -90,22 +90,22 @@ class _HeaderTypingWidgetState extends State<HeaderTypingWidget> {
           },
           child: Container(
             width: double.infinity,
-            height: AppDimens.SIZE_64,
+            height: AppDimens.size_64,
             decoration: BoxDecoration(
               color: AppColors.primaryBlue.withValues(alpha: 0.2),
             ),
             child: Padding(
               padding: const EdgeInsets.symmetric(
-                horizontal: AppDimens.SIZE_12,
-                vertical: AppDimens.SIZE_8,
+                horizontal: AppDimens.size_12,
+                vertical: AppDimens.size_8,
               ),
               child: Row(
                 children: [
                   Expanded(
                     child: Container(
                       padding: EdgeInsets.symmetric(
-                        horizontal: AppDimens.SIZE_12,
-                        vertical: AppDimens.SIZE_10,
+                        horizontal: AppDimens.size_12,
+                        vertical: AppDimens.size_10,
                       ),
                       child: CustomTextLabel(
                         _typewriterIndex == 0
@@ -115,7 +115,7 @@ class _HeaderTypingWidgetState extends State<HeaderTypingWidget> {
                                 _typewriterIndex,
                               ),
                         color: AppColors.primaryBlue,
-                        fontSize: AppDimens.SIZE_12,
+                        fontSize: AppDimens.size_12,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -123,7 +123,7 @@ class _HeaderTypingWidgetState extends State<HeaderTypingWidget> {
                   Icon(
                     Icons.search,
                     color: AppColors.primaryBlue,
-                    size: AppDimens.SIZE_18,
+                    size: AppDimens.size_18,
                     fontWeight: FontWeight.bold,
                   ),
                 ],

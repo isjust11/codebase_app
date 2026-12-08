@@ -193,25 +193,25 @@ class _LibraryDetailScreenState extends State<LibraryDetailScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _buildTitleSection(),
-          SizedBox(height: AppDimens.SIZE_8),
+          SizedBox(height: AppDimens.size_8),
           _buildStatsSection(),
-          SizedBox(height: AppDimens.SIZE_8),
+          SizedBox(height: AppDimens.size_8),
           _buildSummarySection(),
-          SizedBox(height: AppDimens.SIZE_8),
+          SizedBox(height: AppDimens.size_8),
           _buildScientificInfoSection(),
-          SizedBox(height: AppDimens.SIZE_8),
+          SizedBox(height: AppDimens.size_8),
           _buildMedicinalPropertiesSection(),
-          SizedBox(height: AppDimens.SIZE_8),
+          SizedBox(height: AppDimens.size_8),
           _buildPreparationMethodsSection(),
-          SizedBox(height: AppDimens.SIZE_8),
+          SizedBox(height: AppDimens.size_8),
           _buildDosageSection(),
-          SizedBox(height: AppDimens.SIZE_8),
+          SizedBox(height: AppDimens.size_8),
           _buildContraindicationsSection(),
-          SizedBox(height: AppDimens.SIZE_8),
+          SizedBox(height: AppDimens.size_8),
           _buildSideEffectsSection(),
-          SizedBox(height: AppDimens.SIZE_8),
+          SizedBox(height: AppDimens.size_8),
           _buildDetailedContentSection(),
-          SizedBox(height: AppDimens.SIZE_8),
+          SizedBox(height: AppDimens.size_8),
         ],
       ),
     );
@@ -232,7 +232,7 @@ class _LibraryDetailScreenState extends State<LibraryDetailScreen> {
           maxLines: 3,
         ),
         if (commonNames != null && commonNames.isNotEmpty) ...[
-          SizedBox(height: AppDimens.SIZE_8),
+          SizedBox(height: AppDimens.size_8),
           CustomTextLabel(
             'Tên khác: $commonNames',
             fontSize: 14.sw,
@@ -257,12 +257,12 @@ class _LibraryDetailScreenState extends State<LibraryDetailScreen> {
                 Icons.visibility,
                 '${AppLocalizations.current.viewCount} $viewCount',
               ),
-              SizedBox(width: AppDimens.SIZE_8),
+              SizedBox(width: AppDimens.size_8),
               _buildStatItem(
                 Icons.favorite,
                 '${AppLocalizations.current.likeCount} $likeCount',
               ),
-              SizedBox(width: AppDimens.SIZE_8),
+              SizedBox(width: AppDimens.size_8),
             ],
           );
         }
@@ -275,7 +275,7 @@ class _LibraryDetailScreenState extends State<LibraryDetailScreen> {
     return Row(
       children: [
         Icon(icon, size: 16.sw, color: AppColors.textMediumGrey),
-        SizedBox(width: AppDimens.SIZE_4),
+        SizedBox(width: AppDimens.size_4),
         CustomTextLabel(text, fontSize: 12.sw, color: AppColors.textMediumGrey),
       ],
     );

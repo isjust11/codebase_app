@@ -5,7 +5,13 @@ import 'package:codebase_app/gen/i18n/generated_locales/l10n.dart';
 import 'package:codebase_app/core/theme/resources.dart';
 import 'package:codebase_app/core/widgets/widget.dart';
 
+enum CustomDialogVariant { success, confirm, error, info }
+
 class CustomDialogUtil {
+  static const _imgSuccess = 'assets/images/noti/ic_dialog_success.png';
+  static const _imgConfirm = 'assets/images/noti/ic_dialog_confirm.png';
+  static const _imgFail = 'assets/images/noti/ic_dialog_fail.png';
+
   static Future<T?> showDialogSuccess<T>(
     BuildContext context, {
     onSubmit,
@@ -39,11 +45,12 @@ class CustomDialogUtil {
       barrierDismissible: barrierDismissible,
       context: context,
       builder: (BuildContext context) => CustomDialog(
+        variant: CustomDialogVariant.success,
         title: title,
-        image: image ?? "Assets.images.icDialogSuccess",
+        image: image ?? _imgSuccess,
         content: content,
         onSubmit: onSubmit,
-        titleSubmit: titleSubmit ?? AppLocalizations.of(context).agree,
+        titleSubmit: submit,
       ),
     );
   }
@@ -62,7 +69,8 @@ class CustomDialogUtil {
     String? titleSubmit,
   }) {
     final submit = titleSubmit ?? AppLocalizations.of(context).agree;
-    final cancel = hideCancel ? null : (titleCancel ?? AppLocalizations.current.close);
+    final cancel =
+        hideCancel ? null : (titleCancel ?? AppLocalizations.current.close);
     if (BasePlatform.isCupertino(context)) {
       return showCupertinoDialog<T>(
         context: context,
@@ -95,15 +103,15 @@ class CustomDialogUtil {
       barrierDismissible: barrierDismissible,
       context: context,
       builder: (BuildContext context) => CustomDialog(
+        variant: CustomDialogVariant.confirm,
+        title: title,
         content: content,
         autoPopWhenPressSubmit: autoPopWhenPressSubmit,
-        image: image ?? "Assets.images.icDialogConfirm",
-        titleSubmit: titleSubmit ?? AppLocalizations.of(context).agree,
+        image: image ?? _imgConfirm,
+        titleSubmit: submit,
         onSubmit: onSubmit,
         onCancel: onCancel,
-        titleCancel: hideCancel
-            ? null
-            : (titleCancel ?? AppLocalizations.current.close),
+        titleCancel: cancel,
       ),
     );
   }
@@ -141,10 +149,12 @@ class CustomDialogUtil {
       barrierDismissible: barrierDismissible,
       context: context,
       builder: (BuildContext context) => CustomDialog(
+        variant: CustomDialogVariant.error,
+        title: title,
         content: content,
-        image: image ?? "Assets.images.icDialogFail",
+        image: image ?? _imgFail,
         onCancel: onCancel,
-        titleCancel: titleCancel ?? AppLocalizations.current.close,
+        titleCancel: cancel,
       ),
     );
   }
@@ -169,30 +179,41 @@ class CustomDialogUtil {
       initialDate = firstDate;
     }
     if (!BasePlatform.isCupertino(context)) {
-      material.showDatePicker(
-        context: context,
-        initialDate: initialDate,
-        firstDate: firstDate,
-        lastDate: lastDate,
-      ).then((value) {
-        if (value != null) onDateTimeChanged?.call(value);
-      });
+      material
+          .showDatePicker(
+            context: context,
+            initialDate: initialDate,
+            firstDate: firstDate,
+            lastDate: lastDate,
+          )
+          .then((value) {
+            if (value != null) onDateTimeChanged?.call(value);
+          });
       return;
     }
+    final tokens = AppColorTokens.of(context);
     showModalBottomSheet(
       isScrollControlled: true,
       context: context,
+      backgroundColor: Colors.transparent,
       builder: (_) => Container(
-        decoration: const BoxDecoration(
-          color: Color.fromARGB(255, 255, 255, 255),
-          borderRadius: BorderRadius.vertical(top: Radius.circular(10)),
+        decoration: BoxDecoration(
+          color: tokens.surface,
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
         ),
-        height: 500,
+        height: 420,
         child: Column(
           children: [
+            const SizedBox(height: 8),
             Container(
-              height: 400,
-              color: AppColors.white,
+              width: 36,
+              height: 4,
+              decoration: BoxDecoration(
+                color: tokens.border,
+                borderRadius: BorderRadius.circular(2),
+              ),
+            ),
+            Expanded(
               child: CupertinoDatePicker(
                 mode: mode ?? CupertinoDatePickerMode.date,
                 minimumDate: firstDate,
@@ -203,15 +224,19 @@ class CustomDialogUtil {
                 },
               ),
             ),
-            CupertinoButton(
-              child: CustomTextLabel(
-                AppLocalizations.current.done,
-                fontSize: 16,
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+              child: BaseButton(
+                type: BaseButtonType.primary,
+                title: AppLocalizations.current.done,
+                width: double.infinity,
+                borderRadius: 12,
+                animateOnInit: false,
+                onTap: () {
+                  Navigator.of(context).pop();
+                  onDateTimeChanged(valueSelect);
+                },
               ),
-              onPressed: () {
-                Navigator.of(context).pop();
-                onDateTimeChanged(valueSelect);
-              },
             ),
           ],
         ),
@@ -226,48 +251,39 @@ class CustomDialogUtil {
   }) {
     return showDialog(
       context: context,
-      builder: (BuildContext context) => Dialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        child: Wrap(
-          children: [
-            Column(
+      builder: (BuildContext context) {
+        final tokens = AppColorTokens.of(context);
+        return Dialog(
+          backgroundColor: tokens.surface,
+          elevation: 0,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20),
+          ),
+          insetPadding: const EdgeInsets.symmetric(horizontal: 28),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 24, 20, 20),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                titleWidget ?? Container(),
-                SizedBox(height: 20),
-                contentWidget ?? Container(),
-                SizedBox(height: 20),
-                Center(
-                  child: BaseButton(
-                    decoration: BoxDecoration(
-                      color: AppColors.baseColor,
-                      borderRadius: BorderRadius.circular(15),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Color(0x40000000),
-                          offset: Offset(0, 3),
-                          blurRadius: 1,
-                        ),
-                      ],
-                    ),
-                    wrapChild: true,
-                    padding: EdgeInsets.symmetric(horizontal: 20, vertical: 5),
-                    alignment: Alignment.center,
-                    onTap: () => Navigator.of(context).pop(),
-                    child: CustomTextLabel(
-                      "OK",
-                      fontWeight: FontWeight.w500,
-                      color: Colors.white,
-                      fontSize: 15,
-                    ),
-                  ),
+                if (titleWidget != null) ...[
+                  titleWidget,
+                  const SizedBox(height: 12),
+                ],
+                if (contentWidget != null) contentWidget,
+                const SizedBox(height: 20),
+                BaseButton(
+                  type: BaseButtonType.primary,
+                  title: 'OK',
+                  borderRadius: 12,
+                  animateOnInit: false,
+                  onTap: () => Navigator.of(context).pop(),
                 ),
-                SizedBox(height: 10),
               ],
             ),
-          ],
-        ),
-      ),
+          ),
+        );
+      },
     );
   }
 }
@@ -291,68 +307,66 @@ class OptionItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: () {
-        Navigator.pop(context);
-        if (onTap != null) {
-          onTap!();
-        }
-      },
-      child: Container(
-        width: width ?? 300.0,
-        height: height ?? 60.0,
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(8),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withAlpha((0.08 * 255).round()),
-              blurRadius: 12,
-              offset: Offset(0.0, 2.0),
-            ),
-          ],
-        ),
-        child: Row(
-          children: [
-            imageKey == null
-                ? Container()
-                : Container(
-                    width: height ?? 60.0,
-                    height: height ?? 60.0,
-                    decoration: BoxDecoration(
-                      color: AppColors.gray,
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    alignment: Alignment.center,
-                    child: Image.asset(
-                      imageKey!,
-                      width: imageSize ?? 24,
-                      height: imageSize ?? 24,
+    final tokens = AppColorTokens.of(context);
+    return Material(
+      color: tokens.surface,
+      borderRadius: BorderRadius.circular(12),
+      elevation: 0,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(12),
+        onTap: () {
+          Navigator.pop(context);
+          onTap?.call();
+        },
+        child: Container(
+          width: width ?? 300.0,
+          height: height ?? 60.0,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: tokens.border.withValues(alpha: 0.6)),
+          ),
+          child: Row(
+            children: [
+              if (imageKey != null)
+                Container(
+                  width: height ?? 60.0,
+                  height: height ?? 60.0,
+                  decoration: BoxDecoration(
+                    color: tokens.surfaceDisabled,
+                    borderRadius: const BorderRadius.horizontal(
+                      left: Radius.circular(12),
                     ),
                   ),
-            Expanded(
-              child: Container(
-                margin: EdgeInsets.only(left: 18),
-                height: 21,
-                child: textKey == null
-                    ? Container()
-                    : CustomTextLabel(
-                        textKey,
-                        fontSize: 16,
-                        color: AppColors.gray,
-                        fontWeight: FontWeight.w500,
-                      ),
+                  alignment: Alignment.center,
+                  child: Image.asset(
+                    imageKey!,
+                    width: imageSize ?? 24,
+                    height: imageSize ?? 24,
+                  ),
+                ),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 16),
+                  child: textKey == null
+                      ? const SizedBox.shrink()
+                      : CustomTextLabel(
+                          textKey,
+                          fontSize: 16,
+                          color: tokens.title,
+                          fontWeight: FontWeight.w500,
+                        ),
+                ),
               ),
-            ),
-            Container(
-              margin: EdgeInsets.only(left: 12, right: 12),
-              child: Icon(
-                Icons.arrow_forward_ios,
-                size: 16,
-                color: AppColors.gray,
+              Padding(
+                padding: const EdgeInsets.only(left: 8, right: 12),
+                child: Icon(
+                  Icons.arrow_forward_ios_rounded,
+                  size: 14,
+                  color: tokens.hint,
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -370,6 +384,7 @@ class CustomDialog extends StatelessWidget {
   final String? title;
   final Key? keyInputValue;
   final bool autoPopWhenPressSubmit;
+  final CustomDialogVariant variant;
 
   const CustomDialog({
     super.key,
@@ -383,117 +398,194 @@ class CustomDialog extends StatelessWidget {
     this.keyInputValue,
     this.onCancel,
     this.autoPopWhenPressSubmit = true,
+    this.variant = CustomDialogVariant.info,
   });
 
   @override
   Widget build(BuildContext context) {
+    final tokens = AppColorTokens.of(context);
+    final hasSubmit = titleSubmit?.isNotEmpty ?? false;
+    final hasCancel = titleCancel?.isNotEmpty ?? false;
+
     return Dialog(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      insetPadding: const EdgeInsets.only(left: 25, right: 25),
-      child: Stack(
-        children: [
-          Wrap(
-            children: [
-              Column(
-                children: [
-                  if (image?.isNotEmpty ?? false)
-                    Container(
-                      margin: EdgeInsets.only(top: 20),
-                      child: Image.asset(image!, height: 100),
-                    ),
-                  Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 10,
-                    ),
-                    child: Column(
-                      children: [
-                        Container(
-                          margin: EdgeInsets.only(bottom: 20),
-                          child:
-                              contentWidget ??
-                              CustomTextLabel(
-                                content,
-                                fontSize: 16,
-                                fontWeight: FontWeight.w400,
-                                color: Colors.black,
-                                textAlign: TextAlign.center,
-                                // shadows: [
-                                //   Shadow(
-                                //       color: Color(0x40000000),
-                                //       offset: Offset(0,3),
-                                //       blurRadius: 3
-                                //   )
-                                // ],
-                              ),
-                        ),
-                        Column(
-                          children: [
-                            if (titleSubmit?.isNotEmpty ?? false)
-                              BaseButton(
-                                title: titleSubmit,
-                                wrapChild: true,
-                                padding: EdgeInsets.symmetric(
-                                  vertical: 12,
-                                  horizontal: 20,
-                                ),
-                                margin: EdgeInsets.only(bottom: 10),
-                                onTap: () {
-                                  if (keyInputValue
-                                      is GlobalKey<TextFieldState>) {
-                                    if (((keyInputValue
-                                                as GlobalKey<TextFieldState>)
-                                            .currentState
-                                            ?.isValid ??
-                                        false)) {
-                                      Navigator.of(context).pop();
-                                      onSubmit?.call();
-                                    }
-                                  } else {
-                                    if (autoPopWhenPressSubmit) {
-                                      Navigator.of(context).pop();
-                                    }
-                                    onSubmit?.call();
-                                  }
-                                },
-                              ),
-                            if (titleCancel?.isNotEmpty ?? false)
-                              // Expanded(
-                              //   child:
-                              BaseButton(
-                                wrapChild: true,
-                                backgroundColor: Colors.transparent,
-                                borderRadius: 10,
-                                margin: EdgeInsets.symmetric(horizontal: 5),
-                                padding: EdgeInsets.symmetric(
-                                  horizontal: 20,
-                                  vertical: 12,
-                                ),
-                                // title: titleCancel,
-                                child: CustomTextLabel(
-                                  titleCancel,
-                                  color: AppColors.baseColor,
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                                // titleColor: Colors.black,
-                                onTap: () {
-                                  Navigator.of(context).pop();
-                                  onCancel?.call();
-                                },
-                              ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
+      backgroundColor: tokens.surface,
+      elevation: 0,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      insetPadding: const EdgeInsets.symmetric(horizontal: 28),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 28, 20, 20),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            _DialogHero(image: image, variant: variant, tokens: tokens),
+            if (title?.isNotEmpty ?? false) ...[
+              const SizedBox(height: 16),
+              CustomTextLabel(
+                title,
+                fontSize: 18,
+                fontWeight: FontWeight.w700,
+                color: tokens.title,
+                textAlign: TextAlign.center,
               ),
             ],
-          ),
-        ],
+            if (contentWidget != null || (content?.isNotEmpty ?? false)) ...[
+              SizedBox(height: (title?.isNotEmpty ?? false) ? 8 : 16),
+              contentWidget ??
+                  CustomTextLabel(
+                    content,
+                    fontSize: 15,
+                    fontWeight: FontWeight.w400,
+                    color: tokens.hint,
+                    textAlign: TextAlign.center,
+                    fontHeight: 1.45,
+                  ),
+            ],
+            if (hasSubmit || hasCancel) ...[
+              const SizedBox(height: 24),
+              if (hasSubmit && hasCancel)
+                Row(
+                  children: [
+                    Expanded(
+                      child: BaseButton(
+                        type: BaseButtonType.outline,
+                        title: titleCancel,
+                        borderRadius: 12,
+                        animateOnInit: false,
+                        onTap: () {
+                          Navigator.of(context).pop();
+                          onCancel?.call();
+                        },
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: BaseButton(
+                        type: variant == CustomDialogVariant.error
+                            ? BaseButtonType.danger
+                            : BaseButtonType.primary,
+                        title: titleSubmit,
+                        borderRadius: 12,
+                        animateOnInit: false,
+                        onTap: () => _onSubmit(context),
+                      ),
+                    ),
+                  ],
+                )
+              else if (hasSubmit)
+                BaseButton(
+                  type: variant == CustomDialogVariant.error
+                      ? BaseButtonType.danger
+                      : BaseButtonType.primary,
+                  title: titleSubmit,
+                  width: double.infinity,
+                  borderRadius: 12,
+                  animateOnInit: false,
+                  onTap: () => _onSubmit(context),
+                )
+              else
+                BaseButton(
+                  type: variant == CustomDialogVariant.error
+                      ? BaseButtonType.outline
+                      : BaseButtonType.primary,
+                  title: titleCancel,
+                  foregroundColor: variant == CustomDialogVariant.error
+                      ? tokens.error
+                      : null,
+                  borderColor: variant == CustomDialogVariant.error
+                      ? tokens.error
+                      : null,
+                  width: double.infinity,
+                  borderRadius: 12,
+                  animateOnInit: false,
+                  onTap: () {
+                    Navigator.of(context).pop();
+                    onCancel?.call();
+                  },
+                ),
+            ],
+          ],
+        ),
       ),
+    );
+  }
+
+  void _onSubmit(BuildContext context) {
+    if (keyInputValue is GlobalKey<TextFieldState>) {
+      final valid =
+          (keyInputValue as GlobalKey<TextFieldState>).currentState?.isValid ??
+          false;
+      if (!valid) return;
+      Navigator.of(context).pop();
+      onSubmit?.call();
+      return;
+    }
+    if (autoPopWhenPressSubmit) {
+      Navigator.of(context).pop();
+    }
+    onSubmit?.call();
+  }
+}
+
+class _DialogHero extends StatelessWidget {
+  final String? image;
+  final CustomDialogVariant variant;
+  final AppColorTokens tokens;
+
+  const _DialogHero({
+    required this.image,
+    required this.variant,
+    required this.tokens,
+  });
+
+  Color get _accent {
+    switch (variant) {
+      case CustomDialogVariant.success:
+        return AppColors.successGreen;
+      case CustomDialogVariant.error:
+        return tokens.error;
+      case CustomDialogVariant.confirm:
+        return tokens.primary;
+      case CustomDialogVariant.info:
+        return tokens.secondary;
+    }
+  }
+
+  IconData get _fallbackIcon {
+    switch (variant) {
+      case CustomDialogVariant.success:
+        return Icons.check_rounded;
+      case CustomDialogVariant.error:
+        return Icons.close_rounded;
+      case CustomDialogVariant.confirm:
+        return Icons.help_outline_rounded;
+      case CustomDialogVariant.info:
+        return Icons.info_outline_rounded;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final accent = _accent;
+    return Container(
+      width: 72,
+      height: 72,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: accent.withValues(alpha: 0.12),
+      ),
+      alignment: Alignment.center,
+      child: image?.isNotEmpty == true
+          ? Image.asset(
+              image!,
+              height: 44,
+              width: 44,
+              errorBuilder: (_, __, ___) => Icon(
+                _fallbackIcon,
+                size: 32,
+                color: accent,
+              ),
+            )
+          : Icon(_fallbackIcon, size: 32, color: accent),
     );
   }
 }

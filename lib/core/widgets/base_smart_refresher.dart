@@ -25,7 +25,7 @@ class CustomSmartRefresher extends StatelessWidget {
     this.enablePullDown = true,
     required this.listData,
     required this.itemBuilder,
-    this.heightSeparator = AppDimens.SIZE_0,
+    this.heightSeparator = AppDimens.size_0,
     this.colorSeparator = Colors.transparent,
     this.padding = const EdgeInsets.all(0),
     this.marginSeparator = const EdgeInsets.all(0),
@@ -42,14 +42,14 @@ class CustomSmartRefresher extends StatelessWidget {
       header: WaterDropMaterialHeader(),
       footer: CustomFooter(
         builder: (BuildContext context, LoadStatus? mode) {
-          Widget body = Container(height: AppDimens.SIZE_0);
+          Widget body = Container(height: AppDimens.size_0);
           if (mode == LoadStatus.loading) {
             body = SizedBox(
-              height: AppDimens.SIZE_55,
+              height: AppDimens.size_55,
               child: Center(child: CupertinoActivityIndicator()),
             );
           } else if (mode == LoadStatus.idle) {
-            body = SizedBox(height: AppDimens.SIZE_0, child: Center());
+            body = SizedBox(height: AppDimens.size_0, child: Center());
           }
           return body;
         },

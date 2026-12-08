@@ -1,6 +1,5 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:codebase_app/core/theme/colors.dart';
 import 'package:codebase_app/core/widgets/base_platform.dart';
 
 class BaseProgressIndicator extends StatefulWidget {
@@ -42,7 +41,7 @@ class _BaseProgressIndicatorState
   @override
   Widget buildIos(BuildContext context) {
     final indicator = CupertinoActivityIndicator(
-      color: widget.color ?? AppColors.baseColor,
+      color: widget.color ?? tokens.primary,
       radius: (widget.size ?? 20) / 2,
     );
     return widget.size == null
@@ -52,10 +51,9 @@ class _BaseProgressIndicatorState
 
   @override
   Widget buildAndroid(BuildContext context) {
-    final color = widget.color ?? AppColors.baseColor;
+    final color = widget.color ?? tokens.primary;
     final backgroundColor =
-        widget.color?.withValues(alpha: 0.2) ??
-        AppColors.baseColorBorderTextField;
+        widget.color?.withValues(alpha: 0.2) ?? tokens.border;
 
     final loading = AnimatedBuilder(
       animation: _controller,

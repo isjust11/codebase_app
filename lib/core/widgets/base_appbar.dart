@@ -1,8 +1,10 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:scale_size/scale_size.dart';
 
 import 'package:codebase_app/core/theme/resources.dart';
+import 'base_motion.dart';
 import 'base_platform.dart';
 import 'custom_text_label.dart';
 
@@ -15,6 +17,8 @@ class BaseAppBar extends BasePlatformWidget implements PreferredSizeWidget {
   final Color? backgroundColor;
   final VoidCallback? onBackTap;
   final bool? centerTitle;
+  final bool animateOnInit;
+  final bool enableHaptics;
 
   const BaseAppBar({
     super.key,
@@ -26,17 +30,28 @@ class BaseAppBar extends BasePlatformWidget implements PreferredSizeWidget {
     this.customTitle,
     this.onBackTap,
     this.centerTitle = true,
+    this.animateOnInit = true,
+    this.enableHaptics = true,
   });
+
+  @override
+  Widget build(BuildContext context) {
+    return BaseEnter(
+      animateOnInit: animateOnInit,
+      begin: const Offset(0, -0.35),
+      child: super.build(context),
+    );
+  }
 
   @override
   Widget buildAndroid(BuildContext context) {
     return AppBar(
       title: _buildTitle(context),
       centerTitle: centerTitle,
-      backgroundColor: backgroundColor ?? AppColors.secondaryBrand,
+      backgroundColor: backgroundColor ?? tokensOf(context).secondary,
       elevation: 0,
       automaticallyImplyLeading: false,
-      leadingWidth: AppDimens.SIZE_40,
+      leadingWidth: AppDimens.size_40,
       leading: _buildLeading(context),
       actions: actions,
     );
@@ -45,7 +60,7 @@ class BaseAppBar extends BasePlatformWidget implements PreferredSizeWidget {
   @override
   Widget buildIos(BuildContext context) {
     return CupertinoNavigationBar(
-      backgroundColor: backgroundColor ?? AppColors.secondaryBrand,
+      backgroundColor: backgroundColor ?? tokensOf(context).secondary,
       border: null,
       automaticallyImplyLeading: false,
       middle: _buildTitle(context),
@@ -64,8 +79,8 @@ class BaseAppBar extends BasePlatformWidget implements PreferredSizeWidget {
       width: 250.sw,
       child: CustomTextLabel(
         title,
-        color: AppColors.white,
-        fontSize: AppDimens.SIZE_14,
+        color: tokensOf(context).onPrimary,
+        fontSize: AppDimens.size_14,
         fontWeight: FontWeight.w700,
         maxLines: 1,
       ),
@@ -79,22 +94,23 @@ class BaseAppBar extends BasePlatformWidget implements PreferredSizeWidget {
 
     if (showBackButton) {
       return InkWell(
-        borderRadius: BorderRadius.circular(AppDimens.SIZE_10),
+        borderRadius: BorderRadius.circular(AppDimens.size_10),
         highlightColor: Colors.transparent,
         splashColor: Colors.transparent,
-        onTap:
-            onBackTap ??
-            () {
-              Navigator.pop(context);
-            },
+        onTap: () {
+          if (enableHaptics) {
+            HapticFeedback.selectionClick();
+          }
+          (onBackTap ?? () => Navigator.pop(context))();
+        },
         child: Container(
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(AppDimens.SIZE_10),
+            borderRadius: BorderRadius.circular(AppDimens.size_10),
           ),
           child: Icon(
             Icons.arrow_back_ios_new,
-            color: AppColors.white,
-            size: AppDimens.SIZE_16,
+            color: tokensOf(context).onPrimary,
+            size: AppDimens.size_16,
           ),
         ),
       );
@@ -117,8 +133,8 @@ class SearchAction extends StatelessWidget {
       alignment: Alignment.bottomCenter,
       // color: Colors.green,
       padding: EdgeInsets.only(
-        bottom: AppDimens.SIZE_16,
-        right: AppDimens.SIZE_16,
+        bottom: AppDimens.size_16,
+        right: AppDimens.size_16,
       ),
       child: InkWell(
         onTap: () {
@@ -127,7 +143,7 @@ class SearchAction extends StatelessWidget {
         child: Icon(
           Icons.search,
           color: AppColors.white,
-          size: AppDimens.SIZE_16,
+          size: AppDimens.size_16,
         ),
       ),
     );
@@ -230,7 +246,7 @@ class _SearchAppBarState extends State<SearchAppBar>
       backgroundColor: widget.backgroundColor ?? AppColors.secondaryBrand,
       elevation: 0,
       automaticallyImplyLeading: false,
-      leadingWidth: AppDimens.SIZE_40,
+      leadingWidth: AppDimens.size_40,
       leading: _buildLeading(context),
       actions: _buildActions(context),
     );
@@ -244,27 +260,27 @@ class _SearchAppBarState extends State<SearchAppBar>
           return FadeTransition(
             opacity: _fadeAnimation,
             child: Container(
-              height: AppDimens.SIZE_32,
+              height: AppDimens.size_32,
               decoration: BoxDecoration(
                 color: AppColors.white.withValues(alpha: 0.2),
-                borderRadius: BorderRadius.circular(AppDimens.SIZE_20),
+                borderRadius: BorderRadius.circular(AppDimens.size_20),
               ),
               child: TextField(
                 controller: _searchController,
                 style: const TextStyle(
                   color: AppColors.white,
-                  fontSize: AppDimens.SIZE_16,
+                  fontSize: AppDimens.size_16,
                 ),
                 decoration: InputDecoration(
                   hintText: widget.searchHint ?? 'Tìm kiếm...',
                   hintStyle: TextStyle(
                     color: AppColors.white.withValues(alpha: 0.7),
-                    fontSize: AppDimens.SIZE_16,
+                    fontSize: AppDimens.size_16,
                   ),
                   border: InputBorder.none,
                   contentPadding: EdgeInsets.symmetric(
-                    horizontal: AppDimens.SIZE_16,
-                    vertical: AppDimens.SIZE_8,
+                    horizontal: AppDimens.size_16,
+                    vertical: AppDimens.size_8,
                   ),
                 ),
                 onChanged: widget.onSearchChanged,
@@ -280,7 +296,7 @@ class _SearchAppBarState extends State<SearchAppBar>
     return CustomTextLabel(
       widget.title,
       color: AppColors.white,
-      fontSize: AppDimens.SIZE_14,
+      fontSize: AppDimens.size_14,
       fontWeight: FontWeight.w700,
     );
   }
@@ -292,7 +308,7 @@ class _SearchAppBarState extends State<SearchAppBar>
 
     if (widget.showBackButton) {
       return InkWell(
-        borderRadius: BorderRadius.circular(AppDimens.SIZE_10),
+        borderRadius: BorderRadius.circular(AppDimens.size_10),
         highlightColor: Colors.transparent,
         splashColor: Colors.transparent,
         onTap:
@@ -301,14 +317,14 @@ class _SearchAppBarState extends State<SearchAppBar>
               Navigator.pop(context);
             },
         child: Container(
-          padding: EdgeInsets.only(bottom: AppDimens.SIZE_4),
+          padding: EdgeInsets.only(bottom: AppDimens.size_4),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(AppDimens.SIZE_10),
+            borderRadius: BorderRadius.circular(AppDimens.size_10),
           ),
           child: Icon(
             Icons.arrow_back_ios_new,
             color: AppColors.white,
-            size: AppDimens.SIZE_14,
+            size: AppDimens.size_14,
           ),
         ),
       );
@@ -323,15 +339,15 @@ class _SearchAppBarState extends State<SearchAppBar>
         Container(
           alignment: Alignment.bottomCenter,
           padding: EdgeInsets.only(
-            bottom: AppDimens.SIZE_20,
-            right: AppDimens.SIZE_16,
+            bottom: AppDimens.size_20,
+            right: AppDimens.size_16,
           ),
           child: InkWell(
             onTap: _toggleSearchMode,
             child: Icon(
               Icons.close,
               color: AppColors.white,
-              size: AppDimens.SIZE_16,
+              size: AppDimens.size_16,
             ),
           ),
         ),
@@ -342,15 +358,15 @@ class _SearchAppBarState extends State<SearchAppBar>
       Container(
         alignment: Alignment.bottomCenter,
         padding: EdgeInsets.only(
-          bottom: AppDimens.SIZE_20,
-          right: AppDimens.SIZE_16,
+          bottom: AppDimens.size_20,
+          right: AppDimens.size_16,
         ),
         child: InkWell(
           onTap: _toggleSearchMode,
           child: Icon(
             Icons.search,
             color: AppColors.white,
-            size: AppDimens.SIZE_16,
+            size: AppDimens.size_16,
           ),
         ),
       ),

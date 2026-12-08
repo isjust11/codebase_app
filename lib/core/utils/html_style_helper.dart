@@ -6,83 +6,83 @@ class HtmlStyleHelper {
   static Map<String, Style> getNewsContentStyle() {
     return {
       "body": Style(
-        fontSize: FontSize(AppDimens.SIZE_14),
+        fontSize: FontSize(AppDimens.size_14),
         color: AppColors.textDark,
         textAlign: TextAlign.justify,
         lineHeight: LineHeight(1.5),
       ),
       "p": Style(
-        fontSize: FontSize(AppDimens.SIZE_14),
+        fontSize: FontSize(AppDimens.size_14),
         color: AppColors.textDark,
         textAlign: TextAlign.justify,
-        margin: Margins.only(bottom: AppDimens.SIZE_12),
+        margin: Margins.only(bottom: AppDimens.size_12),
         lineHeight: LineHeight(1.6),
       ),
       "h1": Style(
-        fontSize: FontSize(AppDimens.SIZE_22),
+        fontSize: FontSize(AppDimens.size_22),
         fontWeight: FontWeight.bold,
         color: AppColors.textDark,
-        margin: Margins.only(top: AppDimens.SIZE_16, bottom: AppDimens.SIZE_12),
+        margin: Margins.only(top: AppDimens.size_16, bottom: AppDimens.size_12),
       ),
       "h2": Style(
-        fontSize: FontSize(AppDimens.SIZE_20),
+        fontSize: FontSize(AppDimens.size_20),
         fontWeight: FontWeight.bold,
         color: AppColors.textDark,
-        margin: Margins.only(top: AppDimens.SIZE_14, bottom: AppDimens.SIZE_10),
+        margin: Margins.only(top: AppDimens.size_14, bottom: AppDimens.size_10),
       ),
       "h3": Style(
-        fontSize: FontSize(AppDimens.SIZE_18),
+        fontSize: FontSize(AppDimens.size_18),
         fontWeight: FontWeight.bold,
         color: AppColors.textDark,
-        margin: Margins.only(top: AppDimens.SIZE_12, bottom: AppDimens.SIZE_8),
+        margin: Margins.only(top: AppDimens.size_12, bottom: AppDimens.size_8),
       ),
       "h4": Style(
-        fontSize: FontSize(AppDimens.SIZE_16),
+        fontSize: FontSize(AppDimens.size_16),
         fontWeight: FontWeight.bold,
         color: AppColors.textDark,
-        margin: Margins.only(top: AppDimens.SIZE_10, bottom: AppDimens.SIZE_6),
+        margin: Margins.only(top: AppDimens.size_10, bottom: AppDimens.size_6),
       ),
       "h5": Style(
-        fontSize: FontSize(AppDimens.SIZE_15),
+        fontSize: FontSize(AppDimens.size_15),
         fontWeight: FontWeight.bold,
         color: AppColors.textDark,
-        margin: Margins.only(top: AppDimens.SIZE_8, bottom: AppDimens.SIZE_4),
+        margin: Margins.only(top: AppDimens.size_8, bottom: AppDimens.size_4),
       ),
       "h6": Style(
-        fontSize: FontSize(AppDimens.SIZE_14),
+        fontSize: FontSize(AppDimens.size_14),
         fontWeight: FontWeight.bold,
         color: AppColors.textDark,
-        margin: Margins.only(top: AppDimens.SIZE_6, bottom: AppDimens.SIZE_4),
+        margin: Margins.only(top: AppDimens.size_6, bottom: AppDimens.size_4),
       ),
       "img": Style(
-        margin: Margins.only(top: AppDimens.SIZE_12, bottom: AppDimens.SIZE_12),
+        margin: Margins.only(top: AppDimens.size_12, bottom: AppDimens.size_12),
         alignment: Alignment.center,
       ),
       "ul": Style(
         margin: Margins.only(
-          left: AppDimens.SIZE_16,
-          bottom: AppDimens.SIZE_12,
+          left: AppDimens.size_16,
+          bottom: AppDimens.size_12,
         ),
       ),
       "ol": Style(
         margin: Margins.only(
-          left: AppDimens.SIZE_16,
-          bottom: AppDimens.SIZE_12,
+          left: AppDimens.size_16,
+          bottom: AppDimens.size_12,
         ),
       ),
       "li": Style(
-        fontSize: FontSize(AppDimens.SIZE_14),
+        fontSize: FontSize(AppDimens.size_14),
         color: AppColors.textDark,
-        margin: Margins.only(bottom: AppDimens.SIZE_4),
+        margin: Margins.only(bottom: AppDimens.size_4),
       ),
       "blockquote": Style(
-        fontSize: FontSize(AppDimens.SIZE_14),
+        fontSize: FontSize(AppDimens.size_14),
         color: AppColors.textMediumGrey,
         fontStyle: FontStyle.italic,
         margin: Margins.only(
-          left: AppDimens.SIZE_16,
-          top: AppDimens.SIZE_12,
-          bottom: AppDimens.SIZE_12,
+          left: AppDimens.size_16,
+          top: AppDimens.size_12,
+          bottom: AppDimens.size_12,
         ),
         border: Border(
           left: BorderSide(color: AppColors.secondaryBrand, width: 4),
@@ -106,12 +106,12 @@ class HtmlStyleHelper {
       ),
       "pre": Style(
         backgroundColor: AppColors.lightGreyBackground,
-        margin: Margins.only(bottom: AppDimens.SIZE_12),
+        margin: Margins.only(bottom: AppDimens.size_12),
         fontFamily: 'monospace',
-        fontSize: FontSize(AppDimens.SIZE_13),
+        fontSize: FontSize(AppDimens.size_13),
       ),
       "table": Style(
-        margin: Margins.only(bottom: AppDimens.SIZE_12),
+        margin: Margins.only(bottom: AppDimens.size_12),
         border: Border.all(color: AppColors.dividerGrey, width: 1),
       ),
       "th": Style(
@@ -133,19 +133,19 @@ class HtmlStyleHelper {
   static Map<String, Style> getSimpleContentStyle() {
     return {
       "body": Style(
-        fontSize: FontSize(AppDimens.SIZE_14),
+        fontSize: FontSize(AppDimens.size_14),
         color: AppColors.textDark,
         textAlign: TextAlign.justify,
         lineHeight: LineHeight(1.5),
       ),
       "p": Style(
-        fontSize: FontSize(AppDimens.SIZE_14),
+        fontSize: FontSize(AppDimens.size_14),
         color: AppColors.textDark,
         textAlign: TextAlign.justify,
-        margin: Margins.only(bottom: AppDimens.SIZE_8),
+        margin: Margins.only(bottom: AppDimens.size_8),
       ),
       "img": Style(
-        margin: Margins.only(top: AppDimens.SIZE_8, bottom: AppDimens.SIZE_8),
+        margin: Margins.only(top: AppDimens.size_8, bottom: AppDimens.size_8),
         alignment: Alignment.center,
       ),
     };

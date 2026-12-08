@@ -114,7 +114,7 @@ class ErrorTextWidget extends StatelessWidget {
         children: [
           Icon(
             Icons.error,
-            size: AppDimens.SIZE_13,
+            size: AppDimens.size_13,
             color: errorTextColor ?? Colors.red,
           ),
           SizedBox(width: 2),

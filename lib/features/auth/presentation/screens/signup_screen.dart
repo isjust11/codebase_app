@@ -83,15 +83,15 @@ class _SignUpScreenState extends State<SignUpBody> {
             ),
           );
         } else if (state is AuthFailure) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(state.message)),
-          );
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text(state.message)));
         }
       },
       child: BaseScreen(
         stateWidget: CustomBlocResult<AuthCubit, AuthState>(
           loadingState: (state) => state is AuthLoading,
-          size: AppDimens.SIZE_32,
+          size: AppDimens.size_32,
           loadingType: LoadingType.threeArchedCircle,
           message: AppLocalizations.current.loading,
           backgroundColor: Colors.black.withValues(alpha: 0.4),
@@ -104,7 +104,7 @@ class _SignUpScreenState extends State<SignUpBody> {
           child: Form(
             key: _formKey,
             child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: AppDimens.SIZE_24),
+              padding: EdgeInsets.symmetric(horizontal: AppDimens.size_24),
               child: Center(
                 child: SingleChildScrollView(
                   child: Column(
@@ -112,7 +112,7 @@ class _SignUpScreenState extends State<SignUpBody> {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: <Widget>[
                       _buildSignUpLabel(),
-                      SizedBox(height: AppDimens.SIZE_32),
+                      SizedBox(height: AppDimens.size_32),
 
                       // Họ và tên
                       CustomTextInput(
@@ -120,11 +120,11 @@ class _SignUpScreenState extends State<SignUpBody> {
                         obscureText: false,
                         hintText: AppLocalizations.current.fullName,
                         fontWeight: FontWeight.w600,
-                        fontSize: AppDimens.SIZE_16,
-                        borderRadius: BorderRadius.circular(AppDimens.SIZE_16),
+                        fontSize: AppDimens.size_16,
+                        borderRadius: BorderRadius.circular(AppDimens.size_16),
                         validator: _validateFullName,
                       ),
-                      SizedBox(height: AppDimens.SIZE_16),
+                      SizedBox(height: AppDimens.size_16),
                       // Email
                       CustomTextInput(
                         textController: _emailController,
@@ -133,12 +133,12 @@ class _SignUpScreenState extends State<SignUpBody> {
                         isRequired: true,
                         hintText: AppLocalizations.current.email,
                         fontWeight: FontWeight.w600,
-                        fontSize: AppDimens.SIZE_16,
-                        borderRadius: BorderRadius.circular(AppDimens.SIZE_16),
+                        fontSize: AppDimens.size_16,
+                        borderRadius: BorderRadius.circular(AppDimens.size_16),
                         keyboardType: TextInputType.emailAddress,
                         validator: _validateEmail,
                       ),
-                      SizedBox(height: AppDimens.SIZE_16),
+                      SizedBox(height: AppDimens.size_16),
 
                       // Số điện thoại
                       CustomTextInput(
@@ -146,12 +146,12 @@ class _SignUpScreenState extends State<SignUpBody> {
                         obscureText: false,
                         hintText: AppLocalizations.current.phoneNumber,
                         fontWeight: FontWeight.w600,
-                        fontSize: AppDimens.SIZE_16,
-                        borderRadius: BorderRadius.circular(AppDimens.SIZE_16),
+                        fontSize: AppDimens.size_16,
+                        borderRadius: BorderRadius.circular(AppDimens.size_16),
                         keyboardType: TextInputType.phone,
                         validator: _validatePhoneNumber,
                       ),
-                      SizedBox(height: AppDimens.SIZE_16),
+                      SizedBox(height: AppDimens.size_16),
 
                       // Tên đăng nhập
                       CustomTextInput(
@@ -162,10 +162,10 @@ class _SignUpScreenState extends State<SignUpBody> {
                         isRequired: true,
                         hintText: AppLocalizations.current.userName,
                         fontWeight: FontWeight.w600,
-                        fontSize: AppDimens.SIZE_16,
-                        borderRadius: BorderRadius.circular(AppDimens.SIZE_16),
+                        fontSize: AppDimens.size_16,
+                        borderRadius: BorderRadius.circular(AppDimens.size_16),
                       ),
-                      SizedBox(height: AppDimens.SIZE_16),
+                      SizedBox(height: AppDimens.size_16),
 
                       // Mật khẩu
                       CustomTextInput(
@@ -174,12 +174,12 @@ class _SignUpScreenState extends State<SignUpBody> {
                         key: _passwordFieldKey,
                         hintText: AppLocalizations.current.password,
                         fontWeight: FontWeight.w600,
-                        fontSize: AppDimens.SIZE_16,
-                        borderRadius: BorderRadius.circular(AppDimens.SIZE_16),
+                        fontSize: AppDimens.size_16,
+                        borderRadius: BorderRadius.circular(AppDimens.size_16),
                         validator: _validatePassword,
                         isRequired: true,
                       ),
-                      SizedBox(height: AppDimens.SIZE_16),
+                      SizedBox(height: AppDimens.size_16),
 
                       // Xác nhận mật khẩu
                       CustomTextInput(
@@ -188,11 +188,11 @@ class _SignUpScreenState extends State<SignUpBody> {
                         obscureText: true,
                         hintText: AppLocalizations.current.confirmPassword,
                         fontWeight: FontWeight.w600,
-                        fontSize: AppDimens.SIZE_16,
-                        borderRadius: BorderRadius.circular(AppDimens.SIZE_16),
+                        fontSize: AppDimens.size_16,
+                        borderRadius: BorderRadius.circular(AppDimens.size_16),
                         validator: _validateConfirmPassword,
                       ),
-                      SizedBox(height: AppDimens.SIZE_24),
+                      SizedBox(height: AppDimens.size_24),
 
                       // Nút đăng ký
                       ElevatedButton(
@@ -200,17 +200,17 @@ class _SignUpScreenState extends State<SignUpBody> {
                           backgroundColor: AppColors.baseColor,
                           foregroundColor: AppColors.white,
                           padding: EdgeInsets.symmetric(
-                            vertical: AppDimens.SIZE_14,
+                            vertical: AppDimens.size_14,
                           ),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(
-                              AppDimens.SIZE_16,
+                              AppDimens.size_16,
                             ),
                           ),
                         ),
                         child: CustomTextLabel(
                           AppLocalizations.current.register,
-                          fontSize: AppDimens.SIZE_16,
+                          fontSize: AppDimens.size_16,
                           fontWeight: FontWeight.w600,
                           color: AppColors.white,
                         ),
@@ -236,7 +236,7 @@ class _SignUpScreenState extends State<SignUpBody> {
                           }
                         },
                       ),
-                      SizedBox(height: AppDimens.SIZE_24),
+                      SizedBox(height: AppDimens.size_24),
 
                       // Divider với text "hoặc"
                       Row(
@@ -249,11 +249,11 @@ class _SignUpScreenState extends State<SignUpBody> {
                           ),
                           Padding(
                             padding: EdgeInsets.symmetric(
-                              horizontal: AppDimens.SIZE_16,
+                              horizontal: AppDimens.size_16,
                             ),
                             child: CustomTextLabel(
                               AppLocalizations.current.or,
-                              fontSize: AppDimens.SIZE_14,
+                              fontSize: AppDimens.size_14,
                               fontWeight: FontWeight.w500,
                               color: AppColors.textMediumGrey,
                             ),
@@ -266,7 +266,7 @@ class _SignUpScreenState extends State<SignUpBody> {
                           ),
                         ],
                       ),
-                      SizedBox(height: AppDimens.SIZE_24),
+                      SizedBox(height: AppDimens.size_24),
 
                       // Nút đăng ký Google
                       _buildSocialRegisterButton(
@@ -279,7 +279,7 @@ class _SignUpScreenState extends State<SignUpBody> {
                           context.read<AuthCubit>().doGoogleLogin();
                         },
                       ),
-                      SizedBox(height: AppDimens.SIZE_12),
+                      SizedBox(height: AppDimens.size_12),
 
                       // Nút đăng ký Facebook
                       _buildSocialRegisterButton(
@@ -292,7 +292,7 @@ class _SignUpScreenState extends State<SignUpBody> {
                           context.read<AuthCubit>().doFacebookLogin();
                         },
                       ),
-                      SizedBox(height: AppDimens.SIZE_24),
+                      SizedBox(height: AppDimens.size_24),
 
                       // Link đăng nhập
                       Row(
@@ -300,25 +300,25 @@ class _SignUpScreenState extends State<SignUpBody> {
                         children: [
                           CustomTextLabel(
                             AppLocalizations.current.alreadyHaveAccount,
-                            fontSize: AppDimens.SIZE_14,
+                            fontSize: AppDimens.size_14,
                             fontWeight: FontWeight.w500,
                             color: AppColors.textMediumGrey,
                           ),
-                          SizedBox(width: AppDimens.SIZE_4),
+                          SizedBox(width: AppDimens.size_4),
                           InkWell(
                             onTap: () {
                               Navigator.pop(context);
                             },
                             child: CustomTextLabel(
                               AppLocalizations.current.login,
-                              fontSize: AppDimens.SIZE_14,
+                              fontSize: AppDimens.size_14,
                               fontWeight: FontWeight.w600,
                               color: AppColors.baseColor,
                             ),
                           ),
                         ],
                       ),
-                      SizedBox(height: AppDimens.SIZE_16),
+                      SizedBox(height: AppDimens.size_16),
                     ],
                   ),
                 ),
@@ -334,7 +334,7 @@ class _SignUpScreenState extends State<SignUpBody> {
     return Center(
       child: CustomTextLabel(
         AppLocalizations.current.register,
-        fontSize: AppDimens.SIZE_32,
+        fontSize: AppDimens.size_32,
         fontWeight: FontWeight.w700,
         color: AppColors.baseColor,
       ),
@@ -350,14 +350,14 @@ class _SignUpScreenState extends State<SignUpBody> {
     required VoidCallback onPressed,
   }) {
     return Container(
-      height: AppDimens.SIZE_48,
+      height: AppDimens.size_48,
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
           backgroundColor: backgroundColor,
           foregroundColor: textColor,
           side: BorderSide(color: borderColor, width: 1),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppDimens.SIZE_16),
+            borderRadius: BorderRadius.circular(AppDimens.size_16),
           ),
           elevation: 0,
         ),
@@ -368,13 +368,13 @@ class _SignUpScreenState extends State<SignUpBody> {
             // SVG Icon
             SvgPicture.asset(
               iconPath,
-              width: AppDimens.SIZE_20,
-              height: AppDimens.SIZE_20,
+              width: AppDimens.size_20,
+              height: AppDimens.size_20,
             ),
-            SizedBox(width: AppDimens.SIZE_12),
+            SizedBox(width: AppDimens.size_12),
             CustomTextLabel(
               text,
-              fontSize: AppDimens.SIZE_14,
+              fontSize: AppDimens.size_14,
               fontWeight: FontWeight.w600,
               color: textColor,
             ),

@@ -30,36 +30,36 @@ class AuthorDetailScreen extends StatelessWidget {
 
   Widget _buildBody(BuildContext context) {
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(AppDimens.SIZE_16),
+      padding: const EdgeInsets.all(AppDimens.size_16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _buildHeader(),
-          const SizedBox(height: AppDimens.SIZE_24),
+          const SizedBox(height: AppDimens.size_24),
           _buildBasicInfo(),
-          const SizedBox(height: AppDimens.SIZE_24),
+          const SizedBox(height: AppDimens.size_24),
           _buildBiography(),
-          const SizedBox(height: AppDimens.SIZE_24),
+          const SizedBox(height: AppDimens.size_24),
           _buildCareer(),
-          const SizedBox(height: AppDimens.SIZE_24),
+          const SizedBox(height: AppDimens.size_24),
           _buildAchievements(),
-          const SizedBox(height: AppDimens.SIZE_24),
+          const SizedBox(height: AppDimens.size_24),
           _buildContributions(),
-          const SizedBox(height: AppDimens.SIZE_24),
+          const SizedBox(height: AppDimens.size_24),
           _buildWorks(),
-          const SizedBox(height: AppDimens.SIZE_24),
+          const SizedBox(height: AppDimens.size_24),
           _buildPhilosophy(),
-          const SizedBox(height: AppDimens.SIZE_24),
+          const SizedBox(height: AppDimens.size_24),
           _buildLegacy(),
-          const SizedBox(height: AppDimens.SIZE_24),
+          const SizedBox(height: AppDimens.size_24),
           _buildQuotes(),
-          const SizedBox(height: AppDimens.SIZE_24),
+          const SizedBox(height: AppDimens.size_24),
           _buildAnecdotes(),
-          const SizedBox(height: AppDimens.SIZE_24),
+          const SizedBox(height: AppDimens.size_24),
           _buildHonors(),
-          const SizedBox(height: AppDimens.SIZE_24),
+          const SizedBox(height: AppDimens.size_24),
           _buildMemorials(),
-          const SizedBox(height: AppDimens.SIZE_24),
+          const SizedBox(height: AppDimens.size_24),
           _buildReferences(),
         ],
       ),
@@ -147,25 +147,25 @@ class AuthorDetailScreen extends StatelessWidget {
                 )
               : Icon(Icons.person, size: 60, color: AppColors.textMediumGrey),
         ),
-        const SizedBox(width: AppDimens.SIZE_16),
+        const SizedBox(width: AppDimens.size_16),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               CustomTextLabel(
                 author.name ?? AppLocalizations.current.noName,
-                fontSize: AppDimens.SIZE_18,
+                fontSize: AppDimens.size_18,
                 fontWeight: FontWeight.bold,
                 color: AppColors.textDark,
               ),
               if (author.alias != null && author.alias!.isNotEmpty) ...[
                 CustomTextLabel(
                   '${AppLocalizations.current.alias}: ${author.alias}',
-                  fontSize: AppDimens.SIZE_14,
+                  fontSize: AppDimens.size_14,
                   color: AppColors.textMediumGrey,
                 ),
               ],
-              const SizedBox(height: AppDimens.SIZE_8),
+              const SizedBox(height: AppDimens.size_8),
               BlocBuilder<UserInteractionCubit, BaseState>(
                 buildWhen: (prev, curr) =>
                     curr is LoadedInteractionStatsState<InteractionStatsModel>,
@@ -179,28 +179,28 @@ class AuthorDetailScreen extends StatelessWidget {
                         if (viewCount > 0) ...[
                           Icon(
                             Icons.visibility,
-                            size: AppDimens.SIZE_16,
+                            size: AppDimens.size_16,
                             color: AppColors.textMediumGrey,
                           ),
-                          const SizedBox(width: AppDimens.SIZE_4),
+                          const SizedBox(width: AppDimens.size_4),
                           CustomTextLabel(
                             '$viewCount',
-                            fontSize: AppDimens.SIZE_14,
+                            fontSize: AppDimens.size_14,
                             fontWeight: FontWeight.w600,
                             color: AppColors.textMediumGrey,
                           ),
-                          const SizedBox(width: AppDimens.SIZE_16),
+                          const SizedBox(width: AppDimens.size_16),
                         ],
                         if (likeCount > 0) ...[
                           Icon(
                             Icons.favorite,
-                            size: AppDimens.SIZE_16,
+                            size: AppDimens.size_16,
                             color: AppColors.textMediumGrey,
                           ),
-                          const SizedBox(width: AppDimens.SIZE_4),
+                          const SizedBox(width: AppDimens.size_4),
                           CustomTextLabel(
                             '$likeCount',
-                            fontSize: AppDimens.SIZE_14,
+                            fontSize: AppDimens.size_14,
                             fontWeight: FontWeight.w600,
                             color: AppColors.textMediumGrey,
                           ),
@@ -224,11 +224,11 @@ class AuthorDetailScreen extends StatelessWidget {
       children: [
         CustomTextLabel(
           AppLocalizations.current.basicInfo,
-          fontSize: AppDimens.SIZE_20,
+          fontSize: AppDimens.size_20,
           fontWeight: FontWeight.bold,
           color: AppColors.textDark,
         ),
-        const SizedBox(height: AppDimens.SIZE_16),
+        const SizedBox(height: AppDimens.size_16),
         _buildInfoRow(AppLocalizations.current.birthPlace, author.birthPlace),
         _buildInfoRow(AppLocalizations.current.deathPlace, author.deathPlace),
         _buildInfoRow(AppLocalizations.current.era, author.era),
@@ -244,7 +244,7 @@ class AuthorDetailScreen extends StatelessWidget {
     if (value == null || value.isEmpty) return const SizedBox.shrink();
 
     return Padding(
-      padding: const EdgeInsets.only(bottom: AppDimens.SIZE_8),
+      padding: const EdgeInsets.only(bottom: AppDimens.size_8),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -252,7 +252,7 @@ class AuthorDetailScreen extends StatelessWidget {
             width: 100,
             child: CustomTextLabel(
               '$label:',
-              fontSize: AppDimens.SIZE_14,
+              fontSize: AppDimens.size_14,
               fontWeight: FontWeight.w600,
               color: AppColors.textDark,
             ),
@@ -260,7 +260,7 @@ class AuthorDetailScreen extends StatelessWidget {
           Expanded(
             child: CustomTextLabel(
               value,
-              fontSize: AppDimens.SIZE_14,
+              fontSize: AppDimens.size_14,
               color: AppColors.textMediumGrey,
             ),
           ),
@@ -383,14 +383,14 @@ class AuthorDetailScreen extends StatelessWidget {
       children: [
         CustomTextLabel(
           title,
-          fontSize: AppDimens.SIZE_18,
+          fontSize: AppDimens.size_18,
           fontWeight: FontWeight.bold,
           color: AppColors.textDark,
         ),
-        const SizedBox(height: AppDimens.SIZE_12),
+        const SizedBox(height: AppDimens.size_12),
         CustomTextLabel(
           content,
-          fontSize: AppDimens.SIZE_14,
+          fontSize: AppDimens.size_14,
           color: AppColors.textMediumGrey,
         ),
       ],

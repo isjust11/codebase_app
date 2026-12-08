@@ -57,8 +57,8 @@ class _HomeScreenState extends State<HomeScreen> {
               builder: (context, state) {
                 if (state is AuthLoading) {
                   return SizedBox(
-                    width: AppDimens.SIZE_40,
-                    height: AppDimens.SIZE_40,
+                    width: AppDimens.size_40,
+                    height: AppDimens.size_40,
                     child: CircularProgressIndicator(
                       strokeWidth: 2,
                       valueColor: AlwaysStoppedAnimation<Color>(
@@ -68,34 +68,34 @@ class _HomeScreenState extends State<HomeScreen> {
                   );
                 } else if (state is AuthFailure) {
                   return CircleAvatar(
-                    radius: AppDimens.SIZE_20,
+                    radius: AppDimens.size_20,
                     backgroundColor: AppColors.inputBorderLight,
                     child: Icon(
                       Icons.error,
                       color: AppColors.white,
-                      size: AppDimens.SIZE_20,
+                      size: AppDimens.size_20,
                     ),
                   );
                 }
                 final user = state is AuthProfileLoaded
                     ? state.user
                     : state is AuthProfileUpdated
-                        ? state.user
-                        : state is AuthAuthenticated
-                            ? state.auth.user
-                            : null;
+                    ? state.user
+                    : state is AuthAuthenticated
+                    ? state.auth.user
+                    : null;
                 if (user?.picture == null) {
                   return InkWell(
                     onTap: () {
                       Navigator.pushNamed(context, Routes.profileScreen);
                     },
                     child: CircleAvatar(
-                      radius: AppDimens.SIZE_20,
+                      radius: AppDimens.size_20,
                       backgroundColor: AppColors.inputBorderLight,
                       child: Icon(
                         Icons.person,
                         color: AppColors.white,
-                        size: AppDimens.SIZE_20,
+                        size: AppDimens.size_20,
                       ),
                     ),
                   );
@@ -105,7 +105,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     Navigator.pushNamed(context, Routes.profileScreen);
                   },
                   child: CircleAvatar(
-                    radius: AppDimens.SIZE_20,
+                    radius: AppDimens.size_20,
                     backgroundColor: AppColors.inputBorderLight,
                     child: ClipOval(
                       child: BaseNetworkImage(
@@ -120,16 +120,16 @@ class _HomeScreenState extends State<HomeScreen> {
                 );
               },
             ),
-            SizedBox(width: AppDimens.SIZE_10),
+            SizedBox(width: AppDimens.size_10),
             BlocBuilder<AuthCubit, AuthState>(
               builder: (context, state) {
                 final user = state is AuthProfileLoaded
                     ? state.user
                     : state is AuthProfileUpdated
-                        ? state.user
-                        : state is AuthAuthenticated
-                            ? state.auth.user
-                            : null;
+                    ? state.user
+                    : state is AuthAuthenticated
+                    ? state.auth.user
+                    : null;
                 return Column(
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -137,14 +137,14 @@ class _HomeScreenState extends State<HomeScreen> {
                     CustomTextLabel(
                       AppLocalizations.current.hello,
                       color: AppColors.white,
-                      fontSize: AppDimens.SIZE_12,
+                      fontSize: AppDimens.size_12,
                       fontWeight: FontWeight.w400,
                     ),
-                    SizedBox(height: AppDimens.SIZE_4),
+                    SizedBox(height: AppDimens.size_4),
                     CustomTextLabel(
                       user?.fullName ?? user?.username ?? 'Guest',
                       color: AppColors.white,
-                      fontSize: AppDimens.SIZE_14,
+                      fontSize: AppDimens.size_14,
                       fontWeight: FontWeight.w500,
                     ),
                   ],

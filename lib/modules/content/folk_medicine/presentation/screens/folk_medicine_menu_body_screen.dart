@@ -40,12 +40,12 @@ class _FolkMedicineMenuBodyScreenState
             gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 2,
               childAspectRatio: 1,
-              mainAxisSpacing: AppDimens.SIZE_8,
-              crossAxisSpacing: AppDimens.SIZE_8,
+              mainAxisSpacing: AppDimens.size_8,
+              crossAxisSpacing: AppDimens.size_8,
             ),
             padding: const EdgeInsets.symmetric(
-              horizontal: AppDimens.SIZE_8,
-              vertical: AppDimens.SIZE_8,
+              horizontal: AppDimens.size_8,
+              vertical: AppDimens.size_8,
             ),
             physics: const NeverScrollableScrollPhysics(),
             itemCount: state.data.length,
@@ -73,7 +73,7 @@ class _FolkMedicineMenuBodyScreenState
       child: Container(
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(AppDimens.SIZE_8),
+          borderRadius: BorderRadius.circular(AppDimens.size_8),
           boxShadow: [
             BoxShadow(
               color: Colors.grey.withValues(alpha: 0.5),
@@ -84,8 +84,8 @@ class _FolkMedicineMenuBodyScreenState
           ],
         ),
         padding: const EdgeInsets.symmetric(
-          horizontal: AppDimens.SIZE_8,
-          vertical: AppDimens.SIZE_12,
+          horizontal: AppDimens.size_8,
+          vertical: AppDimens.size_12,
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -102,11 +102,11 @@ class _FolkMedicineMenuBodyScreenState
                         AppColors.secondaryBrand,
                         BlendMode.srcIn,
                       ),
-                      width: AppDimens.SIZE_40,
-                      height: AppDimens.SIZE_40,
+                      width: AppDimens.size_40,
+                      height: AppDimens.size_40,
                     ),
             ),
-            const SizedBox(height: AppDimens.SIZE_8),
+            const SizedBox(height: AppDimens.size_8),
             Expanded(
               flex: 1,
               child: Column(
@@ -115,16 +115,16 @@ class _FolkMedicineMenuBodyScreenState
                 children: [
                   CustomTextLabel(
                     category.name ?? "",
-                    fontSize: AppDimens.SIZE_12,
+                    fontSize: AppDimens.size_12,
                     fontWeight: FontWeight.w500,
                     color: AppColors.black,
                     textAlign: TextAlign.left,
                     maxLines: 2,
                   ),
-                  const SizedBox(height: AppDimens.SIZE_4),
+                  const SizedBox(height: AppDimens.size_4),
                   CustomTextLabel(
                     category.description ?? "",
-                    fontSize: AppDimens.SIZE_10,
+                    fontSize: AppDimens.size_10,
                     fontWeight: FontWeight.w400,
                     color: AppColors.black,
                     textAlign: TextAlign.left,

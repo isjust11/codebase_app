@@ -31,7 +31,7 @@ class ProfileScreen extends StatelessWidget {
             icon: Icon(
               Icons.edit,
               color: AppColors.white,
-              size: AppDimens.SIZE_16,
+              size: AppDimens.size_16,
             ),
           ),
         ],
@@ -76,13 +76,13 @@ class ProfileScreen extends StatelessWidget {
                 ),
                 // Content
                 Padding(
-                  padding: const EdgeInsets.all(AppDimens.SIZE_24),
+                  padding: const EdgeInsets.all(AppDimens.size_24),
                   child: Row(
                     children: [
                       // Avatar với border và shadow
                       Container(
-                        width: AppDimens.SIZE_100,
-                        height: AppDimens.SIZE_100,
+                        width: AppDimens.size_100,
+                        height: AppDimens.size_100,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           border: Border.all(color: AppColors.white, width: 4),
@@ -110,13 +110,13 @@ class ProfileScreen extends StatelessWidget {
                                   ),
                                   child: const Icon(
                                     Icons.person,
-                                    size: AppDimens.SIZE_60,
+                                    size: AppDimens.size_60,
                                     color: AppColors.white,
                                   ),
                                 ),
                         ),
                       ),
-                      const SizedBox(width: AppDimens.SIZE_16),
+                      const SizedBox(width: AppDimens.size_16),
                       Column(
                         mainAxisAlignment: MainAxisAlignment.start,
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -124,15 +124,15 @@ class ProfileScreen extends StatelessWidget {
                           CustomTextLabel(
                             userModel.fullName ?? '',
                             color: AppColors.white,
-                            fontSize: AppDimens.SIZE_20,
+                            fontSize: AppDimens.size_20,
                             fontWeight: FontWeight.bold,
                           ),
-                          const SizedBox(height: AppDimens.SIZE_4),
+                          const SizedBox(height: AppDimens.size_4),
                           // Email
                           CustomTextLabel(
                             userModel.email ?? '',
                             color: AppColors.white.withValues(alpha: 0.9),
-                            fontSize: AppDimens.SIZE_14,
+                            fontSize: AppDimens.size_14,
                             fontWeight: FontWeight.w400,
                           ),
                         ],
@@ -148,10 +148,10 @@ class ProfileScreen extends StatelessWidget {
 
           // Card thông tin chi tiết
           Container(
-            margin: const EdgeInsets.all(AppDimens.SIZE_8),
+            margin: const EdgeInsets.all(AppDimens.size_8),
             decoration: BoxDecoration(
               color: AppColors.white,
-              borderRadius: BorderRadius.circular(AppDimens.SIZE_16),
+              borderRadius: BorderRadius.circular(AppDimens.size_16),
               boxShadow: [
                 BoxShadow(
                   color: Colors.black.withValues(alpha: 0.1),
@@ -161,7 +161,7 @@ class ProfileScreen extends StatelessWidget {
               ],
             ),
             child: Padding(
-              padding: const EdgeInsets.all(AppDimens.SIZE_12),
+              padding: const EdgeInsets.all(AppDimens.size_12),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -217,7 +217,7 @@ class ProfileScreen extends StatelessWidget {
                     Icons.phone_outlined,
                   ),
 
-                  const SizedBox(height: AppDimens.SIZE_20),
+                  const SizedBox(height: AppDimens.size_20),
 
                   _buildInfoCard(
                     AppLocalizations.current.createdAt,
@@ -249,11 +249,11 @@ class ProfileScreen extends StatelessWidget {
 
   Widget _buildInfoCard(String title, String value, IconData icon) {
     return Container(
-      margin: const EdgeInsets.only(bottom: AppDimens.SIZE_12),
-      padding: const EdgeInsets.all(AppDimens.SIZE_8),
+      margin: const EdgeInsets.only(bottom: AppDimens.size_12),
+      padding: const EdgeInsets.all(AppDimens.size_8),
       decoration: BoxDecoration(
         color: AppColors.baseColor.withValues(alpha: 0.05),
-        borderRadius: BorderRadius.circular(AppDimens.SIZE_12),
+        borderRadius: BorderRadius.circular(AppDimens.size_12),
         border: Border.all(
           color: AppColors.baseColor.withValues(alpha: 0.2),
           width: 1,
@@ -262,18 +262,18 @@ class ProfileScreen extends StatelessWidget {
       child: Row(
         children: [
           Container(
-            padding: const EdgeInsets.all(AppDimens.SIZE_8),
+            padding: const EdgeInsets.all(AppDimens.size_8),
             decoration: BoxDecoration(
               color: AppColors.secondaryBrand.withValues(alpha: 0.1),
-              borderRadius: BorderRadius.circular(AppDimens.SIZE_8),
+              borderRadius: BorderRadius.circular(AppDimens.size_8),
             ),
             child: Icon(
               icon,
               color: AppColors.secondaryBrand,
-              size: AppDimens.SIZE_20,
+              size: AppDimens.size_20,
             ),
           ),
-          const SizedBox(width: AppDimens.SIZE_12),
+          const SizedBox(width: AppDimens.size_12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -281,14 +281,14 @@ class ProfileScreen extends StatelessWidget {
                 CustomTextLabel(
                   title,
                   color: AppColors.baseColor,
-                  fontSize: AppDimens.SIZE_12,
+                  fontSize: AppDimens.size_12,
                   fontWeight: FontWeight.w500,
                 ),
-                const SizedBox(height: AppDimens.SIZE_4),
+                const SizedBox(height: AppDimens.size_4),
                 CustomTextLabel(
                   value.isEmpty ? AppLocalizations.current.noInfo : value,
                   color: AppColors.baseColor,
-                  fontSize: AppDimens.SIZE_14,
+                  fontSize: AppDimens.size_14,
                   fontWeight: FontWeight.w500,
                 ),
               ],

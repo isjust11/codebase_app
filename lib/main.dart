@@ -35,12 +35,13 @@ void main() async {
 
   final language = await SharedPreferenceUtil.getCurrentLanguage();
   final theme = await SharedPreferenceUtil.getCurrentTheme();
+  final brand = await SharedPreferenceUtil.getCurrentBrand();
 
   runApp(
     MultiBlocProvider(
       providers: [
         BlocProvider(create: (_) => LanguageCubit(language)),
-        BlocProvider(create: (_) => ThemeCubit(theme)),
+        BlocProvider(create: (_) => ThemeCubit(mode: theme, brand: brand)),
         BlocProvider(
           create: (_) => AuthCubit(repository: getIt.get<AuthRepository>()),
         ),

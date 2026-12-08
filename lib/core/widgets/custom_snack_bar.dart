@@ -40,8 +40,8 @@ class CustomSnackBar<T extends Cubit<BaseState>> extends StatelessWidget {
     return SnackBar(
       content: Container(
         padding: EdgeInsets.symmetric(
-          vertical: AppDimens.SIZE_8,
-          horizontal: AppDimens.SIZE_4,
+          vertical: AppDimens.size_8,
+          horizontal: AppDimens.size_4,
         ),
         decoration: BoxDecoration(
           gradient: LinearGradient(
@@ -59,12 +59,12 @@ class CustomSnackBar<T extends Cubit<BaseState>> extends StatelessWidget {
                     AppColors.errorRed.withValues(alpha: 0.3),
                   ],
           ),
-          borderRadius: BorderRadius.circular(AppDimens.SIZE_16),
+          borderRadius: BorderRadius.circular(AppDimens.size_16),
           boxShadow: [
             BoxShadow(
               color: (isSuccess ? AppColors.primaryBlue : AppColors.errorRed)
                   .withValues(alpha: 0.3),
-              blurRadius: AppDimens.SIZE_8,
+              blurRadius: AppDimens.size_8,
               offset: Offset(0, 4),
             ),
           ],
@@ -77,7 +77,7 @@ class CustomSnackBar<T extends Cubit<BaseState>> extends StatelessWidget {
                 color: isSuccess
                     ? AppColors.primaryBlue.withValues(alpha: 0.2)
                     : AppColors.errorRed.withValues(alpha: 0.2),
-                borderRadius: BorderRadius.circular(AppDimens.SIZE_8),
+                borderRadius: BorderRadius.circular(AppDimens.size_8),
               ),
               child: Icon(
                 isSuccess ? Icons.check_circle : Icons.error,
@@ -85,11 +85,11 @@ class CustomSnackBar<T extends Cubit<BaseState>> extends StatelessWidget {
                 size: 20,
               ),
             ),
-            const SizedBox(width: AppDimens.SIZE_12),
+            const SizedBox(width: AppDimens.size_12),
             Expanded(
               child: CustomTextLabel(
                 mess,
-                fontSize: fontSize ?? AppDimens.SIZE_14,
+                fontSize: fontSize ?? AppDimens.size_14,
                 color: textColor ?? AppColors.white,
                 fontWeight: FontWeight.w500,
               ),
@@ -98,7 +98,7 @@ class CustomSnackBar<T extends Cubit<BaseState>> extends StatelessWidget {
         ),
       ),
       behavior: SnackBarBehavior.floating,
-      margin: const EdgeInsets.all(AppDimens.SIZE_20),
+      margin: const EdgeInsets.all(AppDimens.size_20),
       elevation: 0,
       backgroundColor: Colors.transparent,
       duration: const Duration(milliseconds: 1400),

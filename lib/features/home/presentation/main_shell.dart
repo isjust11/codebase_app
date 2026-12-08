@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:codebase_app/app/di/injection.dart';
-import 'package:codebase_app/core/widgets/custom_bottom_navigation_bar.dart';
 import 'package:codebase_app/core/widgets/widget.dart';
 import 'package:codebase_app/domain/repositories/repositories.dart';
 import 'package:codebase_app/features/home/presentation/home_screen.dart';
@@ -93,7 +92,7 @@ class _MainShellBodyState extends State<_MainShellBody> {
       body: _pages[_selectedIndex],
       floatingButton: null,
       customAppBar: null,
-      bottomNavigationBar: CustomBottomNavigationBar(
+      bottomNavigationBar: BaseBottomNavigationBar(
         currentIndex: _selectedIndex,
         onTap: _onItemTapped,
       ),

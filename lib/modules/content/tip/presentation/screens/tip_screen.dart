@@ -67,14 +67,14 @@ class _TipScreenState extends State<TipScreen> {
                   }
                   return Padding(
                     padding: const EdgeInsets.symmetric(
-                      vertical: AppDimens.SIZE_8,
-                      horizontal: AppDimens.SIZE_8,
+                      vertical: AppDimens.size_8,
+                      horizontal: AppDimens.size_8,
                     ),
                     child: ListView.separated(
                       scrollDirection: Axis.vertical,
                       itemCount: filteredItems.length,
                       separatorBuilder: (_, __) =>
-                          SizedBox(height: AppDimens.SIZE_12),
+                          SizedBox(height: AppDimens.size_12),
                       itemBuilder: (context, idx) {
                         final item = filteredItems[idx];
                         return _buildTipCard(item);
@@ -116,15 +116,15 @@ class _TipScreenState extends State<TipScreen> {
   Widget _buildCategoryFilter() {
     return Container(
       padding: EdgeInsets.symmetric(
-        horizontal: AppDimens.SIZE_8,
-        vertical: AppDimens.SIZE_8,
+        horizontal: AppDimens.size_8,
+        vertical: AppDimens.size_8,
       ),
       decoration: BoxDecoration(
         boxShadow: [
           BoxShadow(
             color: AppColors.black.withValues(alpha: 0.05),
-            blurRadius: AppDimens.SIZE_8,
-            offset: Offset(0, AppDimens.SIZE_2),
+            blurRadius: AppDimens.size_8,
+            offset: Offset(0, AppDimens.size_2),
           ),
         ],
       ),
@@ -139,11 +139,11 @@ class _TipScreenState extends State<TipScreen> {
                 children: categories.map((category) {
                   final isSelected = _selectedCategory == category.id;
                   return Container(
-                    margin: EdgeInsets.only(right: AppDimens.SIZE_8),
+                    margin: EdgeInsets.only(right: AppDimens.size_8),
                     child: FilterChip(
                       label: CustomTextLabel(
                         category.name,
-                        fontSize: AppDimens.SIZE_12,
+                        fontSize: AppDimens.size_12,
                         color: isSelected
                             ? AppColors.white
                             : AppColors.textDark,

@@ -126,9 +126,9 @@ class _SignInScreenState extends State<SignInBody> {
         if (state is AuthAuthenticated) {
           context.go(AppRoutes.home);
         } else if (state is AuthFailure) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(state.message)),
-          );
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text(state.message)));
         }
       },
       child: BaseScreen(
@@ -138,7 +138,7 @@ class _SignInScreenState extends State<SignInBody> {
           message: AppLocalizations.current.loading,
           backgroundColor: Colors.black.withValues(alpha: 0.4),
           indicatorColor: AppColors.baseColor,
-          size: AppDimens.SIZE_32,
+          size: AppDimens.size_32,
         ),
         messageNotify: const SizedBox.shrink(),
         hideAppBar: true,
@@ -148,7 +148,7 @@ class _SignInScreenState extends State<SignInBody> {
           child: Form(
             key: _formKey,
             child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: AppDimens.SIZE_24),
+              padding: EdgeInsets.symmetric(horizontal: AppDimens.size_24),
               child: Center(
                 child: SingleChildScrollView(
                   child: Column(
@@ -156,12 +156,12 @@ class _SignInScreenState extends State<SignInBody> {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: <Widget>[
                       _buildLoginLabel(),
-                      SizedBox(height: AppDimens.SIZE_40),
+                      SizedBox(height: AppDimens.size_40),
                       CustomTextInput(
                         prefixIcon: SvgPicture.asset(
                           Assets.icons.icEmail,
-                          width: AppDimens.SIZE_20,
-                          height: AppDimens.SIZE_20,
+                          width: AppDimens.size_20,
+                          height: AppDimens.size_20,
                           color: AppColors.textMediumGrey,
                         ),
                         key: _usernameFieldKey,
@@ -169,17 +169,17 @@ class _SignInScreenState extends State<SignInBody> {
                         obscureText: false,
                         hintText: AppLocalizations.current.userName,
                         fontWeight: FontWeight.w600,
-                        fontSize: AppDimens.SIZE_16,
-                        borderRadius: BorderRadius.circular(AppDimens.SIZE_16),
+                        fontSize: AppDimens.size_16,
+                        borderRadius: BorderRadius.circular(AppDimens.size_16),
                         validator: _validateUsername,
                         isRequired: true,
                       ),
-                      SizedBox(height: AppDimens.SIZE_16),
+                      SizedBox(height: AppDimens.size_16),
                       CustomTextInput(
                         prefixIcon: SvgPicture.asset(
                           Assets.icons.icLockPassword,
-                          width: AppDimens.SIZE_20,
-                          height: AppDimens.SIZE_20,
+                          width: AppDimens.size_20,
+                          height: AppDimens.size_20,
                           color: AppColors.textMediumGrey,
                         ),
                         key: _passwordFieldKey,
@@ -187,8 +187,8 @@ class _SignInScreenState extends State<SignInBody> {
                         obscureText: true,
                         hintText: AppLocalizations.current.password,
                         fontWeight: FontWeight.w600,
-                        fontSize: AppDimens.SIZE_16,
-                        borderRadius: BorderRadius.circular(AppDimens.SIZE_16),
+                        fontSize: AppDimens.size_16,
+                        borderRadius: BorderRadius.circular(AppDimens.size_16),
                         validator: _validatePassword,
                         isRequired: true,
                       ),
@@ -221,7 +221,7 @@ class _SignInScreenState extends State<SignInBody> {
                                 },
                                 child: CustomTextLabel(
                                   AppLocalizations.current.rememberMe,
-                                  fontSize: AppDimens.SIZE_16,
+                                  fontSize: AppDimens.size_16,
                                   fontWeight: FontWeight.w600,
                                   color: AppColors.textMediumGrey,
                                 ),
@@ -237,7 +237,7 @@ class _SignInScreenState extends State<SignInBody> {
                             },
                             child: CustomTextLabel(
                               AppLocalizations.current.forgotPassword,
-                              fontSize: AppDimens.SIZE_16,
+                              fontSize: AppDimens.size_16,
                               fontWeight: FontWeight.w600,
                               color: AppColors.baseColor,
                               textAlign: TextAlign.end,
@@ -249,12 +249,12 @@ class _SignInScreenState extends State<SignInBody> {
                           ? Row(
                               children: [
                                 Expanded(child: _buildLoginButton()),
-                                SizedBox(width: AppDimens.SIZE_12),
+                                SizedBox(width: AppDimens.size_12),
                                 _buildBiometricLoginButton(),
                               ],
                             )
                           : _buildLoginButton(),
-                      SizedBox(height: AppDimens.SIZE_16),
+                      SizedBox(height: AppDimens.size_16),
                       // Divider với text "hoặc"
                       Row(
                         children: [
@@ -266,11 +266,11 @@ class _SignInScreenState extends State<SignInBody> {
                           ),
                           Padding(
                             padding: EdgeInsets.symmetric(
-                              horizontal: AppDimens.SIZE_16,
+                              horizontal: AppDimens.size_16,
                             ),
                             child: CustomTextLabel(
                               AppLocalizations.current.or,
-                              fontSize: AppDimens.SIZE_14,
+                              fontSize: AppDimens.size_14,
                               fontWeight: FontWeight.w500,
                               color: AppColors.textMediumGrey,
                             ),
@@ -283,7 +283,7 @@ class _SignInScreenState extends State<SignInBody> {
                           ),
                         ],
                       ),
-                      SizedBox(height: AppDimens.SIZE_16),
+                      SizedBox(height: AppDimens.size_16),
 
                       // Nút đăng nhập Google
                       _buildSocialLoginButton(
@@ -296,7 +296,7 @@ class _SignInScreenState extends State<SignInBody> {
                           context.read<AuthCubit>().doGoogleLogin();
                         },
                       ),
-                      SizedBox(height: AppDimens.SIZE_12),
+                      SizedBox(height: AppDimens.size_12),
 
                       // Nút đăng nhập Facebook
                       _buildSocialLoginButton(
@@ -314,7 +314,7 @@ class _SignInScreenState extends State<SignInBody> {
                           context.read<AuthCubit>().doFacebookLogin();
                         },
                       ),
-                      SizedBox(height: AppDimens.SIZE_24),
+                      SizedBox(height: AppDimens.size_24),
 
                       // Nút đăng ký
                       Row(
@@ -322,25 +322,25 @@ class _SignInScreenState extends State<SignInBody> {
                         children: [
                           CustomTextLabel(
                             AppLocalizations.current.dontHaveAccount,
-                            fontSize: AppDimens.SIZE_14,
+                            fontSize: AppDimens.size_14,
                             fontWeight: FontWeight.w500,
                             color: AppColors.textMediumGrey,
                           ),
-                          SizedBox(width: AppDimens.SIZE_4),
+                          SizedBox(width: AppDimens.size_4),
                           InkWell(
                             onTap: () {
                               Navigator.pushNamed(context, Routes.signupScreen);
                             },
                             child: CustomTextLabel(
                               AppLocalizations.current.register,
-                              fontSize: AppDimens.SIZE_14,
+                              fontSize: AppDimens.size_14,
                               fontWeight: FontWeight.w600,
                               color: AppColors.baseColor,
                             ),
                           ),
                         ],
                       ),
-                      SizedBox(height: AppDimens.SIZE_16),
+                      SizedBox(height: AppDimens.size_16),
                     ],
                   ),
                 ),
@@ -356,7 +356,7 @@ class _SignInScreenState extends State<SignInBody> {
     return Center(
       child: CustomTextLabel(
         AppLocalizations.current.login,
-        fontSize: AppDimens.SIZE_32,
+        fontSize: AppDimens.size_32,
         fontWeight: FontWeight.w700,
         color: AppColors.baseColor,
       ),
@@ -372,14 +372,14 @@ class _SignInScreenState extends State<SignInBody> {
     required VoidCallback onPressed,
   }) {
     return SizedBox(
-      height: AppDimens.SIZE_48,
+      height: AppDimens.size_48,
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
           backgroundColor: backgroundColor,
           foregroundColor: textColor,
           side: BorderSide(color: borderColor, width: 1),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppDimens.SIZE_8),
+            borderRadius: BorderRadius.circular(AppDimens.size_8),
           ),
           elevation: 0,
         ),
@@ -390,13 +390,13 @@ class _SignInScreenState extends State<SignInBody> {
             // SVG Icon
             SvgPicture.asset(
               iconPath,
-              width: AppDimens.SIZE_20,
-              height: AppDimens.SIZE_20,
+              width: AppDimens.size_20,
+              height: AppDimens.size_20,
             ),
-            SizedBox(width: AppDimens.SIZE_12),
+            SizedBox(width: AppDimens.size_12),
             CustomTextLabel(
               text,
-              fontSize: AppDimens.SIZE_14,
+              fontSize: AppDimens.size_14,
               fontWeight: FontWeight.w600,
               color: textColor,
             ),
@@ -411,14 +411,14 @@ class _SignInScreenState extends State<SignInBody> {
       style: ElevatedButton.styleFrom(
         backgroundColor: AppColors.baseColor,
         foregroundColor: AppColors.white,
-        padding: EdgeInsets.symmetric(vertical: AppDimens.SIZE_14),
+        padding: EdgeInsets.symmetric(vertical: AppDimens.size_14),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppDimens.SIZE_8),
+          borderRadius: BorderRadius.circular(AppDimens.size_8),
         ),
       ),
       child: CustomTextLabel(
         AppLocalizations.current.login,
-        fontSize: AppDimens.SIZE_16,
+        fontSize: AppDimens.size_16,
         fontWeight: FontWeight.w600,
         color: AppColors.white,
       ),
@@ -445,16 +445,16 @@ class _SignInScreenState extends State<SignInBody> {
         context.read<AuthCubit>().doBiometricLogin();
       },
       child: Container(
-        height: AppDimens.SIZE_48,
-        width: AppDimens.SIZE_48,
+        height: AppDimens.size_48,
+        width: AppDimens.size_48,
         decoration: BoxDecoration(
           color: AppColors.lightBackgroundAlt,
-          borderRadius: BorderRadius.circular(AppDimens.SIZE_8),
+          borderRadius: BorderRadius.circular(AppDimens.size_8),
           boxShadow: [
             BoxShadow(
               color: AppColors.secondaryBrand.withValues(alpha: 0.2),
-              blurRadius: AppDimens.SIZE_4,
-              offset: Offset(0, AppDimens.SIZE_2),
+              blurRadius: AppDimens.size_4,
+              offset: Offset(0, AppDimens.size_2),
             ),
           ],
         ),
@@ -467,13 +467,13 @@ class _SignInScreenState extends State<SignInBody> {
     if (_biometricType == BiometricType.face) {
       return SvgPicture.asset(
         Assets.icons.icFaceId,
-        width: AppDimens.SIZE_20,
-        height: AppDimens.SIZE_20,
+        width: AppDimens.size_20,
+        height: AppDimens.size_20,
       );
     }
     return Icon(
       Icons.fingerprint,
-      size: AppDimens.SIZE_20,
+      size: AppDimens.size_20,
       color: AppColors.gray,
     );
   }

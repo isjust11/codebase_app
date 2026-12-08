@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:codebase_app/core/theme/app_color_tokens.dart';
 
 /// Platform taken from [ThemeData.platform], so a widget follows the app theme
 /// without a platform argument.
@@ -21,6 +22,9 @@ abstract class BasePlatformWidget extends StatelessWidget {
 
   bool isCupertinoOf(BuildContext context) => BasePlatform.isCupertino(context);
 
+  /// Color tokens from the parent [ThemeData]. Call inside build methods.
+  AppColorTokens tokensOf(BuildContext context) => AppColorTokens.of(context);
+
   Widget buildAndroid(BuildContext context);
 
   Widget buildIos(BuildContext context);
@@ -38,6 +42,9 @@ abstract class BasePlatformState<T extends StatefulWidget> extends State<T> {
   bool get isCupertino => BasePlatform.isCupertino(context);
 
   bool get isMaterial => !isCupertino;
+
+  /// Color tokens from the parent [ThemeData]. Safe after [initState].
+  AppColorTokens get tokens => AppColorTokens.of(context);
 
   /// Android / other Material platforms. Used when [build] is not overridden.
   Widget buildAndroid(BuildContext context) => const SizedBox.shrink();

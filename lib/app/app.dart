@@ -27,10 +27,12 @@ class _MyAppState extends State<MyApp> {
     return BlocBuilder<LanguageCubit, String>(
       builder: (context, languageState) {
         ScaleSize.init(context, designWidth: 360, designHeight: 640);
-        return BlocBuilder<ThemeCubit, String>(
+        return BlocBuilder<ThemeCubit, AppThemeState>(
           builder: (context, themeState) {
             return MaterialApp.router(
-              key: ValueKey('${languageState}_$themeState'),
+              key: ValueKey(
+                '${languageState}_${themeState.mode}_${themeState.brand}',
+              ),
               debugShowCheckedModeBanner: false,
               routerConfig: _router,
               localizationsDelegates: const [
@@ -42,9 +44,10 @@ class _MyAppState extends State<MyApp> {
               locale: Locale(languageState),
               supportedLocales: AppLocalizations.delegate.supportedLocales,
               localeResolutionCallback: _localeCallback,
-              theme: themeState == 'dark'
-                  ? AppThemes.darkTheme
-                  : AppThemes.lightTheme,
+              theme: AppThemes.build(
+                mode: themeState.mode,
+                brand: themeState.brand,
+              ),
               builder: (context, child) {
                 final content = child ?? const SizedBox.shrink();
                 if (!kDebugMode) return content;

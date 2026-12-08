@@ -125,7 +125,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
             SnackBar(
               content: CustomTextLabel(
                 state.message,
-                fontSize: AppDimens.SIZE_16,
+                fontSize: AppDimens.size_16,
                 fontWeight: FontWeight.w600,
                 color: AppColors.white,
               ),
@@ -138,7 +138,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
             SnackBar(
               content: CustomTextLabel(
                 AppLocalizations.current.feedbackSuccess,
-                fontSize: AppDimens.SIZE_16,
+                fontSize: AppDimens.size_16,
                 fontWeight: FontWeight.w600,
                 color: AppColors.white,
               ),
@@ -180,9 +180,9 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             _buildHeader(),
-            const SizedBox(height: AppDimens.SIZE_12),
+            const SizedBox(height: AppDimens.size_12),
             _buildFeedbackForm(),
-            const SizedBox(height: AppDimens.SIZE_12),
+            const SizedBox(height: AppDimens.size_12),
             _buildSubmitButton(state),
           ],
         ),
@@ -197,7 +197,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
         const SizedBox(height: 8),
         CustomTextLabel(
           AppLocalizations.current.feedbackDescription,
-          fontSize: AppDimens.SIZE_16,
+          fontSize: AppDimens.size_16,
           color: AppColors.gray,
         ),
       ],
@@ -350,7 +350,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
   Widget _buildSectionTitle(String title) {
     return CustomTextLabel(
       title,
-      fontSize: AppDimens.SIZE_14,
+      fontSize: AppDimens.size_14,
       fontWeight: FontWeight.w600,
       color: AppColors.gray,
     );
@@ -372,7 +372,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
               value: type,
               child: CustomTextLabel(
                 type.displayName,
-                fontSize: AppDimens.SIZE_14,
+                fontSize: AppDimens.size_14,
                 fontWeight: FontWeight.w600,
                 color: AppColors.gray,
               ),
@@ -459,8 +459,8 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
         ),
         child: isLoading
             ? SizedBox(
-                width: AppDimens.SIZE_20,
-                height: AppDimens.SIZE_20,
+                width: AppDimens.size_20,
+                height: AppDimens.size_20,
                 child: CircularProgressIndicator(
                   strokeWidth: 2,
                   valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
@@ -468,7 +468,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
               )
             : CustomTextLabel(
                 AppLocalizations.current.feedbackSend,
-                fontSize: AppDimens.SIZE_16,
+                fontSize: AppDimens.size_16,
                 fontWeight: FontWeight.w600,
                 color: AppColors.white,
               ),

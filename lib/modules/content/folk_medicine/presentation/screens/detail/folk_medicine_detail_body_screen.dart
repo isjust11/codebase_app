@@ -117,19 +117,19 @@ class FolkMedicineDetailBodyScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _buildTitleSection(),
-          const SizedBox(height: AppDimens.SIZE_4),
+          const SizedBox(height: AppDimens.size_4),
           _buildStatsSection(context),
-          const SizedBox(height: AppDimens.SIZE_8),
+          const SizedBox(height: AppDimens.size_8),
           _buildSummarySection(),
-          const SizedBox(height: AppDimens.SIZE_4),
+          const SizedBox(height: AppDimens.size_4),
           _buildIngredientsSection(),
-          const SizedBox(height: AppDimens.SIZE_4),
+          const SizedBox(height: AppDimens.size_4),
           _buildPreparationSection(),
-          const SizedBox(height: AppDimens.SIZE_4),
+          const SizedBox(height: AppDimens.size_4),
           _buildUsageSection(),
-          const SizedBox(height: AppDimens.SIZE_4),
+          const SizedBox(height: AppDimens.size_4),
           _buildNotesSection(),
-          const SizedBox(height: AppDimens.SIZE_4),
+          const SizedBox(height: AppDimens.size_4),
           _buildHtmlContentSection(),
         ],
       ),
@@ -150,7 +150,7 @@ class FolkMedicineDetailBodyScreen extends StatelessWidget {
         if (folkMedicine.category?.name != null &&
             (folkMedicine.category!.name?.isNotEmpty ?? false))
           Padding(
-            padding: const EdgeInsets.only(top: AppDimens.SIZE_8),
+            padding: const EdgeInsets.only(top: AppDimens.size_8),
             child: Row(
               children: [
                 Icon(
@@ -158,7 +158,7 @@ class FolkMedicineDetailBodyScreen extends StatelessWidget {
                   size: 14.sw,
                   color: AppColors.textMediumGrey,
                 ),
-                SizedBox(width: AppDimens.SIZE_4),
+                SizedBox(width: AppDimens.size_4),
                 CustomTextLabel(
                   folkMedicine.category!.name!,
                   fontSize: 12.sw,
@@ -187,14 +187,14 @@ class FolkMedicineDetailBodyScreen extends StatelessWidget {
                 AppColors.yellowMaterial,
                 '${AppLocalizations.current.viewCount} $viewCount',
               ),
-              const SizedBox(width: AppDimens.SIZE_8),
+              const SizedBox(width: AppDimens.size_8),
               _buildStatItem(
                 Icons.favorite,
                 AppColors.primaryBlue,
                 '${AppLocalizations.current.likeCount} $likeCount',
               ),
               if (createdAt != null && createdAt.isNotEmpty) ...[
-                const SizedBox(width: AppDimens.SIZE_8),
+                const SizedBox(width: AppDimens.size_8),
                 _buildStatItem(
                   Icons.calendar_today,
                   AppColors.textSubtleGrey,
@@ -219,7 +219,7 @@ class FolkMedicineDetailBodyScreen extends StatelessWidget {
     return Row(
       children: [
         Icon(icon, size: 14.sw, color: iconColor),
-        const SizedBox(width: AppDimens.SIZE_4),
+        const SizedBox(width: AppDimens.size_4),
         CustomTextLabel(
           isDate ? Common.formatDate(text, format: 'dd/MM/yyyy HH:mm') : text,
           fontSize: 12.sw,
@@ -305,18 +305,18 @@ class FolkMedicineDetailBodyScreen extends StatelessWidget {
     bool isWarning = false,
   }) {
     return Container(
-      margin: EdgeInsets.only(bottom: AppDimens.SIZE_4),
+      margin: EdgeInsets.only(bottom: AppDimens.size_4),
       padding: EdgeInsets.symmetric(horizontal: 16.sw, vertical: 8.sw),
       decoration: BoxDecoration(
         color: AppColors.white,
         border: Border.all(
           color: AppColors.textHintGrey.withValues(alpha: 0.2),
         ),
-        borderRadius: BorderRadius.circular(AppDimens.SIZE_12),
+        borderRadius: BorderRadius.circular(AppDimens.size_12),
         boxShadow: [
           BoxShadow(
             color: AppColors.black.withValues(alpha: 0.05),
-            blurRadius: AppDimens.SIZE_8,
+            blurRadius: AppDimens.size_8,
             offset: const Offset(0, 2),
           ),
         ],

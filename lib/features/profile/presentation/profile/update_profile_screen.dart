@@ -98,7 +98,8 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
         title: AppLocalizations.current.updateProfile,
         backgroundColor: AppColors.baseColor,
       ),
-      messageNotify: const SizedBox.shrink() /* snackbar via AuthFailure listener */,
+      messageNotify:
+          const SizedBox.shrink() /* snackbar via AuthFailure listener */,
       body: BlocListener<AuthCubit, AuthState>(
         listener: (context, state) {
           final UserModel? userModel = switch (state) {
@@ -108,22 +109,22 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
             _ => null,
           };
           if (userModel != null) {
-              _fullNameController.text = userModel.fullName ?? '';
-              _emailController.text = userModel.email ?? '';
-              _currentAvatarUrl = userModel.isSocialPlatform
-                  ? userModel.picture
-                  : ApiConstant.storageHost + (userModel.picture ?? '');
-              _pathRelativeAvatar = userModel.picture ?? '';
-              _phoneNumberController.text = userModel.phoneNumber ?? '';
-              _addressController.text = userModel.address ?? '';
-              _birthDateController.text = userModel.birthDate ?? '';
-              _facebookLinkController.text = userModel.facebookLink ?? '';
-              _instagramLinkController.text = userModel.instagramLink ?? '';
-              _twitterLinkController.text = userModel.twitterLink ?? '';
-              _linkedinLinkController.text = userModel.linkedinLink ?? '';
-              setState(() {
-                _isLoading = false;
-              });
+            _fullNameController.text = userModel.fullName ?? '';
+            _emailController.text = userModel.email ?? '';
+            _currentAvatarUrl = userModel.isSocialPlatform
+                ? userModel.picture
+                : ApiConstant.storageHost + (userModel.picture ?? '');
+            _pathRelativeAvatar = userModel.picture ?? '';
+            _phoneNumberController.text = userModel.phoneNumber ?? '';
+            _addressController.text = userModel.address ?? '';
+            _birthDateController.text = userModel.birthDate ?? '';
+            _facebookLinkController.text = userModel.facebookLink ?? '';
+            _instagramLinkController.text = userModel.instagramLink ?? '';
+            _twitterLinkController.text = userModel.twitterLink ?? '';
+            _linkedinLinkController.text = userModel.linkedinLink ?? '';
+            setState(() {
+              _isLoading = false;
+            });
           } else if (state is AuthFailure) {
             setState(() {
               _isLoading = false;
@@ -137,16 +138,16 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
 
   Widget _buildBody() {
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(AppDimens.SIZE_16),
+      padding: const EdgeInsets.all(AppDimens.size_16),
       child: Form(
         key: _formKey,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             _buildAvatarSection(),
-            const SizedBox(height: AppDimens.SIZE_16),
+            const SizedBox(height: AppDimens.size_16),
             _buildFormFields(),
-            const SizedBox(height: AppDimens.SIZE_32),
+            const SizedBox(height: AppDimens.size_32),
             _buildSaveButton(),
           ],
         ),
@@ -157,12 +158,12 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
   Widget _buildAvatarSection() {
     return Container(
       width: double.infinity,
-      height: AppDimens.SIZE_162,
+      height: AppDimens.size_162,
       decoration: BoxDecoration(
         color: AppColors.baseColor,
-        borderRadius: BorderRadius.circular(AppDimens.SIZE_16),
+        borderRadius: BorderRadius.circular(AppDimens.size_16),
       ),
-      padding: const EdgeInsets.all(AppDimens.SIZE_16),
+      padding: const EdgeInsets.all(AppDimens.size_16),
       child: Stack(
         children: [
           Positioned.fill(
@@ -179,8 +180,8 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
                     GestureDetector(
                       onTap: _showImagePicker,
                       child: Container(
-                        width: AppDimens.SIZE_120,
-                        height: AppDimens.SIZE_120,
+                        width: AppDimens.size_120,
+                        height: AppDimens.size_120,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           border: Border.all(
@@ -207,21 +208,21 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
                       ),
                     ),
                     Positioned(
-                      right: AppDimens.SIZE_16,
+                      right: AppDimens.size_16,
                       bottom: 0,
                       child: Container(
-                        width: AppDimens.SIZE_20,
-                        height: AppDimens.SIZE_20,
+                        width: AppDimens.size_20,
+                        height: AppDimens.size_20,
                         decoration: BoxDecoration(
                           color: AppColors.white,
                           borderRadius: BorderRadius.circular(
-                            AppDimens.SIZE_10,
+                            AppDimens.size_10,
                           ),
                         ),
                         child: Icon(
                           Icons.camera_alt,
                           color: AppColors.baseColor,
-                          size: AppDimens.SIZE_16,
+                          size: AppDimens.size_16,
                         ),
                       ),
                     ),
@@ -238,7 +239,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
   Widget _buildDefaultAvatar() {
     return Container(
       color: AppColors.gray.withValues(alpha: 0.3),
-      child: Icon(Icons.person, size: AppDimens.SIZE_60, color: AppColors.gray),
+      child: Icon(Icons.person, size: AppDimens.size_60, color: AppColors.gray),
     );
   }
 
@@ -266,7 +267,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
             return null;
           },
         ),
-        const SizedBox(height: AppDimens.SIZE_16),
+        const SizedBox(height: AppDimens.size_16),
         CustomTextLabel.renderBaseTitle(
           title: AppLocalizations.current.email,
           isRequired: false,
@@ -291,7 +292,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
             return null;
           },
         ),
-        const SizedBox(height: AppDimens.SIZE_16),
+        const SizedBox(height: AppDimens.size_16),
         CustomTextLabel.renderBaseTitle(
           title: AppLocalizations.current.phoneNumber,
           isRequired: false,
@@ -315,7 +316,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
             color: AppColors.textMediumGrey,
           ),
         ),
-        const SizedBox(height: AppDimens.SIZE_16),
+        const SizedBox(height: AppDimens.size_16),
         CustomTextLabel.renderBaseTitle(
           title: AppLocalizations.current.address,
           isRequired: false,
@@ -331,7 +332,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
             color: AppColors.textMediumGrey,
           ),
         ),
-        const SizedBox(height: AppDimens.SIZE_16),
+        const SizedBox(height: AppDimens.size_16),
         CustomTextLabel.renderBaseTitle(
           title: AppLocalizations.current.birthDate,
           isRequired: false,
@@ -354,7 +355,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
             color: AppColors.textMediumGrey,
           ),
         ),
-        const SizedBox(height: AppDimens.SIZE_16),
+        const SizedBox(height: AppDimens.size_16),
         CustomTextLabel.renderBaseTitle(
           title: AppLocalizations.current.facebookLink,
           isRequired: false,
@@ -370,7 +371,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
             color: AppColors.textMediumGrey,
           ),
         ),
-        const SizedBox(height: AppDimens.SIZE_16),
+        const SizedBox(height: AppDimens.size_16),
         CustomTextLabel.renderBaseTitle(
           title: AppLocalizations.current.instagramLink,
           isRequired: false,

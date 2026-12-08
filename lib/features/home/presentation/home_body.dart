@@ -51,21 +51,21 @@ class _HomeBodyState extends State<HomeBody>
         children: [
           // 1. build header content
           HeaderTypingWidget(),
-          const SizedBox(height: AppDimens.SIZE_8),
+          const SizedBox(height: AppDimens.size_8),
           // 2. build discovery
           _buildDiscovery(context),
-          const SizedBox(height: AppDimens.SIZE_8),
+          const SizedBox(height: AppDimens.size_8),
           // 3. bài thuốc nổi bật
           Padding(
             padding: const EdgeInsets.symmetric(
-              horizontal: AppDimens.SIZE_12,
-              vertical: AppDimens.SIZE_8,
+              horizontal: AppDimens.size_12,
+              vertical: AppDimens.size_8,
             ),
             child: _buildFolkMedicine(context),
           ),
-          // SizedBox(height: AppDimens.SIZE_12),
+          // SizedBox(height: AppDimens.size_12),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: AppDimens.SIZE_12),
+            padding: const EdgeInsets.symmetric(horizontal: AppDimens.size_12),
             child: _buildNews(context),
           ),
         ],
@@ -76,8 +76,8 @@ class _HomeBodyState extends State<HomeBody>
   Widget _buildDiscovery(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(
-        horizontal: AppDimens.SIZE_12,
-        vertical: AppDimens.SIZE_8,
+        horizontal: AppDimens.size_12,
+        vertical: AppDimens.size_8,
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -90,7 +90,7 @@ class _HomeBodyState extends State<HomeBody>
             AppColors.yellowMaterial,
             () => Navigator.pushNamed(context, Routes.tipListScreen),
           ),
-          SizedBox(width: AppDimens.SIZE_8),
+          SizedBox(width: AppDimens.size_8),
           _buildDiscoveryItem(
             context,
             AppLocalizations.current.youKnow,
@@ -98,7 +98,7 @@ class _HomeBodyState extends State<HomeBody>
             AppColors.baseColor,
             () => Navigator.pushNamed(context, Routes.knowledgeListScreen),
           ),
-          SizedBox(width: AppDimens.SIZE_8),
+          SizedBox(width: AppDimens.size_8),
           _buildDiscoveryItem(
             context,
             AppLocalizations.current.discovery,
@@ -123,27 +123,27 @@ class _HomeBodyState extends State<HomeBody>
       child: Container(
         width: 105.sw,
         padding: EdgeInsets.symmetric(
-          horizontal: AppDimens.SIZE_12,
-          vertical: AppDimens.SIZE_12,
+          horizontal: AppDimens.size_12,
+          vertical: AppDimens.size_12,
         ),
         decoration: BoxDecoration(
           color: AppColors.lightGreyBackground,
-          borderRadius: BorderRadius.circular(AppDimens.SIZE_8),
+          borderRadius: BorderRadius.circular(AppDimens.size_8),
           boxShadow: [
             BoxShadow(
               color: AppColors.primaryBlue.withValues(alpha: 0.2),
-              blurRadius: AppDimens.SIZE_4,
-              offset: Offset(AppDimens.SIZE_2, AppDimens.SIZE_2),
+              blurRadius: AppDimens.size_4,
+              offset: Offset(AppDimens.size_2, AppDimens.size_2),
             ),
           ],
         ),
         child: Column(
           children: [
-            Icon(icon, size: AppDimens.SIZE_24, color: iconColor),
-            const SizedBox(height: AppDimens.SIZE_8),
+            Icon(icon, size: AppDimens.size_24, color: iconColor),
+            const SizedBox(height: AppDimens.size_8),
             CustomTextLabel(
               title,
-              fontSize: AppDimens.SIZE_12,
+              fontSize: AppDimens.size_12,
               fontWeight: FontWeight.bold,
               color: AppColors.colorTitle,
             ),
@@ -170,7 +170,7 @@ class _HomeBodyState extends State<HomeBody>
             children: [
               CustomTextLabel(
                 AppLocalizations.current.news,
-                fontSize: AppDimens.SIZE_14,
+                fontSize: AppDimens.size_14,
                 fontWeight: FontWeight.bold,
                 color: AppColors.secondaryTextDark,
               ),
@@ -179,21 +179,21 @@ class _HomeBodyState extends State<HomeBody>
                   CustomTextLabel(
                     AppLocalizations.current.viewMore,
                     color: AppColors.primaryBlue,
-                    fontSize: AppDimens.SIZE_12,
+                    fontSize: AppDimens.size_12,
                     fontWeight: FontWeight.w500,
                   ),
-                  SizedBox(width: AppDimens.SIZE_4),
+                  SizedBox(width: AppDimens.size_4),
                   Icon(
                     Icons.arrow_forward_ios,
                     color: AppColors.primaryBlue,
-                    size: AppDimens.SIZE_14,
+                    size: AppDimens.size_14,
                   ),
                 ],
               ),
             ],
           ),
         ),
-        SizedBox(height: AppDimens.SIZE_12),
+        SizedBox(height: AppDimens.size_12),
         // 3. Tin tức
         SizedBox(
           height: 140.sh,
@@ -208,7 +208,7 @@ class _HomeBodyState extends State<HomeBody>
                   scrollDirection: Axis.horizontal,
                   itemCount: state.newsList.length,
                   separatorBuilder: (_, __) =>
-                      SizedBox(width: AppDimens.SIZE_12),
+                      SizedBox(width: AppDimens.size_12),
                   itemBuilder: (context, idx) {
                     final news = state.newsList[idx];
                     return _buildNewsItem(context, news);
@@ -238,21 +238,21 @@ class _HomeBodyState extends State<HomeBody>
             CustomTextLabel(
               AppLocalizations.current.featuredMedicine,
               fontWeight: FontWeight.bold,
-              fontSize: AppDimens.SIZE_14,
+              fontSize: AppDimens.size_14,
               color: AppColors.secondaryTextDark,
             ),
           ],
         ),
-        SizedBox(height: AppDimens.SIZE_12),
+        SizedBox(height: AppDimens.size_12),
         Container(
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(AppDimens.SIZE_8),
+            borderRadius: BorderRadius.circular(AppDimens.size_8),
             color: AppColors.lightBackgroundAlt,
           ),
           padding: EdgeInsets.only(
-            left: AppDimens.SIZE_8,
-            right: AppDimens.SIZE_8,
-            top: AppDimens.SIZE_12,
+            left: AppDimens.size_8,
+            right: AppDimens.size_8,
+            top: AppDimens.size_12,
           ),
           height: 320.sh,
           child: BlocBuilder<FolkMedicineBloc, FolkMedicineState>(
@@ -301,10 +301,10 @@ class _HomeBodyState extends State<HomeBody>
                                           height: 120.sh,
                                           width: 120.sw,
                                           margin: EdgeInsets.only(
-                                            bottom: AppDimens.SIZE_20,
+                                            bottom: AppDimens.size_20,
                                             right: rowEnd - rowStart == 1
                                                 ? 0
-                                                : AppDimens.SIZE_8,
+                                                : AppDimens.size_8,
                                           ),
                                           child: InkWell(
                                             onTap: () {
@@ -319,13 +319,13 @@ class _HomeBodyState extends State<HomeBody>
                                               );
                                             },
                                             borderRadius: BorderRadius.circular(
-                                              AppDimens.SIZE_8,
+                                              AppDimens.size_8,
                                             ),
                                             child: Container(
                                               decoration: BoxDecoration(
                                                 borderRadius:
                                                     BorderRadius.circular(
-                                                      AppDimens.SIZE_8,
+                                                      AppDimens.size_8,
                                                     ),
                                               ),
                                               child: Column(
@@ -337,7 +337,7 @@ class _HomeBodyState extends State<HomeBody>
                                                   ClipRRect(
                                                     borderRadius:
                                                         BorderRadius.circular(
-                                                          AppDimens.SIZE_8,
+                                                          AppDimens.size_8,
                                                         ),
                                                     child: BaseNetworkImage(
                                                       url:
@@ -348,11 +348,11 @@ class _HomeBodyState extends State<HomeBody>
                                                       width: 140.sw,
                                                       height: 80.sh,
                                                       borderRadius:
-                                                          AppDimens.SIZE_8,
+                                                          AppDimens.size_8,
                                                     ),
                                                   ),
                                                   SizedBox(
-                                                    height: AppDimens.SIZE_8,
+                                                    height: AppDimens.size_8,
                                                   ),
                                                   Expanded(
                                                     child: SizedBox(
@@ -360,7 +360,7 @@ class _HomeBodyState extends State<HomeBody>
                                                       child: CustomTextLabel(
                                                         item.title ?? '',
                                                         fontSize:
-                                                            AppDimens.SIZE_12,
+                                                            AppDimens.size_12,
                                                         fontWeight:
                                                             FontWeight.bold,
                                                         maxLines: 2,
@@ -387,14 +387,14 @@ class _HomeBodyState extends State<HomeBody>
                         return Container(
                           padding: EdgeInsets.only(
                             right: _currentProductGroup < groupCount - 1
-                                ? AppDimens.SIZE_8
-                                : AppDimens.SIZE_0,
+                                ? AppDimens.size_8
+                                : AppDimens.size_0,
                             left: _currentProductGroup > 0
-                                ? AppDimens.SIZE_8
-                                : AppDimens.SIZE_0,
+                                ? AppDimens.size_8
+                                : AppDimens.size_0,
                           ),
                           width: MediaQuery.of(context).size.width,
-                          margin: EdgeInsets.only(bottom: AppDimens.SIZE_12),
+                          margin: EdgeInsets.only(bottom: AppDimens.size_12),
                           child: Column(children: rows),
                         );
                       },
@@ -402,10 +402,10 @@ class _HomeBodyState extends State<HomeBody>
                     if (_currentProductGroup > 0)
                       Positioned(
                         left: 0,
-                        top: AppDimens.SIZE_100,
+                        top: AppDimens.size_100,
                         child: IconButton(
                           icon: Icon(Icons.arrow_back_ios),
-                          iconSize: AppDimens.SIZE_26,
+                          iconSize: AppDimens.size_26,
                           color: AppColors.disabledGrey,
                           onPressed: () {
                             if (_currentProductGroup > 0) {
@@ -420,10 +420,10 @@ class _HomeBodyState extends State<HomeBody>
                     if (_currentProductGroup < groupCount - 1)
                       Positioned(
                         right: 0,
-                        top: AppDimens.SIZE_100,
+                        top: AppDimens.size_100,
                         child: IconButton(
                           icon: Icon(Icons.arrow_forward_ios),
-                          iconSize: AppDimens.SIZE_26,
+                          iconSize: AppDimens.size_26,
                           color: AppColors.disabledGrey,
                           onPressed: () {
                             if (_currentProductGroup < groupCount - 1) {
@@ -461,7 +461,7 @@ class _HomeBodyState extends State<HomeBody>
         width: 180.sw,
         height: 120.sh,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(AppDimens.SIZE_8),
+          borderRadius: BorderRadius.circular(AppDimens.size_8),
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.start,
@@ -472,27 +472,27 @@ class _HomeBodyState extends State<HomeBody>
                 height: 100.sh,
                 width: 180.sw,
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(AppDimens.SIZE_8),
+                  borderRadius: BorderRadius.circular(AppDimens.size_8),
                 ),
                 child: ClipRRect(
-                  borderRadius: BorderRadius.circular(AppDimens.SIZE_8),
+                  borderRadius: BorderRadius.circular(AppDimens.size_8),
                   child: BaseNetworkImage(
                     url: ApiConstant.storageHost + (news.thumbnail ?? ''),
                   ),
                 ),
               ),
             ),
-            SizedBox(height: AppDimens.SIZE_4),
+            SizedBox(height: AppDimens.size_4),
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.symmetric(
-                  vertical: AppDimens.SIZE_4,
-                  horizontal: AppDimens.SIZE_2,
+                  vertical: AppDimens.size_4,
+                  horizontal: AppDimens.size_2,
                 ),
                 child: CustomTextLabel(
                   news.title ?? '',
                   maxLines: 2,
-                  fontSize: AppDimens.SIZE_12,
+                  fontSize: AppDimens.size_12,
                   fontWeight: FontWeight.w600,
                   color: AppColors.textDark,
                 ),
