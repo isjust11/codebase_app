@@ -4,8 +4,7 @@ import 'package:codebase_app/modules/content/herbal/presentation/bloc/herbal.dar
 import 'package:codebase_app/modules/content/author/presentation/bloc/author.dart';
 import 'package:codebase_app/domain/data/models/models.dart';
 import 'package:codebase_app/gen/i18n/generated_locales/l10n.dart';
-import 'package:codebase_app/core/theme/colors.dart';
-import 'package:codebase_app/core/theme/dimens.dart';
+import 'package:codebase_app/core/theme/resources.dart';
 import 'package:codebase_app/modules/content/herbal/presentation/screens/detail/library_detail_screen.dart';
 import 'package:codebase_app/modules/content/herbal/presentation/screens/detail/author_detail_screen.dart';
 import 'package:codebase_app/core/widgets/card_row_item.dart';
@@ -118,57 +117,58 @@ class _LibraryBodyScreenState extends State<LibraryBodyScreen>
   }
 
   Widget _buildTabBar() {
-    return Container(
-      margin: const EdgeInsets.symmetric(
-        horizontal: AppDimens.size_12,
-        vertical: AppDimens.size_4,
-      ),
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        borderRadius: BorderRadius.circular(AppDimens.size_8),
-      ),
-      child: TabBar(
-        padding: EdgeInsets.zero,
-        controller: _tabController,
-        indicatorSize: TabBarIndicatorSize.tab,
-        indicator: BoxDecoration(
-          color: AppColors.secondaryBrand,
-          borderRadius: BorderRadius.circular(AppDimens.size_8),
+    final tokens = AppColorTokens.of(context);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+      child: Container(
+        decoration: BoxDecoration(
+          color: tokens.surface,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: tokens.border.withValues(alpha: 0.45)),
         ),
-        dividerColor: Colors.transparent,
-        labelStyle: const TextStyle(
-          fontWeight: FontWeight.w600,
-          fontSize: AppDimens.size_14,
-          color: AppColors.white,
-        ),
-        unselectedLabelStyle: const TextStyle(
-          fontWeight: FontWeight.w500,
-          fontSize: AppDimens.size_14,
-          color: AppColors.textDark,
-        ),
-        onTap: (value) => _tabController.animateTo(value),
-        tabs: [
-          Tab(
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(Icons.eco, size: AppDimens.size_24),
-                const SizedBox(width: AppDimens.size_8),
-                Text(AppLocalizations.current.herbal),
-              ],
-            ),
+        child: TabBar(
+          padding: EdgeInsets.zero,
+          controller: _tabController,
+          indicatorSize: TabBarIndicatorSize.tab,
+          indicator: BoxDecoration(
+            color: tokens.primary,
+            borderRadius: BorderRadius.circular(12),
           ),
-          Tab(
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(Icons.admin_panel_settings, size: AppDimens.size_24),
-                const SizedBox(width: AppDimens.size_8),
-                Text(AppLocalizations.current.teacher),
-              ],
-            ),
+          dividerColor: Colors.transparent,
+          labelColor: tokens.onPrimary,
+          unselectedLabelColor: tokens.title,
+          labelStyle: const TextStyle(
+            fontWeight: FontWeight.w600,
+            fontSize: 14,
           ),
-        ],
+          unselectedLabelStyle: const TextStyle(
+            fontWeight: FontWeight.w500,
+            fontSize: 14,
+          ),
+          onTap: (value) => _tabController.animateTo(value),
+          tabs: [
+            Tab(
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Icon(Icons.eco_outlined, size: 20),
+                  const SizedBox(width: 8),
+                  Text(AppLocalizations.current.herbal),
+                ],
+              ),
+            ),
+            Tab(
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Icon(Icons.person_outline_rounded, size: 20),
+                  const SizedBox(width: 8),
+                  Text(AppLocalizations.current.teacher),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

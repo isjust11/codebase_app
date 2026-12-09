@@ -77,8 +77,7 @@ class _SettingScreenState extends State<SettingScreen> {
         size: AppDimens.size_32,
       ),
       hideAppBar: true,
-      colorBg: AppColors.lightBackground,
-      body: _buildLayoutSection(context),
+            body: _buildLayoutSection(context),
     );
   }
 

@@ -56,8 +56,7 @@ class _SearchScreenState extends State<SearchScreen> {
         customAppBar: SearchAppBar(
           title: AppLocalizations.current.youCanSearch,
           showBackButton: true,
-          backgroundColor: AppColors.secondaryBrand,
-          searchController: _searchController,
+                    searchController: _searchController,
           searchHint: 'Tìm kiếm thảo dược, bài thuốc...',
           onSearchChanged: _onSearchChanged,
           onSearchSubmitted: _onSearchSubmitted,

@@ -2,7 +2,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:codebase_app/blocs/utils.dart';
 import 'package:codebase_app/domain/data/models/user_model.dart';
 import 'package:codebase_app/domain/repositories/fcm_repository.dart';
-import 'package:codebase_app/features/auth/data/models/auth_model.dart';
 import 'package:codebase_app/features/auth/domain/repositories/auth_repository.dart';
 import 'package:codebase_app/features/auth/domain/usecases/get_profile_usecase.dart';
 import 'package:codebase_app/features/auth/domain/usecases/login_usecase.dart';
@@ -130,9 +129,9 @@ class AuthCubit extends Cubit<AuthState> {
       final available =
           await SocialLoginService.isGooglePlayServicesAvailable();
       if (!available) {
-        emit(AuthFailure(
-          AppLocalizations.current.googlePlayServicesNotAvailable,
-        ));
+        emit(
+          AuthFailure(AppLocalizations.current.googlePlayServicesNotAvailable),
+        );
         return;
       }
 
@@ -200,8 +199,7 @@ class AuthCubit extends Cubit<AuthState> {
       final result = await BiometricAuthService.loginWithBiometrics();
       if (result.isSuccess && result.data != null) {
         if (result.isSocialLogin) {
-          final authModel =
-              await repository.mobileSocialLogin(result.data!);
+          final authModel = await repository.mobileSocialLogin(result.data!);
           await _sendFCMTokenAfterLogin();
           emit(AuthAuthenticated(authModel));
         } else {
@@ -212,9 +210,7 @@ class AuthCubit extends Cubit<AuthState> {
           );
         }
       } else {
-        emit(AuthFailure(
-          result.message ?? 'Đăng nhập sinh trắc học thất bại',
-        ));
+        emit(AuthFailure(result.message ?? 'Đăng nhập sinh trắc học thất bại'));
       }
     } catch (e) {
       emit(AuthFailure(BlocUtils.getMessageError(e)));
@@ -251,8 +247,8 @@ class AuthCubit extends Cubit<AuthState> {
 
         final authResult =
             await BiometricAuthService.authenticateWithBiometrics(
-          localizedReason: 'Xác thực để bật đăng nhập bằng sinh trắc học',
-        );
+              localizedReason: 'Xác thực để bật đăng nhập bằng sinh trắc học',
+            );
 
         if (!authResult.isSuccess) {
           throw Exception(

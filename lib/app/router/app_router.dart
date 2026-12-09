@@ -9,6 +9,11 @@ import 'package:codebase_app/features/auth/presentation/screens/forgot_password_
 import 'package:codebase_app/features/splash/presentation/splash_screen.dart';
 import 'package:codebase_app/features/home/presentation/main_shell.dart';
 import 'package:codebase_app/features/dev_gallery/presentation/ui_gallery_screen.dart';
+import 'package:codebase_app/features/invite/presentation/invite_home_screen.dart';
+import 'package:codebase_app/features/invite/presentation/screens/invite_catalog_screen.dart';
+import 'package:codebase_app/features/invite/presentation/screens/invite_editor_screen.dart';
+import 'package:codebase_app/features/invite/presentation/screens/invite_guests_screen.dart';
+import 'package:codebase_app/features/invite/presentation/screens/invite_preview_screen.dart';
 import 'package:codebase_app/modules/content/news/presentation/screens/news_detail_screen.dart';
 import 'package:codebase_app/modules/content/news/presentation/screens/news_list_screen.dart';
 import 'package:codebase_app/modules/content/discovery/presentation/screens/discovery_screen.dart';
@@ -48,7 +53,18 @@ class AppRoutes {
   static const discovery = '/discovery';
   static const quickAction = '/discovery/quick-action';
   static const fcmTest = '/fcm-test';
+  static const inviteHome = '/invite';
+  static const inviteCatalog = '/invite/templates';
+  static const invitePreview = '/invite/preview';
+  static const inviteEditor = '/invite/events/:id';
+  static const inviteGuests = '/invite/events/:id/guests';
   static const devGallery = '/dev';
+
+  static String inviteEditorPath(String id) =>
+      '/invite/events/${Uri.encodeComponent(id)}';
+
+  static String inviteGuestsPath(String id) =>
+      '/invite/events/${Uri.encodeComponent(id)}/guests';
 }
 
 enum _AppTransition { fade, slideRight, none }
@@ -179,6 +195,45 @@ GoRouter createAppRouter() {
         },
       ),
       _fadeRoute(AppRoutes.fcmTest, (_) => const FCMTestScreen()),
+      _fadeRoute(AppRoutes.inviteHome, (_) => const InviteHomeScreen()),
+      _fadeRoute(AppRoutes.inviteCatalog, (_) => const InviteCatalogScreen()),
+      GoRoute(
+        path: AppRoutes.invitePreview,
+        pageBuilder: (context, state) {
+          final extra = state.extra;
+          final child = extra is InvitePreviewArgs
+              ? InvitePreviewScreen(args: extra)
+              : const Scaffold(
+                  body: Center(child: Text('Missing preview args')),
+                );
+          return _page(state, child, transition: _AppTransition.slideRight);
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.inviteEditor,
+        pageBuilder: (context, state) {
+          final id = state.pathParameters['id'] ?? '';
+          final child = id.isEmpty
+              ? const Scaffold(body: Center(child: Text('Missing event')))
+              : InviteEditorScreen(eventId: Uri.decodeComponent(id));
+          return _page(state, child, transition: _AppTransition.slideRight);
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.inviteGuests,
+        pageBuilder: (context, state) {
+          final id = state.pathParameters['id'] ?? '';
+          final extra = state.extra;
+          final title = extra is Map ? extra['title']?.toString() : null;
+          final child = id.isEmpty
+              ? const Scaffold(body: Center(child: Text('Missing event')))
+              : InviteGuestsScreen(
+                  eventId: Uri.decodeComponent(id),
+                  eventTitle: title,
+                );
+          return _page(state, child, transition: _AppTransition.slideRight);
+        },
+      ),
       if (kDebugMode)
         _fadeRoute(AppRoutes.devGallery, (_) => const UiGalleryScreen()),
     ],
@@ -193,6 +248,9 @@ extension GoRouterAuthNav on BuildContext {
       push(AppRoutes.newsDetail, extra: news);
 
   void pushTipDetail(String tipId) => push(AppRoutes.tipDetail, extra: tipId);
+
+  void pushInviteEditor(String eventId) =>
+      push(AppRoutes.inviteEditorPath(eventId));
 
   void pushQuickAction({required String actionType, required String title}) =>
       push(

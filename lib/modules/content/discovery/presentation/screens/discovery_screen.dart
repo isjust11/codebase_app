@@ -5,8 +5,7 @@ import 'package:scale_size/scale_size.dart';
 import 'package:codebase_app/domain/data/models/models.dart';
 import 'package:codebase_app/core/network/network.dart';
 import 'package:codebase_app/gen/i18n/generated_locales/l10n.dart';
-import 'package:codebase_app/core/theme/colors.dart';
-import 'package:codebase_app/core/widgets/base_appbar.dart';
+import 'package:codebase_app/core/theme/app_color_tokens.dart';
 import 'package:codebase_app/core/widgets/widget.dart';
 import 'package:codebase_app/modules/content/discovery/presentation/bloc/discovery.dart';
 
@@ -67,37 +66,37 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
   @override
   Widget build(BuildContext context) {
     return BaseScreen(
+      colorBg: AppColorTokens.of(context).surface,
       title: AppLocalizations.current.discovery,
       customAppBar: _buildAppBar(context),
       body: BlocBuilder<DiscoveryBloc, DiscoveryState>(
         builder: (context, state) {
           if (state is DiscoveryLoading) {
-            return const Center(child: CircularProgressIndicator());
+            return const LoadingTemplate();
           } else if (state is DiscoveryError) {
+            final tokens = AppColorTokens.of(context);
             return Center(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(
-                    Icons.error_outline,
-                    size: 48.sw,
-                    color: AppColors.errorRed,
-                  ),
+                  Icon(Icons.error_outline, size: 48.sw, color: tokens.error),
                   SizedBox(height: 16.sw),
                   BaseTextLabel(
                     state.message,
                     fontSize: 16.sw,
-                    color: AppColors.textDark,
+                    color: tokens.title,
                     textAlign: TextAlign.center,
                   ),
                   SizedBox(height: 16.sw),
-                  ElevatedButton(
-                    onPressed: () {
+                  BaseButton(
+                    type: BaseButtonType.primary,
+                    title: AppLocalizations.current.tryAgain,
+                    animateOnInit: false,
+                    onTap: () {
                       context.read<DiscoveryBloc>().add(
                         LoadDiscoveryData(1, 5, searchData: _searchData),
                       );
                     },
-                    child: Text(AppLocalizations.current.tryAgain),
                   ),
                 ],
               ),
@@ -109,7 +108,7 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
           } else if (state is DiscoveryEmpty) {
             return _buildEmptyState(state.message);
           }
-          return const Center(child: CircularProgressIndicator());
+          return const LoadingTemplate();
         },
       ),
     );
@@ -119,8 +118,7 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
     return SearchAppBar(
       title: AppLocalizations.current.discovery,
       showBackButton: true,
-      backgroundColor: AppColors.secondaryBrand,
-      onSearchChanged: (value) {
+            onSearchChanged: (value) {
         if (value.isNotEmpty) {
           context.read<DiscoveryBloc>().add(SearchDiscovery(value));
         } else {
@@ -169,19 +167,19 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(Icons.search_off, size: 48.sw, color: AppColors.textMediumGrey),
+          Icon(Icons.search_off, size: 48.sw, color: AppColorTokens.of(context).hint),
           SizedBox(height: 16.sw),
           BaseTextLabel(
             AppLocalizations.current.noSearchResults,
             fontSize: 16.sw,
-            color: AppColors.textDark,
+            color: AppColorTokens.of(context).title,
             fontWeight: FontWeight.w600,
           ),
           SizedBox(height: 8.sw),
           BaseTextLabel(
             AppLocalizations.current.tryDifferentKeywords,
             fontSize: 14.sw,
-            color: AppColors.textMediumGrey,
+            color: AppColorTokens.of(context).hint,
             textAlign: TextAlign.center,
           ),
         ],
@@ -197,13 +195,13 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
           Icon(
             Icons.inbox_outlined,
             size: 48.sw,
-            color: AppColors.textMediumGrey,
+            color: AppColorTokens.of(context).hint,
           ),
           SizedBox(height: 16.sw),
           BaseTextLabel(
             message,
             fontSize: 16.sw,
-            color: AppColors.textDark,
+            color: AppColorTokens.of(context).title,
             fontWeight: FontWeight.w600,
             textAlign: TextAlign.center,
           ),
@@ -225,11 +223,11 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
     return Container(
       margin: EdgeInsets.only(bottom: 16.sw),
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: AppColorTokens.of(context).surface,
         borderRadius: BorderRadius.circular(12.sw),
         boxShadow: [
           BoxShadow(
-            color: AppColors.black.withValues(alpha: 0.05),
+            color: AppColorTokens.of(context).border.withValues(alpha: 0.35),
             blurRadius: 8,
             offset: const Offset(0, 2),
           ),
@@ -248,13 +246,13 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
                 width: 80.sw,
                 height: 80.sw,
                 decoration: BoxDecoration(
-                  color: AppColors.lightGreyBackground,
+                  color: AppColorTokens.of(context).surfaceDisabled,
                   borderRadius: BorderRadius.circular(8.sw),
                 ),
                 child: Icon(
                   Icons.article_outlined,
                   size: 32.sw,
-                  color: AppColors.textMediumGrey,
+                  color: AppColorTokens.of(context).hint,
                 ),
               ),
               SizedBox(width: 12.sw),
@@ -266,7 +264,7 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
                       item.title,
                       fontSize: 14.sw,
                       fontWeight: FontWeight.w600,
-                      color: AppColors.textDark,
+                      color: AppColorTokens.of(context).title,
                       maxLines: 2,
                     ),
                     if (item.summary != null && item.summary!.isNotEmpty) ...[
@@ -274,7 +272,7 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
                       BaseTextLabel(
                         item.summary!,
                         fontSize: 12.sw,
-                        color: AppColors.textMediumGrey,
+                        color: AppColorTokens.of(context).hint,
                         maxLines: 2,
                       ),
                     ],
@@ -284,13 +282,13 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
                         Icon(
                           Icons.visibility,
                           size: 14.sw,
-                          color: AppColors.textMediumGrey,
+                          color: AppColorTokens.of(context).hint,
                         ),
                         SizedBox(width: 4.sw),
                         BaseTextLabel(
                           '${item.interactionStats?.viewCount} ${AppLocalizations.current.views}',
                           fontSize: 12.sw,
-                          color: AppColors.textMediumGrey,
+                          color: AppColorTokens.of(context).hint,
                         ),
                       ],
                     ),
@@ -331,7 +329,7 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
           AppLocalizations.current.featuredContent,
           fontSize: 18.sw,
           fontWeight: FontWeight.bold,
-          color: AppColors.textDark,
+          color: AppColorTokens.of(context).title,
         ),
         SizedBox(height: 12.sw),
         featuredItems.isNotEmpty
@@ -367,8 +365,8 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: _currentFeaturedIndex == index
-                    ? AppColors.primaryBlue
-                    : AppColors.textMediumGrey.withValues(alpha: 0.3),
+                    ? AppColorTokens.of(context).primary
+                    : AppColorTokens.of(context).hint.withValues(alpha: 0.3),
               ),
             ),
           ),
@@ -389,7 +387,7 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
           borderRadius: BorderRadius.circular(12.sw),
           boxShadow: [
             BoxShadow(
-              color: AppColors.black.withValues(alpha: 0.1),
+              color: AppColorTokens.of(context).border.withValues(alpha: 0.45),
               blurRadius: 8,
               offset: const Offset(0, 4),
             ),
@@ -436,13 +434,13 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
                           vertical: 4.sw,
                         ),
                         decoration: BoxDecoration(
-                          color: AppColors.primaryBlue,
+                          color: AppColorTokens.of(context).primary,
                           borderRadius: BorderRadius.circular(4.sw),
                         ),
                         child: BaseTextLabel(
                           _getTypeLabel(item.category?.name ?? ''),
                           fontSize: 10.sw,
-                          color: AppColors.white,
+                          color: AppColorTokens.of(context).onPrimary,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
@@ -452,7 +450,7 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
                         item.title,
                         fontSize: 16.sw,
                         fontWeight: FontWeight.bold,
-                        color: AppColors.white,
+                        color: AppColorTokens.of(context).onPrimary,
                         maxLines: 2,
                       ),
                       SizedBox(height: 4.sw),
@@ -462,25 +460,25 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
                           Icon(
                             Icons.visibility,
                             size: 12.sw,
-                            color: AppColors.white.withValues(alpha: 0.8),
+                            color: AppColorTokens.of(context).onPrimary.withValues(alpha: 0.8),
                           ),
                           SizedBox(width: 4.sw),
                           BaseTextLabel(
                             '${item.interactionStats?.viewCount} ${AppLocalizations.current.views}',
                             fontSize: 12.sw,
-                            color: AppColors.white.withValues(alpha: 0.8),
+                            color: AppColorTokens.of(context).onPrimary.withValues(alpha: 0.8),
                           ),
                           SizedBox(width: 16.sw),
                           Icon(
                             Icons.favorite,
                             size: 12.sw,
-                            color: AppColors.white.withValues(alpha: 0.8),
+                            color: AppColorTokens.of(context).onPrimary.withValues(alpha: 0.8),
                           ),
                           SizedBox(width: 4.sw),
                           BaseTextLabel(
                             '${item.interactionStats?.likeCount} ${AppLocalizations.current.likes}',
                             fontSize: 12.sw,
-                            color: AppColors.white.withValues(alpha: 0.8),
+                            color: AppColorTokens.of(context).onPrimary.withValues(alpha: 0.8),
                           ),
                         ],
                       ),
@@ -503,7 +501,7 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
           AppLocalizations.current.quickActions,
           fontSize: 18.sw,
           fontWeight: FontWeight.bold,
-          color: AppColors.textDark,
+          color: AppColorTokens.of(context).title,
         ),
         SizedBox(height: 12.sw),
         Row(
@@ -513,7 +511,7 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
                 icon: Icons.trending_up,
                 title: AppLocalizations.current.trending,
                 subtitle: AppLocalizations.current.exploreTrending,
-                color: AppColors.primaryBlue,
+                color: AppColorTokens.of(context).primary,
                 onTap: () {
                   context.pushQuickAction(
                     actionType: 'trending',
@@ -528,7 +526,7 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
                 icon: Icons.star,
                 title: AppLocalizations.current.favorites,
                 subtitle: AppLocalizations.current.yourFavorites,
-                color: AppColors.primaryBlue,
+                color: AppColorTokens.of(context).primary,
                 onTap: () {
                   context.pushQuickAction(
                     actionType: 'favorites',
@@ -547,7 +545,7 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
                 icon: Icons.history,
                 title: AppLocalizations.current.recent,
                 subtitle: AppLocalizations.current.recentlyViewed,
-                color: AppColors.primaryBlue,
+                color: AppColorTokens.of(context).primary,
                 onTap: () {
                   context.pushQuickAction(
                     actionType: 'recent',
@@ -562,7 +560,7 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
                 icon: Icons.bookmark,
                 title: AppLocalizations.current.bookmark,
                 subtitle: AppLocalizations.current.savedItems,
-                color: AppColors.primaryBlue,
+                color: AppColorTokens.of(context).primary,
                 onTap: () {
                   context.pushQuickAction(
                     actionType: 'bookmarks',
@@ -587,11 +585,11 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
     return Container(
       padding: EdgeInsets.all(16.sw),
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: AppColorTokens.of(context).surface,
         borderRadius: BorderRadius.circular(12.sw),
         boxShadow: [
           BoxShadow(
-            color: AppColors.black.withValues(alpha: 0.05),
+            color: AppColorTokens.of(context).border.withValues(alpha: 0.35),
             blurRadius: 8,
             offset: const Offset(0, 2),
           ),
@@ -617,13 +615,13 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
               title,
               fontSize: 14.sw,
               fontWeight: FontWeight.w600,
-              color: AppColors.textDark,
+              color: AppColorTokens.of(context).title,
             ),
             SizedBox(height: 4.sw),
             BaseTextLabel(
               subtitle,
               fontSize: 12.sw,
-              color: AppColors.textMediumGrey,
+              color: AppColorTokens.of(context).hint,
               maxLines: 2,
             ),
           ],
@@ -642,7 +640,7 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
             AppLocalizations.current.trending,
             fontSize: 18.sw,
             fontWeight: FontWeight.bold,
-            color: AppColors.textDark,
+            color: AppColorTokens.of(context).title,
           ),
           SizedBox(height: 12.sw),
           ListView.builder(
@@ -663,11 +661,11 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
     return Container(
       margin: EdgeInsets.only(bottom: 16.sw),
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: AppColorTokens.of(context).surface,
         borderRadius: BorderRadius.circular(12.sw),
         boxShadow: [
           BoxShadow(
-            color: AppColors.black.withValues(alpha: 0.05),
+            color: AppColorTokens.of(context).border.withValues(alpha: 0.35),
             blurRadius: 8,
             offset: const Offset(0, 2),
           ),
@@ -709,13 +707,13 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
                         Icon(
                           Icons.trending_up,
                           size: 16.sw,
-                          color: AppColors.primaryBlue,
+                          color: AppColorTokens.of(context).primary,
                         ),
                         SizedBox(width: 4.sw),
                         BaseTextLabel(
                           AppLocalizations.current.trending,
                           fontSize: 12.sw,
-                          color: AppColors.primaryBlue,
+                          color: AppColorTokens.of(context).primary,
                           fontWeight: FontWeight.w600,
                         ),
                       ],
@@ -726,7 +724,7 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
                       item.title,
                       fontSize: 14.sw,
                       fontWeight: FontWeight.bold,
-                      color: AppColors.textDark,
+                      color: AppColorTokens.of(context).title,
                       maxLines: 2,
                     ),
                     SizedBox(height: 4.sw),
@@ -734,7 +732,7 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
                     BaseTextLabel(
                       item.category?.name ?? '',
                       fontSize: 12.sw,
-                      color: AppColors.textMediumGrey,
+                      color: AppColorTokens.of(context).hint,
                     ),
                     SizedBox(height: 8.sw),
                     // Views
@@ -743,25 +741,25 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
                         Icon(
                           Icons.visibility,
                           size: 14.sw,
-                          color: AppColors.textMediumGrey,
+                          color: AppColorTokens.of(context).hint,
                         ),
                         SizedBox(width: 4.sw),
                         BaseTextLabel(
                           '${item.interactionStats?.viewCount} ${AppLocalizations.current.views}',
                           fontSize: 12.sw,
-                          color: AppColors.textMediumGrey,
+                          color: AppColorTokens.of(context).hint,
                         ),
                         SizedBox(width: 4.sw),
                         Icon(
                           Icons.favorite,
                           size: 14.sw,
-                          color: AppColors.textMediumGrey,
+                          color: AppColorTokens.of(context).hint,
                         ),
                         SizedBox(width: 4.sw),
                         BaseTextLabel(
                           '${item.interactionStats?.likeCount} ${AppLocalizations.current.likesCount}',
                           fontSize: 12.sw,
-                          color: AppColors.textMediumGrey,
+                          color: AppColorTokens.of(context).hint,
                         ),
                       ],
                     ),
@@ -785,7 +783,7 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
             AppLocalizations.current.recommendedForYou,
             fontSize: 18.sw,
             fontWeight: FontWeight.bold,
-            color: AppColors.textDark,
+            color: AppColorTokens.of(context).title,
           ),
           SizedBox(height: 12.sw),
           recommendedItems.isNotEmpty
@@ -807,11 +805,11 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
   Widget _buildRecommendedItem(NewsModel item) {
     return Container(
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: AppColorTokens.of(context).surface,
         borderRadius: BorderRadius.circular(8.sw),
         boxShadow: [
           BoxShadow(
-            color: AppColors.black.withValues(alpha: 0.05),
+            color: AppColorTokens.of(context).border.withValues(alpha: 0.35),
             blurRadius: 8,
             offset: const Offset(0, 2),
           ),
@@ -836,11 +834,11 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
               child: Container(
                 width: double.infinity,
                 height: 80.sw,
-                color: AppColors.lightGreyBackground,
+                color: AppColorTokens.of(context).surfaceDisabled,
                 child: Icon(
                   Icons.article_outlined,
                   size: 32.sw,
-                  color: AppColors.textMediumGrey,
+                  color: AppColorTokens.of(context).hint,
                 ),
               ),
             ),
@@ -855,7 +853,7 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
                       item.title,
                       fontSize: 12.sw,
                       fontWeight: FontWeight.w600,
-                      color: AppColors.textDark,
+                      color: AppColorTokens.of(context).title,
                       maxLines: 1,
                     ),
                     SizedBox(height: 4.sw),
@@ -864,13 +862,13 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
                         Icon(
                           Icons.visibility,
                           size: 10.sw,
-                          color: AppColors.textMediumGrey,
+                          color: AppColorTokens.of(context).hint,
                         ),
                         SizedBox(width: 2.sw),
                         BaseTextLabel(
                           '${item.interactionStats?.viewCount} ${AppLocalizations.current.views}',
                           fontSize: 10.sw,
-                          color: AppColors.textMediumGrey,
+                          color: AppColorTokens.of(context).hint,
                         ),
                       ],
                     ),

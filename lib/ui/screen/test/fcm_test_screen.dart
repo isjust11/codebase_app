@@ -75,8 +75,7 @@ class _FCMTestScreenState extends State<_FCMTestScreenContent> {
     return BaseScreen(
       customAppBar: BaseAppBar(
         title: 'FCM Test',
-        backgroundColor: AppColors.secondaryBrand,
-        actions: [],
+                actions: [],
         centerTitle: true,
         showBackButton: true,
         onBackTap: () {
@@ -290,8 +289,7 @@ class _FCMTestScreenState extends State<_FCMTestScreenContent> {
                             Expanded(
                               child: ElevatedButton(
                                 style: ElevatedButton.styleFrom(
-                                  backgroundColor: AppColors.secondaryBrand,
-                                  foregroundColor: AppColors.white,
+                                                                    foregroundColor: AppColors.white,
                                 ),
                                 onPressed: _isLoading
                                     ? null

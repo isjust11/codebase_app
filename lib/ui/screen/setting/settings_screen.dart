@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:codebase_app/features/auth/presentation/cubit/auth_state.dart';
 import 'package:codebase_app/domain/data/models/user_model.dart';
 import 'package:codebase_app/core/network/api_constant.dart';
 import 'package:codebase_app/gen/assets.gen.dart';
 import 'package:codebase_app/gen/i18n/generated_locales/l10n.dart';
 import 'package:codebase_app/core/theme/app_color_tokens.dart';
-import 'package:codebase_app/core/theme/colors.dart';
 import 'package:codebase_app/core/theme/dimens.dart';
+import 'package:codebase_app/core/widgets/base_button.dart';
 import 'package:codebase_app/core/widgets/base_loading.dart';
 import 'package:codebase_app/core/widgets/base_network_image.dart';
 import 'package:codebase_app/core/widgets/base_screen.dart';
+import 'package:codebase_app/core/widgets/base_snack_bar.dart';
 import 'package:codebase_app/core/widgets/custom_text_label.dart';
 import 'package:go_router/go_router.dart';
 import 'package:codebase_app/app/router/app_router.dart';
@@ -70,6 +70,7 @@ class _SettingScreenState extends State<SettingScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final tokens = AppColorTokens.of(context);
     return BaseScreen(
       stateWidget: CustomBlocResult<AuthCubit, AuthState>(
         loadingState: (state) => state is AuthLoading,
@@ -77,86 +78,81 @@ class _SettingScreenState extends State<SettingScreen> {
         size: AppDimens.size_32,
       ),
       hideAppBar: true,
-      colorBg: AppColors.lightBackground,
-      body: _buildLayoutSection(context),
+      colorBg: tokens.surface,
+      body: _buildLayoutSection(context, tokens),
     );
   }
 
-  Widget _buildLayoutSection(BuildContext context) {
+  Widget _buildLayoutSection(BuildContext context, AppColorTokens tokens) {
     return BlocBuilder<AuthCubit, AuthState>(
       bloc: context.read<AuthCubit>(),
       builder: (context, state) {
-        UserModel? user;
-        user = switch (state) {
+        final user = switch (state) {
           AuthProfileLoaded(:final user) => user,
           AuthProfileUpdated(:final user) => user,
           AuthAuthenticated(:final auth) => auth.user,
           _ => null,
         };
-        return SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              _buildHeader(user),
-              const SizedBox(height: AppDimens.size_12),
-              _buildQuickActions(),
-              const SizedBox(height: AppDimens.size_12),
-              _buildSettingsSection(context),
-              const SizedBox(height: AppDimens.size_12),
-              _buildSupportSection(),
-              const SizedBox(height: AppDimens.size_12),
-              _buildLogoutButton(context),
-              const SizedBox(height: AppDimens.size_12),
-            ],
-          ),
+        return CustomScrollView(
+          physics: const BouncingScrollPhysics(),
+          slivers: [
+            SliverToBoxAdapter(child: _buildHeader(user, tokens)),
+            const SliverToBoxAdapter(child: SizedBox(height: 16)),
+            SliverPadding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              sliver: SliverToBoxAdapter(child: _buildQuickActions(tokens)),
+            ),
+            const SliverToBoxAdapter(child: SizedBox(height: 16)),
+            SliverPadding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              sliver: SliverToBoxAdapter(
+                child: _buildSettingsSection(context, tokens),
+              ),
+            ),
+            const SliverToBoxAdapter(child: SizedBox(height: 16)),
+            SliverPadding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              sliver: SliverToBoxAdapter(child: _buildSupportSection(tokens)),
+            ),
+            const SliverToBoxAdapter(child: SizedBox(height: 16)),
+            SliverPadding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 28),
+              sliver: SliverToBoxAdapter(
+                child: _buildLogoutButton(context, tokens),
+              ),
+            ),
+          ],
         );
       },
     );
   }
 
-  Widget _buildHeader(UserModel? user) {
-    return Container(
-      padding: const EdgeInsets.all(AppDimens.size_18),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            AppColors.secondaryBrand,
-            AppColors.secondaryBrand.withValues(alpha: 0.8),
-          ],
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.secondaryBrand.withValues(alpha: 0.3),
-            blurRadius: AppDimens.size_20,
-            offset: const Offset(0, 10),
-          ),
-        ],
-      ),
-      child: Row(
-        children: [
-          InkWell(
-            onTap: () {
-              context.push(AppRoutes.profile);
-            },
-            child: Container(
-              width: AppDimens.size_60,
-              height: AppDimens.size_60,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                border: Border.all(color: Colors.white, width: 3),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.1),
-                    blurRadius: AppDimens.size_10,
-                    offset: const Offset(0, 5),
+  Widget _buildHeader(UserModel? user, AppColorTokens tokens) {
+    return SafeArea(
+      bottom: false,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 12, 20, 8),
+        child: InkWell(
+          onTap: () => context.push(AppRoutes.profile),
+          borderRadius: BorderRadius.circular(16),
+          child: Row(
+            children: [
+              Container(
+                width: 56,
+                height: 56,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: tokens.primary.withValues(alpha: 0.2),
+                    width: 1.5,
                   ),
-                ],
-              ),
-              child: ClipOval(
+                ),
+                clipBehavior: Clip.antiAlias,
                 child: (user?.picture == null || user!.picture!.isEmpty)
-                    ? SvgPicture.asset(Assets.icons.icAvatar)
+                    ? ColoredBox(
+                        color: tokens.surfaceDisabled,
+                        child: SvgPicture.asset(Assets.icons.icAvatar),
+                      )
                     : BaseNetworkImage(
                         url: user.isSocialPlatform
                             ? user.picture
@@ -164,133 +160,120 @@ class _SettingScreenState extends State<SettingScreen> {
                         fit: BoxFit.cover,
                       ),
               ),
-            ),
-          ),
-          const SizedBox(width: AppDimens.size_16),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                BaseTextLabel(
-                  user?.fullName ??
-                      user?.username ??
-                      AppLocalizations.current.noName,
-                  fontWeight: FontWeight.bold,
-                  fontSize: AppDimens.size_14,
-                  color: AppColors.white,
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    BaseTextLabel(
+                      user?.fullName ??
+                          user?.username ??
+                          AppLocalizations.current.noName,
+                      fontWeight: FontWeight.w700,
+                      fontSize: 17,
+                      color: tokens.title,
+                    ),
+                    const SizedBox(height: 4),
+                    BaseTextLabel(
+                      user?.username ?? AppLocalizations.current.noName,
+                      fontSize: 13,
+                      color: tokens.hint,
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 6),
-                BaseTextLabel(
-                  user?.username ?? AppLocalizations.current.noName,
-                  fontSize: AppDimens.size_12,
-                  color: AppColors.white.withValues(alpha: 0.9),
-                ),
-                const SizedBox(height: AppDimens.size_8),
-              ],
-            ),
+              ),
+              Icon(Icons.chevron_right_rounded, color: tokens.hint),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }
 
-  Widget _buildQuickActions() {
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: AppDimens.size_12),
-      child: Row(
-        children: [
-          Expanded(
-            child: _buildQuickActionCard(
-              icon: Icons.edit,
-              title: AppLocalizations.current.editProfile,
-              subtitle: AppLocalizations.current.updateYourInfo,
-              color: Colors.blue,
-              onTap: () {
-                context.push(AppRoutes.updateProfile);
-              },
-            ),
+  Widget _buildQuickActions(AppColorTokens tokens) {
+    return Row(
+      children: [
+        Expanded(
+          child: _buildQuickActionCard(
+            tokens: tokens,
+            icon: Icons.edit_outlined,
+            title: AppLocalizations.current.editProfile,
+            subtitle: AppLocalizations.current.updateYourInfo,
+            onTap: () => context.push(AppRoutes.updateProfile),
           ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: _buildQuickActionCard(
-              icon: Icons.security,
-              title: AppLocalizations.current.security,
-              subtitle: AppLocalizations.current.privacySettings,
-              color: Colors.green,
-              onTap: () {
-                context.push(AppRoutes.privacySecurity);
-              },
-            ),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: _buildQuickActionCard(
+            tokens: tokens,
+            icon: Icons.shield_outlined,
+            title: AppLocalizations.current.security,
+            subtitle: AppLocalizations.current.privacySettings,
+            onTap: () => context.push(AppRoutes.privacySecurity),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 
   Widget _buildQuickActionCard({
+    required AppColorTokens tokens,
     required IconData icon,
     required String title,
     required String subtitle,
-    required Color color,
     required VoidCallback onTap,
   }) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.all(AppDimens.size_12),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(AppDimens.size_12),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.05),
-              blurRadius: AppDimens.size_10,
-              offset: const Offset(0, 5),
-            ),
-          ],
-        ),
-        child: Column(
-          children: [
-            Container(
-              padding: const EdgeInsets.all(AppDimens.size_12),
-              decoration: BoxDecoration(
-                color: color.withValues(alpha: 0.1),
-                borderRadius: BorderRadius.circular(AppDimens.size_12),
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(16),
+        child: Ink(
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            color: tokens.surface,
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: tokens.border.withValues(alpha: 0.45)),
+          ),
+          child: Column(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: tokens.primary.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Icon(icon, color: tokens.primary, size: 22),
               ),
-              child: Icon(icon, color: color, size: AppDimens.size_24),
-            ),
-            const SizedBox(height: AppDimens.size_12),
-            BaseTextLabel(
-              title,
-              fontWeight: FontWeight.w600,
-              fontSize: AppDimens.size_14,
-              color: AppColors.colorTitle,
-            ),
-            const SizedBox(height: AppDimens.size_4),
-            BaseTextLabel(
-              subtitle,
-              fontSize: AppDimens.size_12,
-              color: AppColors.textMediumGrey,
-            ),
-          ],
+              const SizedBox(height: 10),
+              BaseTextLabel(
+                title,
+                fontWeight: FontWeight.w600,
+                fontSize: 13,
+                color: tokens.title,
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 2),
+              BaseTextLabel(
+                subtitle,
+                fontSize: 11,
+                color: tokens.hint,
+                textAlign: TextAlign.center,
+                maxLines: 2,
+              ),
+            ],
+          ),
         ),
       ),
     );
   }
 
-  Widget _buildSettingsSection(BuildContext context) {
+  Widget _buildSettingsSection(BuildContext context, AppColorTokens tokens) {
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: AppDimens.size_12),
       decoration: BoxDecoration(
-        color: AppColors.white,
-        borderRadius: BorderRadius.circular(AppDimens.size_8),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.textDark.withValues(alpha: 0.05),
-            blurRadius: AppDimens.size_10,
-            offset: const Offset(0, 5),
-          ),
-        ],
+        color: tokens.surface,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: tokens.border.withValues(alpha: 0.45)),
       ),
       child: Column(
         children: [
@@ -329,7 +312,7 @@ class _SettingScreenState extends State<SettingScreen> {
                   fcmRepository: getIt.getIt.get<FcmRepository>(),
                 ).toggleNotifications(value);
               },
-              activeThumbColor: AppColors.secondaryBrand,
+              activeThumbColor: AppColorTokens.of(context).primary,
             ),
           ),
           _buildDivider(),
@@ -340,7 +323,7 @@ class _SettingScreenState extends State<SettingScreen> {
             trailing: Switch(
               value: _biometricEnabled,
               onChanged: _biometricAvailable ? _onBiometricToggle : null,
-              activeThumbColor: AppColors.secondaryBrand,
+              activeThumbColor: AppColorTokens.of(context).primary,
             ),
           ),
           // Debug section chỉ hiển thị trong debug mode
@@ -352,7 +335,7 @@ class _SettingScreenState extends State<SettingScreen> {
               subtitle:
                   'Test flutter_secure_storage and biometric capabilities',
               trailing: IconButton(
-                icon: Icon(Icons.play_arrow, color: AppColors.secondaryBrand),
+                icon: Icon(Icons.play_arrow, color: AppColorTokens.of(context).primary),
                 onPressed: () async {
                   await BiometricTestHelper.runAllTests();
                   _showSuccessMessage(
@@ -369,7 +352,7 @@ class _SettingScreenState extends State<SettingScreen> {
               trailing: IconButton(
                 icon: Icon(
                   Icons.arrow_forward_ios,
-                  color: AppColors.secondaryBrand,
+                  color: AppColorTokens.of(context).primary,
                 ),
                 onPressed: () async {
                   context.push(AppRoutes.fcmTest);
@@ -382,19 +365,12 @@ class _SettingScreenState extends State<SettingScreen> {
     );
   }
 
-  Widget _buildSupportSection() {
+  Widget _buildSupportSection(AppColorTokens tokens) {
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: AppDimens.size_12),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(AppDimens.size_8),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.05),
-            blurRadius: AppDimens.size_10,
-            offset: const Offset(0, 5),
-          ),
-        ],
+        color: tokens.surface,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: tokens.border.withValues(alpha: 0.45)),
       ),
       child: Column(
         children: [
@@ -461,12 +437,12 @@ class _SettingScreenState extends State<SettingScreen> {
             Container(
               padding: const EdgeInsets.all(AppDimens.size_8),
               decoration: BoxDecoration(
-                color: AppColors.secondaryBrand.withValues(alpha: 0.1),
+                color: AppColorTokens.of(context).primary.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(AppDimens.size_8),
               ),
               child: Icon(
                 icon,
-                color: AppColors.secondaryBrand,
+                color: AppColorTokens.of(context).primary,
                 size: AppDimens.size_20,
               ),
             ),
@@ -478,14 +454,14 @@ class _SettingScreenState extends State<SettingScreen> {
                   BaseTextLabel(
                     title,
                     fontWeight: FontWeight.w600,
-                    fontSize: AppDimens.size_16,
-                    color: AppColors.colorTitle,
+                    fontSize: 15,
+                    color: AppColorTokens.of(context).title,
                   ),
                   const SizedBox(height: 2),
                   BaseTextLabel(
                     subtitle,
-                    fontSize: AppDimens.size_14,
-                    color: AppColors.textMediumGrey,
+                    fontSize: 12,
+                    color: AppColorTokens.of(context).hint,
                   ),
                 ],
               ),
@@ -498,10 +474,11 @@ class _SettingScreenState extends State<SettingScreen> {
   }
 
   Widget _buildDivider() {
+    final tokens = AppColorTokens.of(context);
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 20),
       height: 1,
-      color: Colors.grey.withValues(alpha: 0.2),
+      color: tokens.border.withValues(alpha: 0.45),
     );
   }
 
@@ -511,10 +488,10 @@ class _SettingScreenState extends State<SettingScreen> {
         return Container(
           padding: const EdgeInsets.symmetric(horizontal: AppDimens.size_12),
           decoration: BoxDecoration(
-            color: AppColors.secondaryBrand.withValues(alpha: 0.1),
+            color: AppColorTokens.of(context).primary.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(AppDimens.size_8),
             border: Border.all(
-              color: AppColors.secondaryBrand.withValues(alpha: 0.3),
+              color: AppColorTokens.of(context).primary.withValues(alpha: 0.3),
             ),
           ),
           child: DropdownButton<String>(
@@ -522,7 +499,7 @@ class _SettingScreenState extends State<SettingScreen> {
             underline: const SizedBox(),
             icon: Icon(
               Icons.keyboard_arrow_down,
-              color: AppColors.secondaryBrand,
+              color: AppColorTokens.of(context).primary,
             ),
             items: const [
               DropdownMenuItem(value: 'vi', child: Text('Tiếng Việt')),
@@ -545,10 +522,10 @@ class _SettingScreenState extends State<SettingScreen> {
         return Container(
           padding: const EdgeInsets.symmetric(horizontal: AppDimens.size_12),
           decoration: BoxDecoration(
-            color: AppColors.secondaryBrand.withValues(alpha: 0.1),
+            color: AppColorTokens.of(context).primary.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(AppDimens.size_8),
             border: Border.all(
-              color: AppColors.secondaryBrand.withValues(alpha: 0.3),
+              color: AppColorTokens.of(context).primary.withValues(alpha: 0.3),
             ),
           ),
           child: DropdownButton<String>(
@@ -556,7 +533,7 @@ class _SettingScreenState extends State<SettingScreen> {
             underline: const SizedBox(),
             icon: Icon(
               Icons.keyboard_arrow_down,
-              color: AppColors.secondaryBrand,
+              color: AppColorTokens.of(context).primary,
             ),
             items: [
               DropdownMenuItem(
@@ -585,10 +562,10 @@ class _SettingScreenState extends State<SettingScreen> {
         return Container(
           padding: const EdgeInsets.symmetric(horizontal: AppDimens.size_12),
           decoration: BoxDecoration(
-            color: AppColors.secondaryBrand.withValues(alpha: 0.1),
+            color: AppColorTokens.of(context).primary.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(AppDimens.size_8),
             border: Border.all(
-              color: AppColors.secondaryBrand.withValues(alpha: 0.3),
+              color: AppColorTokens.of(context).primary.withValues(alpha: 0.3),
             ),
           ),
           child: DropdownButton<String>(
@@ -596,7 +573,7 @@ class _SettingScreenState extends State<SettingScreen> {
             underline: const SizedBox(),
             icon: Icon(
               Icons.keyboard_arrow_down,
-              color: AppColors.secondaryBrand,
+              color: AppColorTokens.of(context).primary,
             ),
             items: const [
               DropdownMenuItem(value: AppBrand.purple, child: Text('Purple')),
@@ -617,28 +594,13 @@ class _SettingScreenState extends State<SettingScreen> {
     );
   }
 
-  Widget _buildLogoutButton(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: AppDimens.size_12),
-      child: ElevatedButton.icon(
-        onPressed: _onLogout,
-        style: ElevatedButton.styleFrom(
-          backgroundColor: AppColors.errorRed,
-          foregroundColor: Colors.white,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppDimens.size_8),
-          ),
-          elevation: 0,
-          shadowColor: Colors.red.withValues(alpha: 0.3),
-        ),
-        icon: const Icon(Icons.logout, size: AppDimens.size_18),
-        label: BaseTextLabel(
-          AppLocalizations.current.logout,
-          fontSize: AppDimens.size_14,
-          fontWeight: FontWeight.bold,
-          color: AppColors.white,
-        ),
-      ),
+  Widget _buildLogoutButton(BuildContext context, AppColorTokens tokens) {
+    return BaseButton(
+      type: BaseButtonType.danger,
+      title: AppLocalizations.current.logout,
+      borderRadius: 12,
+      animateOnInit: false,
+      onTap: _onLogout,
     );
   }
 
@@ -705,22 +667,10 @@ class _SettingScreenState extends State<SettingScreen> {
   }
 
   void _showSuccessMessage(String message) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: BaseTextLabel(message, color: AppColors.white),
-        backgroundColor: AppColors.successGreen,
-        duration: Duration(seconds: 2),
-      ),
-    );
+    BaseSnackBar.success(context, message);
   }
 
   void _showErrorMessage(String message) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: BaseTextLabel(message, color: AppColors.white),
-        backgroundColor: AppColors.errorRed,
-        duration: Duration(seconds: 3),
-      ),
-    );
+    BaseSnackBar.error(context, message);
   }
 }

@@ -30,8 +30,7 @@ class FolkMedicineListScreen extends StatelessWidget {
       customAppBar: BaseAppBar(
         title: AppLocalizations.current.featuredMedicine.toUpperCase(),
         showBackButton: true,
-        backgroundColor: AppColors.secondaryBrand,
-      ),
+              ),
       body: FolkMedicineListBodyScreen(categoryId: categoryId),
     );
   }

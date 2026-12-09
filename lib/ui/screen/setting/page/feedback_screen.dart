@@ -5,9 +5,11 @@ import 'package:codebase_app/blocs/base_bloc/base_state.dart';
 import 'package:codebase_app/blocs/feedback_cubit.dart';
 import 'package:codebase_app/core/theme/dimens.dart';
 import 'package:codebase_app/core/widgets/base_appbar.dart';
+import 'package:codebase_app/core/widgets/base_button.dart';
 import 'package:codebase_app/core/widgets/base_screen.dart';
+import 'package:codebase_app/core/widgets/base_snack_bar.dart';
 import 'package:codebase_app/gen/i18n/generated_locales/l10n.dart';
-import 'package:codebase_app/core/theme/colors.dart';
+import 'package:codebase_app/core/theme/app_color_tokens.dart';
 import 'package:codebase_app/domain/data/models/models.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -121,29 +123,12 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
       bloc: context.read<FeedbackCubit>(),
       listener: (context, state) {
         if (state is ErrorState) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: BaseTextLabel(
-                state.message,
-                fontSize: AppDimens.size_16,
-                fontWeight: FontWeight.w600,
-                color: AppColors.white,
-              ),
-              backgroundColor: AppColors.colorError,
-            ),
-          );
+          BaseSnackBar.error(context, state.message.toString());
         }
         if (state is LoadedState) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: BaseTextLabel(
-                AppLocalizations.current.feedbackSuccess,
-                fontSize: AppDimens.size_16,
-                fontWeight: FontWeight.w600,
-                color: AppColors.white,
-              ),
-              backgroundColor: AppColors.baseColor,
-            ),
+          BaseSnackBar.success(
+            context,
+            AppLocalizations.current.feedbackSuccess,
           );
           _clearForm();
         }
@@ -154,7 +139,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
           return BaseScreen(
             customAppBar: _buildAppBar(context),
             title: AppLocalizations.current.sendFeedback,
-            colorTitle: AppColors.white,
+            colorBg: AppColorTokens.of(context).surface,
             body: _buildBody(context, state),
           );
         },
@@ -167,8 +152,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
       title: AppLocalizations.current.feedbackContact,
       showBackButton: true,
       onBackTap: () => Navigator.pop(context),
-      backgroundColor: AppColors.secondaryBrand,
-    );
+          );
   }
 
   Widget _buildBody(BuildContext context, BaseState state) {
@@ -198,7 +182,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
         BaseTextLabel(
           AppLocalizations.current.feedbackDescription,
           fontSize: AppDimens.size_16,
-          color: AppColors.gray,
+          color: AppColorTokens.of(context).border,
         ),
       ],
     );
@@ -352,7 +336,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
       title,
       fontSize: AppDimens.size_14,
       fontWeight: FontWeight.w600,
-      color: AppColors.gray,
+      color: AppColorTokens.of(context).border,
     );
   }
 
@@ -360,7 +344,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12),
       decoration: BoxDecoration(
-        border: Border.all(color: AppColors.gray),
+        border: Border.all(color: AppColorTokens.of(context).border),
         borderRadius: BorderRadius.circular(8),
       ),
       child: DropdownButtonHideUnderline(
@@ -374,7 +358,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                 type.displayName,
                 fontSize: AppDimens.size_14,
                 fontWeight: FontWeight.w600,
-                color: AppColors.gray,
+                color: AppColorTokens.of(context).border,
               ),
             );
           }).toList(),
@@ -394,7 +378,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12),
       decoration: BoxDecoration(
-        border: Border.all(color: AppColors.gray),
+        border: Border.all(color: AppColorTokens.of(context).border),
         borderRadius: BorderRadius.circular(8),
       ),
       child: DropdownButtonHideUnderline(
@@ -447,32 +431,13 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
 
   Widget _buildSubmitButton(BaseState state) {
     final isLoading = state is LoadingState;
-    return SizedBox(
-      width: double.infinity,
-      height: 50,
-      child: ElevatedButton(
-        onPressed: isLoading ? null : _submitFeedback,
-        style: ElevatedButton.styleFrom(
-          backgroundColor: AppColors.primaryBlue,
-          foregroundColor: Colors.white,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-        ),
-        child: isLoading
-            ? SizedBox(
-                width: AppDimens.size_20,
-                height: AppDimens.size_20,
-                child: CircularProgressIndicator(
-                  strokeWidth: 2,
-                  valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
-                ),
-              )
-            : BaseTextLabel(
-                AppLocalizations.current.feedbackSend,
-                fontSize: AppDimens.size_16,
-                fontWeight: FontWeight.w600,
-                color: AppColors.white,
-              ),
-      ),
+    return BaseButton(
+      type: BaseButtonType.primary,
+      title: AppLocalizations.current.feedbackSend,
+      borderRadius: 12,
+      animateOnInit: false,
+      isLoading: isLoading,
+      onTap: isLoading ? null : _submitFeedback,
     );
   }
 }

@@ -4,8 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:codebase_app/app/router/app_router.dart';
 import 'package:codebase_app/gen/i18n/generated_locales/l10n.dart';
-import 'package:codebase_app/core/theme/colors.dart';
-import 'package:codebase_app/core/theme/dimens.dart';
+import 'package:codebase_app/core/theme/resources.dart';
 import 'package:codebase_app/core/widgets/widget.dart';
 
 class HeaderTypingWidget extends StatefulWidget {
@@ -16,123 +15,118 @@ class HeaderTypingWidget extends StatefulWidget {
 }
 
 class _HeaderTypingWidgetState extends State<HeaderTypingWidget> {
-  final String _typewriterFullText = AppLocalizations.current.todayYouFeel;
-  final String _typewriterDescription = AppLocalizations.current.youCanSearch;
-  late final List<String> _typewriterMessages = [
-    _typewriterFullText,
-    _typewriterDescription,
+  late final List<String> _messages = [
+    AppLocalizations.current.todayYouFeel,
+    AppLocalizations.current.youCanSearch,
   ];
-  int _currentMessage = 0;
-  int _typewriterIndex = 0;
-  bool _typewriterDeleting = false;
-  Timer? _typewriterTimer;
+  int _messageIndex = 0;
+  int _charIndex = 0;
+  bool _deleting = false;
+  Timer? _timer;
 
   @override
   void initState() {
     super.initState();
-    _startTypewriter();
+    _tick(const Duration(milliseconds: 90));
   }
 
-  void _startTypewriter([
-    Duration interval = const Duration(milliseconds: 100),
-  ]) {
-    _typewriterTimer?.cancel();
-    _typewriterTimer = Timer.periodic(interval, (timer) {
+  void _tick(Duration interval) {
+    _timer?.cancel();
+    _timer = Timer.periodic(interval, (timer) {
       if (!mounted) return;
-      if (!_typewriterDeleting) {
-        if (_typewriterIndex < _typewriterMessages[_currentMessage].length) {
-          setState(() {
-            _typewriterIndex++;
-          });
-        } else {
-          timer.cancel();
-          Future.delayed(const Duration(milliseconds: 900), () {
-            if (!mounted) return;
-            setState(() {
-              _typewriterDeleting = true;
-            });
-            _startTypewriter(const Duration(milliseconds: 40));
-          });
+      final text = _messages[_messageIndex];
+      if (!_deleting) {
+        if (_charIndex < text.length) {
+          setState(() => _charIndex++);
+          return;
         }
-      } else {
-        if (_typewriterIndex > 0) {
-          setState(() {
-            _typewriterIndex--;
-          });
-        } else {
-          timer.cancel();
-          setState(() {
-            _typewriterDeleting = false;
-            _currentMessage =
-                (_currentMessage + 1) % _typewriterMessages.length;
-          });
-          Future.delayed(const Duration(milliseconds: 500), () {
-            if (!mounted) return;
-            _startTypewriter();
-          });
-        }
+        timer.cancel();
+        Future.delayed(const Duration(milliseconds: 1100), () {
+          if (!mounted) return;
+          setState(() => _deleting = true);
+          _tick(const Duration(milliseconds: 36));
+        });
+        return;
       }
+      if (_charIndex > 0) {
+        setState(() => _charIndex--);
+        return;
+      }
+      timer.cancel();
+      setState(() {
+        _deleting = false;
+        _messageIndex = (_messageIndex + 1) % _messages.length;
+      });
+      Future.delayed(const Duration(milliseconds: 400), () {
+        if (!mounted) return;
+        _tick(const Duration(milliseconds: 90));
+      });
     });
   }
 
   @override
   void dispose() {
-    _typewriterTimer?.cancel();
+    _timer?.cancel();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        InkWell(
-          onTap: () {
-            context.push(AppRoutes.search);
-          },
-          child: Container(
-            width: double.infinity,
-            height: AppDimens.size_64,
-            decoration: BoxDecoration(
-              color: AppColors.primaryBlue.withValues(alpha: 0.2),
-            ),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppDimens.size_12,
-                vertical: AppDimens.size_8,
+    final tokens = AppColorTokens.of(context);
+    final shown = _charIndex == 0
+        ? ' '
+        : _messages[_messageIndex].substring(0, _charIndex);
+
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: () => context.push(AppRoutes.search),
+        borderRadius: BorderRadius.circular(16),
+        child: Ink(
+          decoration: BoxDecoration(
+            color: tokens.surface,
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: tokens.border.withValues(alpha: 0.55)),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.04),
+                blurRadius: 16,
+                offset: const Offset(0, 6),
               ),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: AppDimens.size_12,
-                        vertical: AppDimens.size_10,
-                      ),
-                      child: BaseTextLabel(
-                        _typewriterIndex == 0
-                            ? ' '
-                            : _typewriterMessages[_currentMessage].substring(
-                                0,
-                                _typewriterIndex,
-                              ),
-                        color: AppColors.primaryBlue,
-                        fontSize: AppDimens.size_12,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
+            ],
+          ),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+            child: Row(
+              children: [
+                Container(
+                  width: 36,
+                  height: 36,
+                  decoration: BoxDecoration(
+                    color: tokens.primary.withValues(alpha: 0.1),
+                    borderRadius: BorderRadius.circular(10),
                   ),
-                  Icon(
-                    Icons.search,
-                    color: AppColors.primaryBlue,
-                    size: AppDimens.size_18,
-                    fontWeight: FontWeight.bold,
+                  child: Icon(
+                    Icons.search_rounded,
+                    size: 20,
+                    color: tokens.primary,
                   ),
-                ],
-              ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: BaseTextLabel(
+                    shown,
+                    color: tokens.hint,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w500,
+                    maxLines: 1,
+                  ),
+                ),
+              ],
             ),
           ),
         ),
-      ],
+      ),
     );
   }
 }

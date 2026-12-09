@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import 'package:codebase_app/app/router/app_router.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:scale_size/scale_size.dart';
@@ -8,9 +7,8 @@ import 'package:codebase_app/blocs/cubit.dart';
 import 'package:codebase_app/domain/data/enums/category_type.dart';
 import 'package:codebase_app/domain/data/models/models.dart';
 import 'package:codebase_app/gen/i18n/generated_locales/l10n.dart';
-import 'package:codebase_app/core/theme/colors.dart';
+import 'package:codebase_app/core/theme/app_color_tokens.dart';
 import 'package:codebase_app/core/theme/dimens.dart';
-import 'package:codebase_app/core/widgets/base_appbar.dart';
 import 'package:codebase_app/core/widgets/widget.dart';
 
 class KnowledgeScreen extends StatefulWidget {
@@ -51,7 +49,9 @@ class _KnowledgeScreenState extends State<KnowledgeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final tokens = AppColorTokens.of(context);
     return BaseScreen(
+      colorBg: tokens.surface,
       title: AppLocalizations.current.knowledge,
       customAppBar: _buildAppBar(context),
       body: Column(
@@ -100,8 +100,7 @@ class _KnowledgeScreenState extends State<KnowledgeScreen> {
     return SearchAppBar(
       title: AppLocalizations.current.knowledge,
       showBackButton: true,
-      backgroundColor: AppColors.secondaryBrand,
-      onSearchChanged: (value) {
+            onSearchChanged: (value) {
         setState(() {
           _searchQuery = value;
         });
@@ -115,19 +114,17 @@ class _KnowledgeScreenState extends State<KnowledgeScreen> {
   }
 
   Widget _buildCategoryFilter() {
+    final tokens = AppColorTokens.of(context);
     return Container(
-      padding: EdgeInsets.symmetric(
+      padding: const EdgeInsets.symmetric(
         horizontal: AppDimens.size_8,
         vertical: AppDimens.size_8,
       ),
       decoration: BoxDecoration(
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.black.withValues(alpha: 0.05),
-            blurRadius: AppDimens.size_8,
-            offset: Offset(0, AppDimens.size_2),
-          ),
-        ],
+        color: tokens.surface,
+        border: Border(
+          bottom: BorderSide(color: tokens.border.withValues(alpha: 0.45)),
+        ),
       ),
       child: SingleChildScrollView(
         scrollDirection: Axis.horizontal,
@@ -140,14 +137,12 @@ class _KnowledgeScreenState extends State<KnowledgeScreen> {
                 children: categories.map((category) {
                   final isSelected = _selectedCategory == category.id;
                   return Container(
-                    margin: EdgeInsets.only(right: AppDimens.size_8),
+                    margin: const EdgeInsets.only(right: AppDimens.size_8),
                     child: FilterChip(
                       label: BaseTextLabel(
                         category.name,
                         fontSize: AppDimens.size_12,
-                        color: isSelected
-                            ? AppColors.white
-                            : AppColors.textDark,
+                        color: isSelected ? tokens.onPrimary : tokens.title,
                       ),
                       selected: isSelected,
                       onSelected: (selected) {
@@ -155,9 +150,14 @@ class _KnowledgeScreenState extends State<KnowledgeScreen> {
                           _selectedCategory = (selected ? category.id : '')!;
                         });
                       },
-                      backgroundColor: AppColors.lightGreyBackground,
-                      selectedColor: AppColors.primaryBlue,
-                      checkmarkColor: AppColors.white,
+                      backgroundColor: tokens.surfaceDisabled,
+                      selectedColor: tokens.primary,
+                      checkmarkColor: tokens.onPrimary,
+                      side: BorderSide(
+                        color: isSelected
+                            ? tokens.primary
+                            : tokens.border.withValues(alpha: 0.45),
+                      ),
                     ),
                   );
                 }).toList(),
@@ -212,99 +212,28 @@ class _KnowledgeScreenState extends State<KnowledgeScreen> {
       isLiked: (item.interactionStats?.likeCount ?? 0) > 0,
       isBookmarked: (item.interactionStats?.bookmarkCount ?? 0) > 0,
       actionButtons: null,
-      // _buildActionButtons(
-      //   // isLiked: item.userInteractionStatus?.likeCount ?? 0 > 0,
-      //   // isBookmarked: item.userInteractionStatus?.bookmarkCount ?? 0 > 0,
-      //   onShare: () {
-      //     // Implement share functionality
-      //   },
-      //   onLiked: (isLiked) {
-      //     setState(() {
-      //       // item.userInteractionStatus?.likeCount = isLiked ? 1 : 0;
-      //     });
-      //   },
-      //   onBookmarked: (isBookmarked) {
-      //     setState(() {
-      //       // item.userInteractionStatus?.bookmarkCount = isBookmarked ? 1 : 0;
-      //     });
-      //   },
-      // ),
-    );
-  }
-
-  Widget _buildActionButtons({
-    required Function(bool) onLiked,
-    required Function(bool) onBookmarked,
-    required bool isLiked,
-    required bool isBookmarked,
-    required Function() onShare,
-  }) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        // Like button
-        GestureDetector(
-          onTap: () {
-            onLiked(!isLiked);
-          },
-          child: Icon(
-            isLiked ? Icons.favorite : Icons.favorite_border,
-            size: 20.sw,
-            color: isLiked ? AppColors.errorRed : AppColors.textMediumGrey,
-          ),
-        ),
-        SizedBox(width: 12.sw),
-        // Bookmark button
-        GestureDetector(
-          onTap: () {
-            onBookmarked(!isBookmarked);
-          },
-          child: Icon(
-            isBookmarked ? Icons.bookmark : Icons.bookmark_border,
-            size: 20.sw,
-            color: isBookmarked
-                ? AppColors.primaryBlue
-                : AppColors.textMediumGrey,
-          ),
-        ),
-        SizedBox(width: 12.sw),
-        // Share button
-        GestureDetector(
-          onTap: () {
-            onShare();
-          },
-          child: Icon(
-            Icons.share,
-            size: 20.sw,
-            color: AppColors.textMediumGrey,
-          ),
-        ),
-      ],
     );
   }
 
   Widget _buildEmptyWidget() {
+    final tokens = AppColorTokens.of(context);
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(
-            Icons.school_outlined,
-            size: 48.sw,
-            color: AppColors.textMediumGrey,
-          ),
+          Icon(Icons.school_outlined, size: 48.sw, color: tokens.hint),
           SizedBox(height: 16.sw),
           BaseTextLabel(
             AppLocalizations.current.noKnowledgeFound,
             fontSize: 14.sw,
-            color: AppColors.textDark,
+            color: tokens.title,
             fontWeight: FontWeight.w600,
           ),
           SizedBox(height: 8.sw),
           BaseTextLabel(
             AppLocalizations.current.trySearchingWithDifferentKeywords,
             fontSize: 12.sw,
-            color: AppColors.textMediumGrey,
+            color: tokens.hint,
             textAlign: TextAlign.center,
           ),
         ],

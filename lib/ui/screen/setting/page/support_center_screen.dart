@@ -12,7 +12,6 @@ import 'package:flutter_html/flutter_html.dart';
 import 'package:codebase_app/core/utils/html_style_helper.dart';
 import 'package:codebase_app/core/utils/html_content_processor.dart';
 import 'package:codebase_app/core/widgets/loading_template.dart';
-import 'package:codebase_app/core/theme/colors.dart';
 
 class SupportCenterScreen extends StatelessWidget {
   const SupportCenterScreen({super.key});
@@ -22,7 +21,6 @@ class SupportCenterScreen extends StatelessWidget {
     context.read<PageCubit>().getPageBySlug('support-center');
     return BaseScreen(
       customAppBar: _buildAppBar(context),
-      colorTitle: AppColors.white,
       stateWidget: CustomLoading<PageCubit>(
         message: AppLocalizations.current.loading,
         size: AppDimens.size_32,
@@ -37,8 +35,7 @@ class SupportCenterScreen extends StatelessWidget {
       title: AppLocalizations.current.helpCenter,
       showBackButton: true,
       onBackTap: () => Navigator.pop(context),
-      backgroundColor: AppColors.secondaryBrand,
-    );
+          );
   }
 
   Widget _buildBody(BuildContext context) {

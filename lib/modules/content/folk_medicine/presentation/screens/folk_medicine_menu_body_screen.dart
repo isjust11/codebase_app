@@ -6,7 +6,7 @@ import 'package:codebase_app/blocs/cubit.dart';
 import 'package:codebase_app/domain/data/models/models.dart';
 import 'package:codebase_app/gen/assets.gen.dart';
 import 'package:codebase_app/core/theme/resources.dart';
-import 'package:codebase_app/ui/screen/screen.dart';
+import 'package:codebase_app/modules/content/folk_medicine/presentation/screens/list/folk_medicine_list_screen.dart';
 import 'package:codebase_app/core/widgets/widget.dart';
 
 class FolkMedicineMenuBodyScreen extends StatefulWidget {
@@ -29,111 +29,114 @@ class _FolkMedicineMenuBodyScreenState
 
   @override
   Widget build(BuildContext context) {
-    return _buildBody(context);
-  }
-
-  Widget _buildBody(BuildContext context) {
+    final tokens = AppColorTokens.of(context);
     return BlocBuilder<CategoryCubit, BaseState>(
       builder: (context, state) {
-        if (state is LoadedState<List<CategoryModel>>) {
-          return GridView.builder(
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2,
-              childAspectRatio: 1,
-              mainAxisSpacing: AppDimens.size_8,
-              crossAxisSpacing: AppDimens.size_8,
-            ),
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppDimens.size_8,
-              vertical: AppDimens.size_8,
-            ),
-            physics: const NeverScrollableScrollPhysics(),
-            itemCount: state.data.length,
-            itemBuilder: (context, index) {
-              return _buildItem(state.data[index]);
-            },
-          );
+        if (state is! LoadedState<List<CategoryModel>>) {
+          return const SizedBox.shrink();
         }
-        return const SizedBox.shrink();
+        return GridView.builder(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 2,
+            childAspectRatio: 0.92,
+            mainAxisSpacing: 12,
+            crossAxisSpacing: 12,
+          ),
+          itemCount: state.data.length,
+          itemBuilder: (context, index) {
+            return BaseEnter(
+              staggerIndex: index.clamp(0, 6),
+              child: _CategoryCard(
+                category: state.data[index],
+                tokens: tokens,
+              ),
+            );
+          },
+        );
       },
     );
   }
+}
 
-  Widget _buildItem(CategoryModel category) {
-    return InkWell(
-      onTap: () {
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (context) =>
-                FolkMedicineListScreen(categoryId: category.id ?? ''),
+class _CategoryCard extends StatelessWidget {
+  final CategoryModel category;
+  final AppColorTokens tokens;
+
+  const _CategoryCard({required this.category, required this.tokens});
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (_) =>
+                  FolkMedicineListScreen(categoryId: category.id ?? ''),
+            ),
+          );
+        },
+        borderRadius: BorderRadius.circular(18),
+        child: Ink(
+          decoration: BoxDecoration(
+            color: tokens.surface,
+            borderRadius: BorderRadius.circular(18),
+            border: Border.all(color: tokens.border.withValues(alpha: 0.45)),
           ),
-        );
-      },
-      child: Container(
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(AppDimens.size_8),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.grey.withValues(alpha: 0.5),
-              spreadRadius: 2,
-              blurRadius: 5,
-              offset: const Offset(0, 3),
-            ),
-          ],
-        ),
-        padding: const EdgeInsets.symmetric(
-          horizontal: AppDimens.size_8,
-          vertical: AppDimens.size_12,
-        ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            Expanded(
-              flex: 1,
-              child: category.icon != ''
-                  ? BaseNetworkImage(url: category.icon ?? "")
-                  : SvgPicture.asset(
-                      Assets.icons.icBaithuoc,
-                      fit: BoxFit.contain,
-                      colorFilter: const ColorFilter.mode(
-                        AppColors.secondaryBrand,
-                        BlendMode.srcIn,
-                      ),
-                      width: AppDimens.size_40,
-                      height: AppDimens.size_40,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(14, 16, 14, 14),
+            child: Column(
+              children: [
+                Expanded(
+                  child: Container(
+                    width: double.infinity,
+                    decoration: BoxDecoration(
+                      color: tokens.primary.withValues(alpha: 0.08),
+                      borderRadius: BorderRadius.circular(14),
                     ),
-            ),
-            const SizedBox(height: AppDimens.size_8),
-            Expanded(
-              flex: 1,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.max,
-                children: [
-                  BaseTextLabel(
-                    category.name ?? "",
-                    fontSize: AppDimens.size_12,
-                    fontWeight: FontWeight.w500,
-                    color: AppColors.black,
-                    textAlign: TextAlign.left,
-                    maxLines: 2,
+                    alignment: Alignment.center,
+                    child: category.icon != null && category.icon!.isNotEmpty
+                        ? Padding(
+                            padding: const EdgeInsets.all(12),
+                            child: BaseNetworkImage(url: category.icon),
+                          )
+                        : SvgPicture.asset(
+                            Assets.icons.icBaithuoc,
+                            width: 36,
+                            height: 36,
+                            colorFilter: ColorFilter.mode(
+                              tokens.primary,
+                              BlendMode.srcIn,
+                            ),
+                          ),
                   ),
-                  const SizedBox(height: AppDimens.size_4),
+                ),
+                const SizedBox(height: 12),
+                BaseTextLabel(
+                  category.name ?? '',
+                  fontSize: 13,
+                  fontWeight: FontWeight.w700,
+                  color: tokens.title,
+                  textAlign: TextAlign.center,
+                  maxLines: 2,
+                ),
+                if ((category.description ?? '').isNotEmpty) ...[
+                  const SizedBox(height: 4),
                   BaseTextLabel(
-                    category.description ?? "",
-                    fontSize: AppDimens.size_10,
+                    category.description,
+                    fontSize: 11,
                     fontWeight: FontWeight.w400,
-                    color: AppColors.black,
-                    textAlign: TextAlign.left,
+                    color: tokens.hint,
+                    textAlign: TextAlign.center,
                     maxLines: 2,
                   ),
                 ],
-              ),
+              ],
             ),
-          ],
+          ),
         ),
       ),
     );

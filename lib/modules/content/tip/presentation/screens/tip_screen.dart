@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import 'package:codebase_app/app/router/app_router.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:scale_size/scale_size.dart';
@@ -10,11 +9,9 @@ import 'package:codebase_app/modules/content/tip/presentation/bloc/tip_state.dar
 import 'package:codebase_app/domain/data/enums/category_type.dart';
 import 'package:codebase_app/domain/data/models/models.dart';
 import 'package:codebase_app/gen/i18n/generated_locales/l10n.dart';
-import 'package:codebase_app/core/theme/colors.dart';
+import 'package:codebase_app/core/theme/app_color_tokens.dart';
 import 'package:codebase_app/core/theme/dimens.dart';
-import 'package:codebase_app/core/widgets/base_appbar.dart';
 import 'package:codebase_app/core/widgets/widget.dart';
-import 'package:codebase_app/modules/content/tip/presentation/screens/tip_detail_screen.dart';
 
 class TipScreen extends StatefulWidget {
   const TipScreen({super.key});
@@ -51,7 +48,9 @@ class _TipScreenState extends State<TipScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final tokens = AppColorTokens.of(context);
     return BaseScreen(
+      colorBg: tokens.surface,
       title: AppLocalizations.current.tips,
       customAppBar: _buildAppBar(context),
       body: Column(
@@ -100,8 +99,7 @@ class _TipScreenState extends State<TipScreen> {
     return SearchAppBar(
       title: AppLocalizations.current.tips,
       showBackButton: true,
-      backgroundColor: AppColors.secondaryBrand,
-      onSearchChanged: (value) {
+            onSearchChanged: (value) {
         setState(() {
           _searchQuery = value;
         });
@@ -115,19 +113,17 @@ class _TipScreenState extends State<TipScreen> {
   }
 
   Widget _buildCategoryFilter() {
+    final tokens = AppColorTokens.of(context);
     return Container(
-      padding: EdgeInsets.symmetric(
+      padding: const EdgeInsets.symmetric(
         horizontal: AppDimens.size_8,
         vertical: AppDimens.size_8,
       ),
       decoration: BoxDecoration(
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.black.withValues(alpha: 0.05),
-            blurRadius: AppDimens.size_8,
-            offset: Offset(0, AppDimens.size_2),
-          ),
-        ],
+        color: tokens.surface,
+        border: Border(
+          bottom: BorderSide(color: tokens.border.withValues(alpha: 0.45)),
+        ),
       ),
       child: SingleChildScrollView(
         scrollDirection: Axis.horizontal,
@@ -140,14 +136,12 @@ class _TipScreenState extends State<TipScreen> {
                 children: categories.map((category) {
                   final isSelected = _selectedCategory == category.id;
                   return Container(
-                    margin: EdgeInsets.only(right: AppDimens.size_8),
+                    margin: const EdgeInsets.only(right: AppDimens.size_8),
                     child: FilterChip(
                       label: BaseTextLabel(
                         category.name,
                         fontSize: AppDimens.size_12,
-                        color: isSelected
-                            ? AppColors.white
-                            : AppColors.textDark,
+                        color: isSelected ? tokens.onPrimary : tokens.title,
                       ),
                       selected: isSelected,
                       onSelected: (selected) {
@@ -155,9 +149,14 @@ class _TipScreenState extends State<TipScreen> {
                           _selectedCategory = (selected ? category.id : '')!;
                         });
                       },
-                      backgroundColor: AppColors.lightGreyBackground,
-                      selectedColor: AppColors.primaryBlue,
-                      checkmarkColor: AppColors.white,
+                      backgroundColor: tokens.surfaceDisabled,
+                      selectedColor: tokens.primary,
+                      checkmarkColor: tokens.onPrimary,
+                      side: BorderSide(
+                        color: isSelected
+                            ? tokens.primary
+                            : tokens.border.withValues(alpha: 0.45),
+                      ),
                     ),
                   );
                 }).toList(),
@@ -238,72 +237,55 @@ class _TipScreenState extends State<TipScreen> {
     required bool isBookmarked,
     required Function() onShare,
   }) {
+    final tokens = AppColorTokens.of(context);
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        // Like button
         GestureDetector(
-          onTap: () {
-            onLiked(!isLiked);
-          },
+          onTap: () => onLiked(!isLiked),
           child: Icon(
             isLiked ? Icons.favorite : Icons.favorite_border,
             size: 20.sw,
-            color: isLiked ? AppColors.errorRed : AppColors.textMediumGrey,
+            color: isLiked ? tokens.error : tokens.hint,
           ),
         ),
         SizedBox(width: 12.sw),
-        // Bookmark button
         GestureDetector(
-          onTap: () {
-            onBookmarked(!isBookmarked);
-          },
+          onTap: () => onBookmarked(!isBookmarked),
           child: Icon(
             isBookmarked ? Icons.bookmark : Icons.bookmark_border,
             size: 20.sw,
-            color: isBookmarked
-                ? AppColors.primaryBlue
-                : AppColors.textMediumGrey,
+            color: isBookmarked ? tokens.primary : tokens.hint,
           ),
         ),
         SizedBox(width: 12.sw),
-        // Share button
         GestureDetector(
-          onTap: () {
-            onShare();
-          },
-          child: Icon(
-            Icons.share,
-            size: 20.sw,
-            color: AppColors.textMediumGrey,
-          ),
+          onTap: onShare,
+          child: Icon(Icons.share, size: 20.sw, color: tokens.hint),
         ),
       ],
     );
   }
 
   Widget _buildEmptyWidget() {
+    final tokens = AppColorTokens.of(context);
     return Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(
-            Icons.lightbulb_outline,
-            size: 48.sw,
-            color: AppColors.textMediumGrey,
-          ),
+          Icon(Icons.lightbulb_outline, size: 48.sw, color: tokens.hint),
           SizedBox(height: 16.sw),
           BaseTextLabel(
             AppLocalizations.current.noTipsFound,
             fontSize: 14.sw,
-            color: AppColors.textDark,
+            color: tokens.title,
             fontWeight: FontWeight.w600,
           ),
           SizedBox(height: 8.sw),
           BaseTextLabel(
             AppLocalizations.current.trySearchingWithDifferentKeywords,
             fontSize: 12.sw,
-            color: AppColors.textMediumGrey,
+            color: tokens.hint,
             textAlign: TextAlign.center,
           ),
         ],
@@ -313,7 +295,7 @@ class _TipScreenState extends State<TipScreen> {
 
   void _navigateToTipDetail(TipModel item) {
     if (item.id != null) {
-      context.pushTipDetail(item.id);
+      context.pushTipDetail(item.id!);
     }
   }
 }

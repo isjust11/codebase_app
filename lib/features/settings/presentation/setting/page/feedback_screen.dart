@@ -167,8 +167,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
       title: AppLocalizations.current.feedbackContact,
       showBackButton: true,
       onBackTap: () => Navigator.pop(context),
-      backgroundColor: AppColors.secondaryBrand,
-    );
+          );
   }
 
   Widget _buildBody(BuildContext context, BaseState state) {

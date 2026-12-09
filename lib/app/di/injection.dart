@@ -6,6 +6,9 @@ import 'package:codebase_app/domain/repositories/fcm_repository.dart';
 import 'package:codebase_app/domain/repositories/repositories.dart';
 import 'package:codebase_app/features/auth/data/repositories/auth_repository_impl.dart';
 import 'package:codebase_app/features/auth/domain/repositories/auth_repository.dart';
+import 'package:codebase_app/features/invite/data/datasources/invite_remote_data_source.dart';
+import 'package:codebase_app/features/invite/data/repositories/invite_repository.dart';
+import 'package:codebase_app/features/invite/presentation/cubit/invite_cubit.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -48,6 +51,7 @@ void registerDataSources(GetIt sl) {
   );
   sl.registerLazySingleton(() => TipDataSource(network: sl.get()));
   sl.registerLazySingleton(() => FcmRemoteDataSource(network: sl.get()));
+  sl.registerLazySingleton(() => InviteRemoteDataSource(network: sl.get()));
 }
 
 void registerRepositories(GetIt sl) {
@@ -92,6 +96,9 @@ void registerRepositories(GetIt sl) {
   sl.registerLazySingleton(
     () => FcmRepository(remoteDataSource: sl.get()),
   );
+  sl.registerLazySingleton(
+    () => InviteRepository(dataSource: sl.get()),
+  );
 }
 
 void registerModuleBlocs(GetIt sl) {
@@ -102,5 +109,8 @@ void registerModuleBlocs(GetIt sl) {
       folkMedicineRepository: sl.get(),
       sharedPreferences: sl.get(),
     ),
+  );
+  sl.registerLazySingleton(
+    () => InviteCubit(repository: sl.get()),
   );
 }

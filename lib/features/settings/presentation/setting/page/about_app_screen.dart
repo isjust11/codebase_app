@@ -30,8 +30,7 @@ class AboutAppScreen extends StatelessWidget {
       title: AppLocalizations.current.aboutApp,
       showBackButton: true,
       onBackTap: () => Navigator.pop(context),
-      backgroundColor: AppColors.secondaryBrand,
-    );
+          );
   }
 
   Widget _buildBody(BuildContext context) {

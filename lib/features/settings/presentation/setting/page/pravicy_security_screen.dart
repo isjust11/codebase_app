@@ -37,8 +37,7 @@ class PrivacySecurityScreen extends StatelessWidget {
       title: AppLocalizations.current.privacyAndSecurity,
       showBackButton: true,
       onBackTap: () => Navigator.pop(context),
-      backgroundColor: AppColors.secondaryBrand,
-    );
+          );
   }
 
   Widget _buildBody(BuildContext context) {

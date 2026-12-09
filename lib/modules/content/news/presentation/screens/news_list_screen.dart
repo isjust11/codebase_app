@@ -5,7 +5,6 @@ import 'package:scale_size/scale_size.dart';
 import 'package:codebase_app/gen/i18n/generated_locales/l10n.dart';
 import 'package:codebase_app/domain/data/models/news_model.dart';
 import 'package:codebase_app/core/theme/resources.dart';
-import 'package:codebase_app/core/widgets/base_appbar.dart';
 import 'package:codebase_app/core/widgets/widget.dart';
 import 'package:codebase_app/modules/content/news/presentation/bloc/news.dart';
 import 'package:codebase_app/modules/content/news/presentation/screens/news_detail_screen.dart';
@@ -52,12 +51,14 @@ class _NewsListScreenState extends State<NewsListScreen>
   @override
   Widget build(BuildContext context) {
     super.build(context);
+    final tokens = AppColorTokens.of(context);
     return BaseScreen(
+      colorBg: tokens.surface,
       stateWidget: CustomBlocResult<NewsBloc, NewsState>(
         loadingState: (state) => state is NewsLoading,
         errorState: (state) => state is NewsError,
         emptyState: (state) => state is NewsEmpty,
-        loadingType: LoadingType.threeArchedCircle,
+        loadingType: LoadingType.system,
         showMessage: true,
         message: context.read<NewsBloc>().state is NewsLoading
             ? AppLocalizations.current.loading
@@ -66,21 +67,17 @@ class _NewsListScreenState extends State<NewsListScreen>
             : context.read<NewsBloc>().state is NewsEmpty
             ? AppLocalizations.current.empty
             : null,
-        backgroundColor: Colors.black.withValues(alpha: 0.4),
-        indicatorColor: AppColors.baseColor,
         onRefresh: () => context.read<NewsBloc>().add(const RefreshNews()),
       ),
-      colorBg: AppColors.white,
-      customAppBar: _buildAppBar(context),
+      customAppBar: _buildAppBar(context, tokens),
       body: NewsListBlocView(viewType: cardViewType),
     );
   }
 
-  SearchAppBar _buildAppBar(BuildContext context) {
+  SearchAppBar _buildAppBar(BuildContext context, AppColorTokens tokens) {
     return SearchAppBar(
       title: AppLocalizations.current.news,
       showBackButton: widget.isShowBackButton,
-      backgroundColor: AppColors.secondaryBrand,
       onSearchChanged: (value) {
         _debounceTimer?.cancel();
         _debounceTimer = Timer(const Duration(milliseconds: 1000), () {
@@ -102,10 +99,10 @@ class _NewsListScreenState extends State<NewsListScreen>
               },
               icon: Icon(
                 cardViewType == CardViewType.row
-                    ? Icons.view_list
-                    : Icons.view_column,
-                color: AppColors.white,
-                size: AppDimens.size_24,
+                    ? Icons.view_list_rounded
+                    : Icons.grid_view_rounded,
+                color: tokens.onPrimary,
+                size: 22,
               ),
             ),
       onSearchCanceled: () {
@@ -297,45 +294,31 @@ class NewsListBlocViewState extends State<NewsListBlocView> {
     required bool isBookmarked,
     required Function() onShare,
   }) {
+    final tokens = AppColorTokens.of(context);
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        // Like button
         GestureDetector(
-          onTap: () {
-            onLiked(!isLiked);
-          },
+          onTap: () => onLiked(!isLiked),
           child: Icon(
             isLiked ? Icons.favorite : Icons.favorite_border,
             size: 20.sw,
-            color: isLiked ? AppColors.errorRed : AppColors.textMediumGrey,
+            color: isLiked ? tokens.error : tokens.hint,
           ),
         ),
         SizedBox(width: 12.sw),
-        // Bookmark button
         GestureDetector(
-          onTap: () {
-            onBookmarked(!isBookmarked);
-          },
+          onTap: () => onBookmarked(!isBookmarked),
           child: Icon(
             isBookmarked ? Icons.bookmark : Icons.bookmark_border,
             size: 20.sw,
-            color: isBookmarked
-                ? AppColors.primaryBlue
-                : AppColors.textMediumGrey,
+            color: isBookmarked ? tokens.primary : tokens.hint,
           ),
         ),
         SizedBox(width: 12.sw),
-        // Share button
         GestureDetector(
-          onTap: () {
-            onShare();
-          },
-          child: Icon(
-            Icons.share,
-            size: 20.sw,
-            color: AppColors.textMediumGrey,
-          ),
+          onTap: onShare,
+          child: Icon(Icons.share, size: 20.sw, color: tokens.hint),
         ),
       ],
     );

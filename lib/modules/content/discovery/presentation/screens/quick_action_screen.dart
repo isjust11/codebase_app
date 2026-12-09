@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import 'package:codebase_app/app/router/app_router.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:scale_size/scale_size.dart';
 import 'package:codebase_app/domain/data/models/models.dart';
 import 'package:codebase_app/core/network/api_constant.dart';
 import 'package:codebase_app/gen/i18n/generated_locales/l10n.dart';
-import 'package:codebase_app/core/theme/colors.dart';
-import 'package:codebase_app/core/widgets/base_appbar.dart';
+import 'package:codebase_app/core/theme/app_color_tokens.dart';
 import 'package:codebase_app/core/widgets/widget.dart';
 import 'package:codebase_app/modules/content/discovery/presentation/bloc/discovery.dart';
 
@@ -154,8 +152,7 @@ class _QuickActionScreenState extends State<QuickActionScreen> {
     return SearchAppBar(
       title: widget.title,
       showBackButton: true,
-      backgroundColor: AppColors.secondaryBrand,
-      onSearchChanged: (value) {
+            onSearchChanged: (value) {
         if (value.isNotEmpty) {
           context.read<DiscoveryBloc>().add(SearchDiscovery(value));
         } else {
@@ -176,13 +173,13 @@ class _QuickActionScreenState extends State<QuickActionScreen> {
           Icon(
             _getEmptyStateIcon(),
             size: 64.sw,
-            color: AppColors.textMediumGrey,
+            color: AppColorTokens.of(context).hint,
           ),
           SizedBox(height: 16.sw),
           BaseTextLabel(
             _getEmptyStateMessage(),
             fontSize: 16.sw,
-            color: AppColors.textDark,
+            color: AppColorTokens.of(context).title,
             fontWeight: FontWeight.w600,
             textAlign: TextAlign.center,
           ),
@@ -190,7 +187,7 @@ class _QuickActionScreenState extends State<QuickActionScreen> {
           BaseTextLabel(
             _getEmptyStateSubMessage(),
             fontSize: 14.sw,
-            color: AppColors.textMediumGrey,
+            color: AppColorTokens.of(context).hint,
             textAlign: TextAlign.center,
           ),
         ],
@@ -202,11 +199,11 @@ class _QuickActionScreenState extends State<QuickActionScreen> {
     return Container(
       margin: EdgeInsets.only(bottom: 16.sw),
       decoration: BoxDecoration(
-        color: AppColors.white,
+        color: AppColorTokens.of(context).surface,
         borderRadius: BorderRadius.circular(12.sw),
         boxShadow: [
           BoxShadow(
-            color: AppColors.black.withValues(alpha: 0.05),
+            color: AppColorTokens.of(context).border.withValues(alpha: 0.35),
             blurRadius: 8,
             offset: const Offset(0, 2),
           ),
@@ -227,7 +224,7 @@ class _QuickActionScreenState extends State<QuickActionScreen> {
                 child: Container(
                   width: 80.sw,
                   height: 80.sw,
-                  color: AppColors.lightGreyBackground,
+                  color: AppColorTokens.of(context).surfaceDisabled,
                   child: item.thumbnail != null && item.thumbnail!.isNotEmpty
                       ? BaseNetworkImage(
                           url: ApiConstant.storageHost + item.thumbnail!,
@@ -238,7 +235,7 @@ class _QuickActionScreenState extends State<QuickActionScreen> {
                       : Icon(
                           _getItemIcon(),
                           size: 32.sw,
-                          color: AppColors.textMediumGrey,
+                          color: AppColorTokens.of(context).hint,
                         ),
                 ),
               ),
@@ -252,7 +249,7 @@ class _QuickActionScreenState extends State<QuickActionScreen> {
                       item.title,
                       fontSize: 14.sw,
                       fontWeight: FontWeight.w600,
-                      color: AppColors.textDark,
+                      color: AppColorTokens.of(context).title,
                       maxLines: 2,
                     ),
                     if (item.summary != null && item.summary!.isNotEmpty) ...[
@@ -260,7 +257,7 @@ class _QuickActionScreenState extends State<QuickActionScreen> {
                       BaseTextLabel(
                         item.summary!,
                         fontSize: 12.sw,
-                        color: AppColors.textMediumGrey,
+                        color: AppColorTokens.of(context).hint,
                         maxLines: 2,
                       ),
                     ],
@@ -270,25 +267,25 @@ class _QuickActionScreenState extends State<QuickActionScreen> {
                         Icon(
                           Icons.visibility,
                           size: 14.sw,
-                          color: AppColors.textMediumGrey,
+                          color: AppColorTokens.of(context).hint,
                         ),
                         SizedBox(width: 4.sw),
                         BaseTextLabel(
                           '${item.interactionStats?.viewCount ?? 0} ${AppLocalizations.current.views}',
                           fontSize: 12.sw,
-                          color: AppColors.textMediumGrey,
+                          color: AppColorTokens.of(context).hint,
                         ),
                         SizedBox(width: 16.sw),
                         Icon(
                           Icons.favorite,
                           size: 14.sw,
-                          color: AppColors.textMediumGrey,
+                          color: AppColorTokens.of(context).hint,
                         ),
                         SizedBox(width: 4.sw),
                         BaseTextLabel(
                           '${item.interactionStats?.likeCount ?? 0} ${AppLocalizations.current.likes}',
                           fontSize: 12.sw,
-                          color: AppColors.textMediumGrey,
+                          color: AppColorTokens.of(context).hint,
                         ),
                       ],
                     ),

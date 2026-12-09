@@ -87,4 +87,34 @@ class ApiConstant {
   static final unsubscribeFromTopic = "$apiHost/fcm-tokens/unsubscribe-topic";
   static final sendToTopic = "$apiHost/notifications/fcm/send-topic";
   static final sendToToken = "$apiHost/notifications/fcm/send-token";
+
+  // EventLab invite
+  static final templatesCatalog = "$apiHost/templates/catalog";
+  static final events = "$apiHost/events";
+  static String eventById(String id) => "$events/$id";
+  static String eventPublish(String id) => "$events/$id/publish";
+  static String eventCustomization(String id) => "$events/$id/customization";
+  static String templateDemo(String slug) =>
+      "$apiHost/public/templates/slug/${Uri.encodeComponent(slug)}/demo";
+
+  static String get inviteHost {
+    final envUrl = dotenv.env['INVITE_HOST_URL'];
+    if (envUrl != null && envUrl.isNotEmpty) {
+      return envUrl.replaceAll(RegExp(r'/$'), '');
+    }
+    return 'http://10.0.2.2:3000';
+  }
+
+  static String inviteUrl(String slug) =>
+      '$inviteHost/invite/${Uri.encodeComponent(slug)}';
+
+  static String templateDemoUrl(String slug) =>
+      '$inviteHost/template/${Uri.encodeComponent(slug)}';
+
+  static String get livePreviewUrl => '$inviteHost/preview?bare';
+
+  static String eventGuests(String id) => '$events/$id/guests';
+  static String eventGuestById(String eventId, String guestId) =>
+      '$events/$eventId/guests/$guestId';
+  static String eventRsvpStats(String id) => '$events/$id/rsvp-stats';
 }

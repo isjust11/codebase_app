@@ -9,7 +9,6 @@ import 'package:codebase_app/blocs/page_cubit.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:codebase_app/core/utils/html_style_helper.dart';
 import 'package:codebase_app/core/utils/html_content_processor.dart';
-import 'package:codebase_app/core/theme/colors.dart';
 
 class AboutAppScreen extends StatelessWidget {
   const AboutAppScreen({super.key});
@@ -20,7 +19,6 @@ class AboutAppScreen extends StatelessWidget {
     return BaseScreen(
       customAppBar: _buildAppBar(context),
       title: AppLocalizations.current.aboutApp,
-      colorTitle: AppColors.white,
       body: _buildBody(context),
     );
   }
@@ -30,8 +28,7 @@ class AboutAppScreen extends StatelessWidget {
       title: AppLocalizations.current.aboutApp,
       showBackButton: true,
       onBackTap: () => Navigator.pop(context),
-      backgroundColor: AppColors.secondaryBrand,
-    );
+          );
   }
 
   Widget _buildBody(BuildContext context) {

@@ -26,6 +26,9 @@ class Routes {
   static const String knowledgeListScreen = AppRoutes.knowledgeList;
   static const String discoveryScreen = AppRoutes.discovery;
   static const String quickActionScreen = AppRoutes.quickAction;
+  static const String inviteHomeScreen = AppRoutes.inviteHome;
+  static const String inviteCatalogScreen = AppRoutes.inviteCatalog;
+  static const String inviteEditorScreen = AppRoutes.inviteEditor;
 
   static String initScreen() => splashScreen;
 }

@@ -37,8 +37,7 @@ class SupportCenterScreen extends StatelessWidget {
       title: AppLocalizations.current.helpCenter,
       showBackButton: true,
       onBackTap: () => Navigator.pop(context),
-      backgroundColor: AppColors.secondaryBrand,
-    );
+          );
   }
 
   Widget _buildBody(BuildContext context) {
