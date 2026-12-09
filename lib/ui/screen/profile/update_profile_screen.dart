@@ -247,11 +247,11 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        CustomTextLabel.renderBaseTitle(
+        BaseTextLabel.renderBaseTitle(
           title: AppLocalizations.current.fullName,
           isRequired: true,
         ),
-        CustomTextInput(
+        BaseTextInput(
           key: _fullNameFieldKey,
           textController: _fullNameController,
           hintText: AppLocalizations.current.pleaseEnterFullName,
@@ -268,11 +268,11 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
           },
         ),
         const SizedBox(height: AppDimens.size_16),
-        CustomTextLabel.renderBaseTitle(
+        BaseTextLabel.renderBaseTitle(
           title: AppLocalizations.current.email,
           isRequired: false,
         ),
-        CustomTextInput(
+        BaseTextInput(
           key: _emailFieldKey,
           textController: _emailController,
           hintText: AppLocalizations.current.plsInputEmail,
@@ -293,11 +293,11 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
           },
         ),
         const SizedBox(height: AppDimens.size_16),
-        CustomTextLabel.renderBaseTitle(
+        BaseTextLabel.renderBaseTitle(
           title: AppLocalizations.current.phoneNumber,
           isRequired: false,
         ),
-        CustomTextInput(
+        BaseTextInput(
           key: _phoneNumberFieldKey,
           textController: _phoneNumberController,
           hintText: AppLocalizations.current.pleaseEnterPhoneNumber,
@@ -317,11 +317,11 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
           ),
         ),
         const SizedBox(height: AppDimens.size_16),
-        CustomTextLabel.renderBaseTitle(
+        BaseTextLabel.renderBaseTitle(
           title: AppLocalizations.current.address,
           isRequired: false,
         ),
-        CustomTextInput(
+        BaseTextInput(
           key: _addressFieldKey,
           textController: _addressController,
           hintText: AppLocalizations.current.pleaseEnterAddress,
@@ -333,11 +333,11 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
           ),
         ),
         const SizedBox(height: AppDimens.size_16),
-        CustomTextLabel.renderBaseTitle(
+        BaseTextLabel.renderBaseTitle(
           title: AppLocalizations.current.birthDate,
           isRequired: false,
         ),
-        CustomTextInput(
+        BaseTextInput(
           key: _birthDateFieldKey,
           textController: _birthDateController,
           hintText: AppLocalizations.current.pleaseEnterBirthDate,
@@ -356,11 +356,11 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
           ),
         ),
         const SizedBox(height: AppDimens.size_16),
-        CustomTextLabel.renderBaseTitle(
+        BaseTextLabel.renderBaseTitle(
           title: AppLocalizations.current.facebookLink,
           isRequired: false,
         ),
-        CustomTextInput(
+        BaseTextInput(
           key: _facebookLinkFieldKey,
           textController: _facebookLinkController,
           hintText: AppLocalizations.current.pleaseEnterFacebookLink,
@@ -372,11 +372,11 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
           ),
         ),
         const SizedBox(height: AppDimens.size_16),
-        CustomTextLabel.renderBaseTitle(
+        BaseTextLabel.renderBaseTitle(
           title: AppLocalizations.current.instagramLink,
           isRequired: false,
         ),
-        CustomTextInput(
+        BaseTextInput(
           key: _instagramLinkFieldKey,
           textController: _instagramLinkController,
           hintText: AppLocalizations.current.pleaseEnterInstagramLink,
@@ -442,7 +442,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
             children: [
               ListTile(
                 leading: const Icon(Icons.camera_alt),
-                title: CustomTextLabel(AppLocalizations.current.camera),
+                title: BaseTextLabel(AppLocalizations.current.camera),
                 onTap: () {
                   Navigator.pop(context);
                   _pickImage(ImageSource.camera);
@@ -450,7 +450,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
               ),
               ListTile(
                 leading: const Icon(Icons.photo_library),
-                title: CustomTextLabel(AppLocalizations.current.gallery),
+                title: BaseTextLabel(AppLocalizations.current.gallery),
                 onTap: () {
                   Navigator.pop(context);
                   _pickImage(ImageSource.gallery);
@@ -458,7 +458,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
               ),
               ListTile(
                 leading: const Icon(Icons.cancel),
-                title: CustomTextLabel(AppLocalizations.current.cancel),
+                title: BaseTextLabel(AppLocalizations.current.cancel),
                 onTap: () {
                   Navigator.pop(context);
                 },

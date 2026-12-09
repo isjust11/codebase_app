@@ -115,7 +115,7 @@ class _SignUpScreenState extends State<SignUpBody> {
                       SizedBox(height: AppDimens.size_32),
 
                       // Họ và tên
-                      CustomTextInput(
+                      BaseTextInput(
                         textController: _fullNameController,
                         obscureText: false,
                         hintText: AppLocalizations.current.fullName,
@@ -126,7 +126,7 @@ class _SignUpScreenState extends State<SignUpBody> {
                       ),
                       SizedBox(height: AppDimens.size_16),
                       // Email
-                      CustomTextInput(
+                      BaseTextInput(
                         textController: _emailController,
                         key: _emailFieldKey,
                         obscureText: false,
@@ -141,7 +141,7 @@ class _SignUpScreenState extends State<SignUpBody> {
                       SizedBox(height: AppDimens.size_16),
 
                       // Số điện thoại
-                      CustomTextInput(
+                      BaseTextInput(
                         textController: _phoneController,
                         obscureText: false,
                         hintText: AppLocalizations.current.phoneNumber,
@@ -154,7 +154,7 @@ class _SignUpScreenState extends State<SignUpBody> {
                       SizedBox(height: AppDimens.size_16),
 
                       // Tên đăng nhập
-                      CustomTextInput(
+                      BaseTextInput(
                         textController: _usernameController,
                         obscureText: false,
                         key: _usernameFieldKey,
@@ -168,7 +168,7 @@ class _SignUpScreenState extends State<SignUpBody> {
                       SizedBox(height: AppDimens.size_16),
 
                       // Mật khẩu
-                      CustomTextInput(
+                      BaseTextInput(
                         textController: _passwordController,
                         obscureText: true,
                         key: _passwordFieldKey,
@@ -182,7 +182,7 @@ class _SignUpScreenState extends State<SignUpBody> {
                       SizedBox(height: AppDimens.size_16),
 
                       // Xác nhận mật khẩu
-                      CustomTextInput(
+                      BaseTextInput(
                         key: _confirmPasswordFieldKey,
                         textController: _confirmPasswordController,
                         obscureText: true,
@@ -208,7 +208,7 @@ class _SignUpScreenState extends State<SignUpBody> {
                             ),
                           ),
                         ),
-                        child: CustomTextLabel(
+                        child: BaseTextLabel(
                           AppLocalizations.current.register,
                           fontSize: AppDimens.size_16,
                           fontWeight: FontWeight.w600,
@@ -251,7 +251,7 @@ class _SignUpScreenState extends State<SignUpBody> {
                             padding: EdgeInsets.symmetric(
                               horizontal: AppDimens.size_16,
                             ),
-                            child: CustomTextLabel(
+                            child: BaseTextLabel(
                               AppLocalizations.current.or,
                               fontSize: AppDimens.size_14,
                               fontWeight: FontWeight.w500,
@@ -298,7 +298,7 @@ class _SignUpScreenState extends State<SignUpBody> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          CustomTextLabel(
+                          BaseTextLabel(
                             AppLocalizations.current.alreadyHaveAccount,
                             fontSize: AppDimens.size_14,
                             fontWeight: FontWeight.w500,
@@ -309,7 +309,7 @@ class _SignUpScreenState extends State<SignUpBody> {
                             onTap: () {
                               Navigator.pop(context);
                             },
-                            child: CustomTextLabel(
+                            child: BaseTextLabel(
                               AppLocalizations.current.login,
                               fontSize: AppDimens.size_14,
                               fontWeight: FontWeight.w600,
@@ -332,7 +332,7 @@ class _SignUpScreenState extends State<SignUpBody> {
 
   Widget _buildSignUpLabel() {
     return Center(
-      child: CustomTextLabel(
+      child: BaseTextLabel(
         AppLocalizations.current.register,
         fontSize: AppDimens.size_32,
         fontWeight: FontWeight.w700,
@@ -372,7 +372,7 @@ class _SignUpScreenState extends State<SignUpBody> {
               height: AppDimens.size_20,
             ),
             SizedBox(width: AppDimens.size_12),
-            CustomTextLabel(
+            BaseTextLabel(
               text,
               fontSize: AppDimens.size_14,
               fontWeight: FontWeight.w600,

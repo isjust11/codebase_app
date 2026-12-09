@@ -39,7 +39,7 @@ class EmptyData extends StatelessWidget {
               ),
             ),
             const SizedBox(height: AppDimens.size_4),
-            CustomTextLabel(
+            BaseTextLabel(
               AppLocalizations.current.noDataAvailable,
               fontSize: AppDimens.size_12,
               fontWeight: FontWeight.w500,

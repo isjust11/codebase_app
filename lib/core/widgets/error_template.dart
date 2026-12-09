@@ -28,7 +28,7 @@ class ErrorTemplate extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          CustomTextLabel(
+          BaseTextLabel(
             message ?? AppLocalizations.current.error_common,
             color: AppColors.errorRed,
             fontSize: AppDimens.size_14,

@@ -113,7 +113,7 @@ class _FolkMedicineMenuBodyScreenState
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.max,
                 children: [
-                  CustomTextLabel(
+                  BaseTextLabel(
                     category.name ?? "",
                     fontSize: AppDimens.size_12,
                     fontWeight: FontWeight.w500,
@@ -122,7 +122,7 @@ class _FolkMedicineMenuBodyScreenState
                     maxLines: 2,
                   ),
                   const SizedBox(height: AppDimens.size_4),
-                  CustomTextLabel(
+                  BaseTextLabel(
                     category.description ?? "",
                     fontSize: AppDimens.size_10,
                     fontWeight: FontWeight.w400,

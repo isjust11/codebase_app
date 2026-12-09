@@ -147,7 +147,7 @@ class _Block extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          CustomTextLabel(
+          BaseTextLabel(
             title,
             fontSize: AppDimens.size_14,
             fontWeight: FontWeight.w700,
@@ -220,27 +220,27 @@ class _TypeSection extends StatelessWidget {
   Widget build(BuildContext context) {
     return _Section(
       children: const [
-        CustomTextLabel(
+        BaseTextLabel(
           'Display 24 / Bold',
           fontSize: 24,
           fontWeight: FontWeight.w700,
           color: AppColors.textDark,
         ),
         SizedBox(height: 8),
-        CustomTextLabel(
+        BaseTextLabel(
           'Title 18 / SemiBold',
           fontSize: 18,
           fontWeight: FontWeight.w600,
           color: AppColors.textDark,
         ),
         SizedBox(height: 8),
-        CustomTextLabel(
-          'Body 14 — nội dung mặc định của CustomTextLabel.',
+        BaseTextLabel(
+          'Body 14 — nội dung mặc định của BaseTextLabel.',
           fontSize: AppDimens.size_14,
           color: AppColors.textMediumGrey,
         ),
         SizedBox(height: 8),
-        CustomTextLabel(
+        BaseTextLabel(
           'Required label',
           fontSize: AppDimens.size_14,
           isRequired: true,
@@ -383,7 +383,7 @@ class _PlatformSection extends StatelessWidget {
               const SizedBox(height: 12),
               const BaseButton(title: 'Tiếp tục'),
               const SizedBox(height: 12),
-              CustomTextInput(
+              BaseTextInput(
                 title: 'Email',
                 hintText: 'name@mail.com',
                 validator: (value) =>
@@ -492,7 +492,7 @@ class _ThemeSection extends StatelessWidget {
             const SizedBox(height: 12),
             const BaseButton(title: 'Primary button'),
             const SizedBox(height: 12),
-            const CustomTextInput(title: 'Email', hintText: 'name@mail.com'),
+            const BaseTextInput(title: 'Email', hintText: 'name@mail.com'),
             const SizedBox(height: 12),
             CustomDropDown(
               title: 'Dropdown',
@@ -553,6 +553,7 @@ class _InputsSectionState extends State<_InputsSection> {
   GlobalKey<CustomDropDownState> _dropdownKey =
       GlobalKey<CustomDropDownState>();
   bool _loading = false;
+  bool _remember = true;
   int _enterEpoch = 0;
 
   void _replayEnter() {
@@ -567,7 +568,7 @@ class _InputsSectionState extends State<_InputsSection> {
   Widget build(BuildContext context) {
     return _Section(
       children: [
-        CustomTextInput(
+        BaseTextInput(
           key: _emailKey,
           title: 'Email',
           hintText: 'name@mail.com',
@@ -579,20 +580,28 @@ class _InputsSectionState extends State<_InputsSection> {
           },
         ),
         const SizedBox(height: 12),
-        CustomTextInput(
+        BaseTextInput(
           key: ValueKey('phone-$_enterEpoch'),
           title: 'Phone',
           hintText: '09…',
           staggerIndex: 1,
         ),
         const SizedBox(height: 12),
-        CustomTextInput(
+        BaseTextInput(
           key: ValueKey('password-$_enterEpoch'),
           title: 'Password',
           hintText: '••••••',
           isPasswordTF: true,
           obscureText: true,
           staggerIndex: 2,
+        ),
+        const SizedBox(height: 8),
+        BaseCheckbox(
+          key: ValueKey('check-$_enterEpoch'),
+          value: _remember,
+          label: 'Remember me',
+          staggerIndex: 3,
+          onChanged: (v) => setState(() => _remember = v),
         ),
         const SizedBox(height: 8),
         Row(
@@ -602,7 +611,7 @@ class _InputsSectionState extends State<_InputsSection> {
                 key: ValueKey('validate-$_enterEpoch'),
                 title: 'Validate + haptic',
                 onTap: () => _emailKey.currentState?.isValid,
-                staggerIndex: 3,
+                staggerIndex: 4,
               ),
             ),
             const SizedBox(width: 8),
@@ -612,7 +621,7 @@ class _InputsSectionState extends State<_InputsSection> {
                 title: 'Replay stagger',
                 backgroundColor: AppColorTokens.of(context).secondary,
                 onTap: _replayEnter,
-                staggerIndex: 4,
+                staggerIndex: 5,
               ),
             ),
           ],
@@ -622,18 +631,18 @@ class _InputsSectionState extends State<_InputsSection> {
           key: ValueKey('spinner-$_enterEpoch'),
           title: _loading ? 'Stop spinner' : 'Spinner',
           onTap: () => setState(() => _loading = !_loading),
-          staggerIndex: 5,
+          staggerIndex: 6,
         ),
         const SizedBox(height: 12),
-        CustomTextInput(
+        BaseTextInput(
           key: ValueKey('async-$_enterEpoch'),
           title: 'Async field',
           hintText: 'Đang kiểm tra…',
           isLoading: _loading,
-          staggerIndex: 6,
+          staggerIndex: 7,
         ),
         const SizedBox(height: 12),
-        CustomTextInput(
+        BaseTextInput(
           key: ValueKey('disabled-$_enterEpoch'),
           title: 'Disabled',
           hintText: 'Không sửa được',
@@ -648,13 +657,13 @@ class _InputsSectionState extends State<_InputsSection> {
           listValues: const ['Một', 'Hai', 'Ba'],
           isRequired: true,
           errorRequired: 'Hãy chọn một mục',
-          staggerIndex: 7,
+          staggerIndex: 8,
         ),
         const SizedBox(height: 8),
         BaseButton(
           key: ValueKey('validate-dd-$_enterEpoch'),
           title: 'Validate dropdown',
-          staggerIndex: 8,
+          staggerIndex: 9,
           onTap: () => _dropdownKey.currentState?.isValid,
         ),
       ],

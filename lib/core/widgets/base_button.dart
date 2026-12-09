@@ -205,7 +205,7 @@ class BaseButtonState extends BasePlatformState<BaseButton>
       return BaseProgressIndicator(size: 18, color: foreground, strokeWidth: 2);
     }
     if (widget.title != null) {
-      return CustomTextLabel(
+      return BaseTextLabel(
         widget.title,
         fontWeight: FontWeight.w600,
         fontSize: 16,

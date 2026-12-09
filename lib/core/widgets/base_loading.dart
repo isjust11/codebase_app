@@ -138,13 +138,13 @@ class CustomBlocResult<B extends StateStreamable<S>, S>
                   ),
                 ),
                 SizedBox(height: AppDimens.size_16),
-                CustomTextLabel(
+                BaseTextLabel(
                   AppLocalizations.current.empty,
                   fontSize: AppDimens.size_16,
                   color: AppColors.textDark.withValues(alpha: 0.6),
                 ),
                 SizedBox(height: AppDimens.size_8),
-                CustomTextLabel(
+                BaseTextLabel(
                   AppLocalizations.current.pullToRefresh,
                   fontSize: AppDimens.size_14,
                   color: AppColors.textDark.withValues(alpha: 0.4),
@@ -174,13 +174,13 @@ class CustomBlocResult<B extends StateStreamable<S>, S>
                   color: AppColors.errorRed,
                 ),
                 SizedBox(height: AppDimens.size_16),
-                CustomTextLabel(
+                BaseTextLabel(
                   AppLocalizations.current.error,
                   fontSize: AppDimens.size_16,
                   color: AppColors.errorRed,
                 ),
                 SizedBox(height: AppDimens.size_8),
-                CustomTextLabel(
+                BaseTextLabel(
                   messageError,
                   fontSize: AppDimens.size_14,
                   color: AppColors.textDark.withValues(alpha: 0.6),
@@ -191,7 +191,7 @@ class CustomBlocResult<B extends StateStreamable<S>, S>
                   onPressed: () {
                     onRefresh?.call();
                   },
-                  child: CustomTextLabel(
+                  child: BaseTextLabel(
                     AppLocalizations.current.tryAgain,
                     fontSize: AppDimens.size_14,
                     color: AppColors.colorTitle,

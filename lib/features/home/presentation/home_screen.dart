@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:codebase_app/app/router/app_router.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:codebase_app/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:codebase_app/features/auth/presentation/cubit/auth_state.dart';
@@ -11,7 +13,6 @@ import 'package:codebase_app/core/widgets/base_appbar.dart';
 import 'package:codebase_app/features/home/presentation/home_body.dart';
 import 'package:codebase_app/modules/content/news/presentation/screens/news_list_screen.dart';
 import 'package:codebase_app/core/widgets/widget.dart';
-import 'package:codebase_app/routes.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -87,7 +88,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 if (user?.picture == null) {
                   return InkWell(
                     onTap: () {
-                      Navigator.pushNamed(context, Routes.profileScreen);
+                      context.push(AppRoutes.profile);
                     },
                     child: CircleAvatar(
                       radius: AppDimens.size_20,
@@ -102,7 +103,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 }
                 return InkWell(
                   onTap: () {
-                    Navigator.pushNamed(context, Routes.profileScreen);
+                    context.push(AppRoutes.profile);
                   },
                   child: CircleAvatar(
                     radius: AppDimens.size_20,
@@ -134,14 +135,14 @@ class _HomeScreenState extends State<HomeScreen> {
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    CustomTextLabel(
+                    BaseTextLabel(
                       AppLocalizations.current.hello,
                       color: AppColors.white,
                       fontSize: AppDimens.size_12,
                       fontWeight: FontWeight.w400,
                     ),
                     SizedBox(height: AppDimens.size_4),
-                    CustomTextLabel(
+                    BaseTextLabel(
                       user?.fullName ?? user?.username ?? 'Guest',
                       color: AppColors.white,
                       fontSize: AppDimens.size_14,

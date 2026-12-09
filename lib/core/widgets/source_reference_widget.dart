@@ -31,7 +31,7 @@ class SourceReferenceWidget extends StatelessWidget {
             children: [
               Icon(Icons.source, size: 20.sw, color: AppColors.primaryBlue),
               SizedBox(width: AppDimens.size_8),
-              CustomTextLabel(
+              BaseTextLabel(
                 'Nguồn tham khảo',
                 fontSize: AppDimens.size_18,
                 fontWeight: FontWeight.bold,
@@ -116,7 +116,7 @@ class SourceReferenceWidget extends StatelessWidget {
           if (dataSource!.description != null &&
               dataSource!.description!.isNotEmpty) ...[
             SizedBox(height: AppDimens.size_12),
-            CustomTextLabel(
+            BaseTextLabel(
               dataSource!.description!,
               fontSize: AppDimens.size_14,
               color: AppColors.textMediumGrey,
@@ -139,7 +139,7 @@ class SourceReferenceWidget extends StatelessWidget {
                   Icon(Icons.note, size: 16.sw, color: AppColors.primaryBrand),
                   SizedBox(width: AppDimens.size_8),
                   Expanded(
-                    child: CustomTextLabel(
+                    child: BaseTextLabel(
                       dataSource!.notes!,
                       fontSize: AppDimens.size_13,
                       color: AppColors.textDark,
@@ -170,14 +170,14 @@ class SourceReferenceWidget extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                CustomTextLabel(
+                BaseTextLabel(
                   label,
                   fontSize: AppDimens.size_12,
                   color: AppColors.textMediumGrey,
                   fontWeight: FontWeight.w500,
                 ),
                 SizedBox(height: AppDimens.size_4),
-                CustomTextLabel(
+                BaseTextLabel(
                   value,
                   fontSize: AppDimens.size_14,
                   color: AppColors.textDark,

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:codebase_app/app/router/app_router.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:scale_size/scale_size.dart';
 import 'package:codebase_app/blocs/base_bloc/base_state.dart';
@@ -10,7 +12,6 @@ import 'package:codebase_app/domain/data/models/models.dart';
 import 'package:codebase_app/gen/i18n/generated_locales/l10n.dart';
 import 'package:codebase_app/core/theme/colors.dart';
 import 'package:codebase_app/core/theme/dimens.dart';
-import 'package:codebase_app/routes.dart';
 import 'package:codebase_app/core/widgets/base_appbar.dart';
 import 'package:codebase_app/core/widgets/widget.dart';
 import 'package:codebase_app/modules/content/tip/presentation/screens/tip_detail_screen.dart';
@@ -141,7 +142,7 @@ class _TipScreenState extends State<TipScreen> {
                   return Container(
                     margin: EdgeInsets.only(right: AppDimens.size_8),
                     child: FilterChip(
-                      label: CustomTextLabel(
+                      label: BaseTextLabel(
                         category.name,
                         fontSize: AppDimens.size_12,
                         color: isSelected
@@ -292,14 +293,14 @@ class _TipScreenState extends State<TipScreen> {
             color: AppColors.textMediumGrey,
           ),
           SizedBox(height: 16.sw),
-          CustomTextLabel(
+          BaseTextLabel(
             AppLocalizations.current.noTipsFound,
             fontSize: 14.sw,
             color: AppColors.textDark,
             fontWeight: FontWeight.w600,
           ),
           SizedBox(height: 8.sw),
-          CustomTextLabel(
+          BaseTextLabel(
             AppLocalizations.current.trySearchingWithDifferentKeywords,
             fontSize: 12.sw,
             color: AppColors.textMediumGrey,
@@ -312,7 +313,7 @@ class _TipScreenState extends State<TipScreen> {
 
   void _navigateToTipDetail(TipModel item) {
     if (item.id != null) {
-      Navigator.pushNamed(context, Routes.tipDetailScreen, arguments: item.id);
+      context.pushTipDetail(item.id);
     }
   }
 }

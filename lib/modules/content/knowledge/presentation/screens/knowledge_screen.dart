@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:codebase_app/app/router/app_router.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:scale_size/scale_size.dart';
 import 'package:codebase_app/blocs/base_bloc/base_state.dart';
@@ -8,7 +10,6 @@ import 'package:codebase_app/domain/data/models/models.dart';
 import 'package:codebase_app/gen/i18n/generated_locales/l10n.dart';
 import 'package:codebase_app/core/theme/colors.dart';
 import 'package:codebase_app/core/theme/dimens.dart';
-import 'package:codebase_app/routes.dart';
 import 'package:codebase_app/core/widgets/base_appbar.dart';
 import 'package:codebase_app/core/widgets/widget.dart';
 
@@ -141,7 +142,7 @@ class _KnowledgeScreenState extends State<KnowledgeScreen> {
                   return Container(
                     margin: EdgeInsets.only(right: AppDimens.size_8),
                     child: FilterChip(
-                      label: CustomTextLabel(
+                      label: BaseTextLabel(
                         category.name,
                         fontSize: AppDimens.size_12,
                         color: isSelected
@@ -293,14 +294,14 @@ class _KnowledgeScreenState extends State<KnowledgeScreen> {
             color: AppColors.textMediumGrey,
           ),
           SizedBox(height: 16.sw),
-          CustomTextLabel(
+          BaseTextLabel(
             AppLocalizations.current.noKnowledgeFound,
             fontSize: 14.sw,
             color: AppColors.textDark,
             fontWeight: FontWeight.w600,
           ),
           SizedBox(height: 8.sw),
-          CustomTextLabel(
+          BaseTextLabel(
             AppLocalizations.current.trySearchingWithDifferentKeywords,
             fontSize: 12.sw,
             color: AppColors.textMediumGrey,
@@ -312,6 +313,6 @@ class _KnowledgeScreenState extends State<KnowledgeScreen> {
   }
 
   void _navigateToKnowledgeDetail(NewsModel item) {
-    Navigator.pushNamed(context, Routes.newsDetailScreen, arguments: item);
+    context.pushNewsDetail(item);
   }
 }

@@ -152,14 +152,14 @@ class AuthorDetailScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              CustomTextLabel(
+              BaseTextLabel(
                 author.name ?? AppLocalizations.current.noName,
                 fontSize: AppDimens.size_18,
                 fontWeight: FontWeight.bold,
                 color: AppColors.textDark,
               ),
               if (author.alias != null && author.alias!.isNotEmpty) ...[
-                CustomTextLabel(
+                BaseTextLabel(
                   '${AppLocalizations.current.alias}: ${author.alias}',
                   fontSize: AppDimens.size_14,
                   color: AppColors.textMediumGrey,
@@ -183,7 +183,7 @@ class AuthorDetailScreen extends StatelessWidget {
                             color: AppColors.textMediumGrey,
                           ),
                           const SizedBox(width: AppDimens.size_4),
-                          CustomTextLabel(
+                          BaseTextLabel(
                             '$viewCount',
                             fontSize: AppDimens.size_14,
                             fontWeight: FontWeight.w600,
@@ -198,7 +198,7 @@ class AuthorDetailScreen extends StatelessWidget {
                             color: AppColors.textMediumGrey,
                           ),
                           const SizedBox(width: AppDimens.size_4),
-                          CustomTextLabel(
+                          BaseTextLabel(
                             '$likeCount',
                             fontSize: AppDimens.size_14,
                             fontWeight: FontWeight.w600,
@@ -222,7 +222,7 @@ class AuthorDetailScreen extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        CustomTextLabel(
+        BaseTextLabel(
           AppLocalizations.current.basicInfo,
           fontSize: AppDimens.size_20,
           fontWeight: FontWeight.bold,
@@ -250,7 +250,7 @@ class AuthorDetailScreen extends StatelessWidget {
         children: [
           SizedBox(
             width: 100,
-            child: CustomTextLabel(
+            child: BaseTextLabel(
               '$label:',
               fontSize: AppDimens.size_14,
               fontWeight: FontWeight.w600,
@@ -258,7 +258,7 @@ class AuthorDetailScreen extends StatelessWidget {
             ),
           ),
           Expanded(
-            child: CustomTextLabel(
+            child: BaseTextLabel(
               value,
               fontSize: AppDimens.size_14,
               color: AppColors.textMediumGrey,
@@ -381,14 +381,14 @@ class AuthorDetailScreen extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        CustomTextLabel(
+        BaseTextLabel(
           title,
           fontSize: AppDimens.size_18,
           fontWeight: FontWeight.bold,
           color: AppColors.textDark,
         ),
         const SizedBox(height: AppDimens.size_12),
-        CustomTextLabel(
+        BaseTextLabel(
           content,
           fontSize: AppDimens.size_14,
           color: AppColors.textMediumGrey,

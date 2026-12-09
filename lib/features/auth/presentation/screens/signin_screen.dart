@@ -7,7 +7,6 @@ import 'package:codebase_app/features/auth/presentation/cubit/auth_state.dart';
 import 'package:codebase_app/domain/repositories/repositories.dart';
 import 'package:go_router/go_router.dart';
 import 'package:codebase_app/app/router/app_router.dart';
-import 'package:codebase_app/routes.dart';
 import 'package:codebase_app/gen/assets.gen.dart';
 import 'package:codebase_app/gen/i18n/generated_locales/l10n.dart';
 import 'package:codebase_app/injection_container.dart';
@@ -126,9 +125,7 @@ class _SignInScreenState extends State<SignInBody> {
         if (state is AuthAuthenticated) {
           context.go(AppRoutes.home);
         } else if (state is AuthFailure) {
-          ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(SnackBar(content: Text(state.message)));
+          BaseSnackBar.error(context, state.message);
         }
       },
       child: BaseScreen(
@@ -157,85 +154,64 @@ class _SignInScreenState extends State<SignInBody> {
                     children: <Widget>[
                       _buildLoginLabel(),
                       SizedBox(height: AppDimens.size_40),
-                      CustomTextInput(
+                      BaseTextInput(
+                        key: _usernameFieldKey,
                         prefixIcon: SvgPicture.asset(
                           Assets.icons.icEmail,
                           width: AppDimens.size_20,
                           height: AppDimens.size_20,
                           color: AppColors.textMediumGrey,
                         ),
-                        key: _usernameFieldKey,
                         textController: _usernameController,
                         obscureText: false,
                         hintText: AppLocalizations.current.userName,
                         fontWeight: FontWeight.w600,
                         fontSize: AppDimens.size_16,
-                        borderRadius: BorderRadius.circular(AppDimens.size_16),
                         validator: _validateUsername,
                         isRequired: true,
+                        staggerIndex: 0,
                       ),
                       SizedBox(height: AppDimens.size_16),
-                      CustomTextInput(
+                      BaseTextInput(
+                        key: _passwordFieldKey,
                         prefixIcon: SvgPicture.asset(
                           Assets.icons.icLockPassword,
                           width: AppDimens.size_20,
                           height: AppDimens.size_20,
                           color: AppColors.textMediumGrey,
                         ),
-                        key: _passwordFieldKey,
                         textController: _passwordController,
                         obscureText: true,
                         hintText: AppLocalizations.current.password,
                         fontWeight: FontWeight.w600,
                         fontSize: AppDimens.size_16,
-                        borderRadius: BorderRadius.circular(AppDimens.size_16),
                         validator: _validatePassword,
                         isRequired: true,
+                        staggerIndex: 1,
                       ),
+                      const SizedBox(height: AppDimens.size_8),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Row(
-                            children: [
-                              Checkbox(
-                                value: _rememberMe,
-                                activeColor: AppColors.baseColor,
-                                checkColor: AppColors.white,
-                                onChanged: (value) {
-                                  setState(() {
-                                    _rememberMe = value ?? false;
-                                    SharedPreferenceUtil.setRememberPassword(
-                                      _rememberMe,
-                                    );
-                                  });
-                                },
-                              ),
-                              InkWell(
-                                onTap: () {
-                                  setState(() {
-                                    _rememberMe = !_rememberMe;
-                                    SharedPreferenceUtil.setRememberPassword(
-                                      _rememberMe,
-                                    );
-                                  });
-                                },
-                                child: CustomTextLabel(
-                                  AppLocalizations.current.rememberMe,
-                                  fontSize: AppDimens.size_16,
-                                  fontWeight: FontWeight.w600,
-                                  color: AppColors.textMediumGrey,
-                                ),
-                              ),
-                            ],
+                          BaseCheckbox(
+                            value: _rememberMe,
+                            label: AppLocalizations.current.rememberMe,
+                            labelColor: AppColors.textMediumGrey,
+                            staggerIndex: 2,
+                            onChanged: (value) {
+                              setState(() {
+                                _rememberMe = value;
+                                SharedPreferenceUtil.setRememberPassword(
+                                  _rememberMe,
+                                );
+                              });
+                            },
                           ),
                           InkWell(
                             onTap: () {
-                              Navigator.pushNamed(
-                                context,
-                                Routes.forgotPasswordScreen,
-                              );
+                              context.push(AppRoutes.forgotPassword);
                             },
-                            child: CustomTextLabel(
+                            child: BaseTextLabel(
                               AppLocalizations.current.forgotPassword,
                               fontSize: AppDimens.size_16,
                               fontWeight: FontWeight.w600,
@@ -245,6 +221,7 @@ class _SignInScreenState extends State<SignInBody> {
                           ),
                         ],
                       ),
+                      SizedBox(height: AppDimens.size_8),
                       _biometricAvailable && _biometricEnabled
                           ? Row(
                               children: [
@@ -268,7 +245,7 @@ class _SignInScreenState extends State<SignInBody> {
                             padding: EdgeInsets.symmetric(
                               horizontal: AppDimens.size_16,
                             ),
-                            child: CustomTextLabel(
+                            child: BaseTextLabel(
                               AppLocalizations.current.or,
                               fontSize: AppDimens.size_14,
                               fontWeight: FontWeight.w500,
@@ -285,53 +262,84 @@ class _SignInScreenState extends State<SignInBody> {
                       ),
                       SizedBox(height: AppDimens.size_16),
 
-                      // Nút đăng nhập Google
-                      _buildSocialLoginButton(
-                        text: AppLocalizations.current.loginWithGoogle,
+                      BaseButton(
+                        type: BaseButtonType.outline,
+                        height: AppDimens.size_48,
+                        borderRadius: AppDimens.size_8,
                         backgroundColor: AppColors.white,
-                        textColor: AppColors.textDark,
                         borderColor: AppColors.inputBorderLight,
-                        iconPath: Assets.icons.icGoogle,
-                        onPressed: () {
-                          context.read<AuthCubit>().doGoogleLogin();
-                        },
+                        foregroundColor: AppColors.textDark,
+                        staggerIndex: 4,
+                        onTap: () => context.read<AuthCubit>().doGoogleLogin(),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            SvgPicture.asset(
+                              Assets.icons.icGoogle,
+                              width: AppDimens.size_20,
+                              height: AppDimens.size_20,
+                            ),
+                            SizedBox(width: AppDimens.size_12),
+                            BaseTextLabel(
+                              AppLocalizations.current.loginWithGoogle,
+                              fontSize: AppDimens.size_14,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.textDark,
+                            ),
+                          ],
+                        ),
                       ),
                       SizedBox(height: AppDimens.size_12),
-
-                      // Nút đăng nhập Facebook
-                      _buildSocialLoginButton(
-                        text: AppLocalizations.current.loginWithFacebook,
-                        backgroundColor: Color.fromARGB(
-                          255,
-                          38,
-                          93,
-                          164,
-                        ), // Facebook blue
-                        textColor: AppColors.white,
-                        borderColor: Color.fromARGB(255, 6, 38, 77),
-                        iconPath: Assets.icons.icFacebook,
-                        onPressed: () {
-                          context.read<AuthCubit>().doFacebookLogin();
-                        },
+                      BaseButton(
+                        type: BaseButtonType.primary,
+                        height: AppDimens.size_48,
+                        borderRadius: AppDimens.size_8,
+                        backgroundColor: const Color(0xFF265DA4),
+                        borderColor: const Color(0xFF06264D),
+                        foregroundColor: AppColors.white,
+                        staggerIndex: 5,
+                        onTap: () =>
+                            context.read<AuthCubit>().doFacebookLogin(),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            SvgPicture.asset(
+                              Assets.icons.icFacebook,
+                              width: AppDimens.size_20,
+                              height: AppDimens.size_20,
+                            ),
+                            SizedBox(width: AppDimens.size_12),
+                            BaseTextLabel(
+                              AppLocalizations.current.loginWithFacebook,
+                              fontSize: AppDimens.size_14,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.white,
+                            ),
+                          ],
+                        ),
                       ),
                       SizedBox(height: AppDimens.size_24),
-
-                      // Nút đăng ký
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          CustomTextLabel(
+                          BaseTextLabel(
                             AppLocalizations.current.dontHaveAccount,
                             fontSize: AppDimens.size_14,
                             fontWeight: FontWeight.w500,
                             color: AppColors.textMediumGrey,
                           ),
-                          SizedBox(width: AppDimens.size_4),
-                          InkWell(
+                          BaseButton(
+                            type: BaseButtonType.text,
+                            foregroundColor: AppColors.baseColor,
+                            padding: EdgeInsets.symmetric(
+                              horizontal: AppDimens.size_4,
+                              vertical: AppDimens.size_4,
+                            ),
+                            staggerIndex: 6,
                             onTap: () {
-                              Navigator.pushNamed(context, Routes.signupScreen);
+                              context.push(AppRoutes.signup);
                             },
-                            child: CustomTextLabel(
+                            child: BaseTextLabel(
                               AppLocalizations.current.register,
                               fontSize: AppDimens.size_14,
                               fontWeight: FontWeight.w600,
@@ -354,7 +362,7 @@ class _SignInScreenState extends State<SignInBody> {
 
   Widget _buildLoginLabel() {
     return Center(
-      child: CustomTextLabel(
+      child: BaseTextLabel(
         AppLocalizations.current.login,
         fontSize: AppDimens.size_32,
         fontWeight: FontWeight.w700,
@@ -363,66 +371,16 @@ class _SignInScreenState extends State<SignInBody> {
     );
   }
 
-  Widget _buildSocialLoginButton({
-    required String text,
-    required Color backgroundColor,
-    required Color textColor,
-    required Color borderColor,
-    required String iconPath,
-    required VoidCallback onPressed,
-  }) {
-    return SizedBox(
-      height: AppDimens.size_48,
-      child: ElevatedButton(
-        style: ElevatedButton.styleFrom(
-          backgroundColor: backgroundColor,
-          foregroundColor: textColor,
-          side: BorderSide(color: borderColor, width: 1),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppDimens.size_8),
-          ),
-          elevation: 0,
-        ),
-        onPressed: onPressed,
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            // SVG Icon
-            SvgPicture.asset(
-              iconPath,
-              width: AppDimens.size_20,
-              height: AppDimens.size_20,
-            ),
-            SizedBox(width: AppDimens.size_12),
-            CustomTextLabel(
-              text,
-              fontSize: AppDimens.size_14,
-              fontWeight: FontWeight.w600,
-              color: textColor,
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
   Widget _buildLoginButton() {
-    return ElevatedButton(
-      style: ElevatedButton.styleFrom(
-        backgroundColor: AppColors.baseColor,
-        foregroundColor: AppColors.white,
-        padding: EdgeInsets.symmetric(vertical: AppDimens.size_14),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppDimens.size_8),
-        ),
-      ),
-      child: CustomTextLabel(
-        AppLocalizations.current.login,
-        fontSize: AppDimens.size_16,
-        fontWeight: FontWeight.w600,
-        color: AppColors.white,
-      ),
-      onPressed: () async {
+    return BaseButton(
+      type: BaseButtonType.primary,
+      height: AppDimens.size_48,
+      borderRadius: AppDimens.size_8,
+      backgroundColor: AppColors.baseColor,
+      borderColor: AppColors.baseColor,
+      foregroundColor: AppColors.white,
+      staggerIndex: 3,
+      onTap: () async {
         // Kiểm tra validation của các trường input
         bool isUsernameValid = _usernameFieldKey.currentState?.isValid ?? false;
         bool isPasswordValid = _passwordFieldKey.currentState?.isValid ?? false;
@@ -436,30 +394,28 @@ class _SignInScreenState extends State<SignInBody> {
           );
         }
       },
+      child: BaseTextLabel(
+        AppLocalizations.current.login,
+        fontSize: AppDimens.size_16,
+        fontWeight: FontWeight.w600,
+        color: AppColors.white,
+      ),
     );
   }
 
   Widget _buildBiometricLoginButton() {
-    return InkWell(
+    return BaseButton(
       onTap: () {
         context.read<AuthCubit>().doBiometricLogin();
       },
-      child: Container(
-        height: AppDimens.size_48,
-        width: AppDimens.size_48,
-        decoration: BoxDecoration(
-          color: AppColors.lightBackgroundAlt,
-          borderRadius: BorderRadius.circular(AppDimens.size_8),
-          boxShadow: [
-            BoxShadow(
-              color: AppColors.secondaryBrand.withValues(alpha: 0.2),
-              blurRadius: AppDimens.size_4,
-              offset: Offset(0, AppDimens.size_2),
-            ),
-          ],
-        ),
-        child: Center(child: _buildBiometricIcon()),
-      ),
+      type: BaseButtonType.outline,
+      height: AppDimens.size_48,
+      borderRadius: AppDimens.size_8,
+      backgroundColor: AppColors.lightBackgroundAlt,
+      borderColor: AppColors.secondaryBrand.withValues(alpha: 0.2),
+      foregroundColor: AppColors.secondaryBrand,
+      staggerIndex: 3,
+      child: Center(child: _buildBiometricIcon()),
     );
   }
 

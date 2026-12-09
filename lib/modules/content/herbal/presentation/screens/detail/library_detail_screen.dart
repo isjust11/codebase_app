@@ -224,7 +224,7 @@ class _LibraryDetailScreenState extends State<LibraryDetailScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        CustomTextLabel(
+        BaseTextLabel(
           title,
           fontSize: 24.sw,
           fontWeight: FontWeight.bold,
@@ -233,7 +233,7 @@ class _LibraryDetailScreenState extends State<LibraryDetailScreen> {
         ),
         if (commonNames != null && commonNames.isNotEmpty) ...[
           SizedBox(height: AppDimens.size_8),
-          CustomTextLabel(
+          BaseTextLabel(
             'Tên khác: $commonNames',
             fontSize: 14.sw,
             color: AppColors.textMediumGrey,
@@ -276,7 +276,7 @@ class _LibraryDetailScreenState extends State<LibraryDetailScreen> {
       children: [
         Icon(icon, size: 16.sw, color: AppColors.textMediumGrey),
         SizedBox(width: AppDimens.size_4),
-        CustomTextLabel(text, fontSize: 12.sw, color: AppColors.textMediumGrey),
+        BaseTextLabel(text, fontSize: 12.sw, color: AppColors.textMediumGrey),
       ],
     );
   }
@@ -288,7 +288,7 @@ class _LibraryDetailScreenState extends State<LibraryDetailScreen> {
 
     return _buildInfoCard(
       'Tóm tắt',
-      CustomTextLabel(summary, fontSize: 14.sw, color: AppColors.textDark),
+      BaseTextLabel(summary, fontSize: 14.sw, color: AppColors.textDark),
       icon: Icons.description,
     );
   }
@@ -338,7 +338,7 @@ class _LibraryDetailScreenState extends State<LibraryDetailScreen> {
 
     return _buildInfoCard(
       AppLocalizations.current.medicinalProperties,
-      CustomTextLabel(properties, fontSize: 14.sw, color: AppColors.textDark),
+      BaseTextLabel(properties, fontSize: 14.sw, color: AppColors.textDark),
       icon: Icons.healing,
     );
   }
@@ -350,7 +350,7 @@ class _LibraryDetailScreenState extends State<LibraryDetailScreen> {
 
     return _buildInfoCard(
       AppLocalizations.current.preparationMethods,
-      CustomTextLabel(methods, fontSize: 14.sw, color: AppColors.textDark),
+      BaseTextLabel(methods, fontSize: 14.sw, color: AppColors.textDark),
       icon: Icons.restaurant,
     );
   }
@@ -362,7 +362,7 @@ class _LibraryDetailScreenState extends State<LibraryDetailScreen> {
 
     return _buildInfoCard(
       AppLocalizations.current.dosage,
-      CustomTextLabel(dosage, fontSize: 14.sw, color: AppColors.textDark),
+      BaseTextLabel(dosage, fontSize: 14.sw, color: AppColors.textDark),
       icon: Icons.medication,
     );
   }
@@ -376,7 +376,7 @@ class _LibraryDetailScreenState extends State<LibraryDetailScreen> {
 
     return _buildInfoCard(
       AppLocalizations.current.contraindications,
-      CustomTextLabel(
+      BaseTextLabel(
         contraindications,
         fontSize: 14.sw,
         color: AppColors.textDark,
@@ -393,7 +393,7 @@ class _LibraryDetailScreenState extends State<LibraryDetailScreen> {
 
     return _buildInfoCard(
       'Tác dụng phụ',
-      CustomTextLabel(sideEffects, fontSize: 14.sw, color: AppColors.textDark),
+      BaseTextLabel(sideEffects, fontSize: 14.sw, color: AppColors.textDark),
       icon: Icons.error_outline,
       isWarning: true,
     );
@@ -454,7 +454,7 @@ class _LibraryDetailScreenState extends State<LibraryDetailScreen> {
   //             ),
   //           ),
   //         Expanded(
-  //           child: CustomTextLabel(
+  //           child: BaseTextLabel(
   //             authorName,
   //             fontSize: 14.sw,
   //             fontWeight: FontWeight.w600,
@@ -503,7 +503,7 @@ class _LibraryDetailScreenState extends State<LibraryDetailScreen> {
                 SizedBox(width: 8.sw),
               ],
               Expanded(
-                child: CustomTextLabel(
+                child: BaseTextLabel(
                   title,
                   fontSize: 16.sw,
                   fontWeight: FontWeight.bold,
@@ -527,7 +527,7 @@ class _LibraryDetailScreenState extends State<LibraryDetailScreen> {
         children: [
           SizedBox(
             width: 120.sw,
-            child: CustomTextLabel(
+            child: BaseTextLabel(
               label,
               fontSize: 14.sw,
               fontWeight: FontWeight.w600,
@@ -535,7 +535,7 @@ class _LibraryDetailScreenState extends State<LibraryDetailScreen> {
             ),
           ),
           Expanded(
-            child: CustomTextLabel(
+            child: BaseTextLabel(
               value,
               fontSize: 14.sw,
               color: AppColors.textDark,

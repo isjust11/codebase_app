@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:codebase_app/app/router/app_router.dart';
 import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:scale_size/scale_size.dart';
@@ -9,7 +11,6 @@ import 'package:codebase_app/domain/data/models/models.dart';
 import 'package:codebase_app/core/network/api_constant.dart';
 import 'package:codebase_app/gen/i18n/generated_locales/l10n.dart';
 import 'package:codebase_app/core/theme/resources.dart';
-import 'package:codebase_app/routes.dart';
 import 'package:codebase_app/modules/content/news/presentation/screens/news_list_screen.dart';
 import 'package:codebase_app/ui/screen/screen.dart';
 import 'package:codebase_app/core/widgets/header_typing_widget.dart';
@@ -88,7 +89,7 @@ class _HomeBodyState extends State<HomeBody>
             AppLocalizations.current.tips,
             Icons.lightbulb_outline,
             AppColors.yellowMaterial,
-            () => Navigator.pushNamed(context, Routes.tipListScreen),
+            () => context.push(AppRoutes.tipList),
           ),
           SizedBox(width: AppDimens.size_8),
           _buildDiscoveryItem(
@@ -96,7 +97,7 @@ class _HomeBodyState extends State<HomeBody>
             AppLocalizations.current.youKnow,
             Icons.medical_information,
             AppColors.baseColor,
-            () => Navigator.pushNamed(context, Routes.knowledgeListScreen),
+            () => context.push(AppRoutes.knowledgeList),
           ),
           SizedBox(width: AppDimens.size_8),
           _buildDiscoveryItem(
@@ -104,7 +105,7 @@ class _HomeBodyState extends State<HomeBody>
             AppLocalizations.current.discovery,
             Icons.explore,
             AppColors.primaryBlue,
-            () => Navigator.pushNamed(context, Routes.discoveryScreen),
+            () => context.push(AppRoutes.discovery),
           ),
         ],
       ),
@@ -141,7 +142,7 @@ class _HomeBodyState extends State<HomeBody>
           children: [
             Icon(icon, size: AppDimens.size_24, color: iconColor),
             const SizedBox(height: AppDimens.size_8),
-            CustomTextLabel(
+            BaseTextLabel(
               title,
               fontSize: AppDimens.size_12,
               fontWeight: FontWeight.bold,
@@ -168,7 +169,7 @@ class _HomeBodyState extends State<HomeBody>
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              CustomTextLabel(
+              BaseTextLabel(
                 AppLocalizations.current.news,
                 fontSize: AppDimens.size_14,
                 fontWeight: FontWeight.bold,
@@ -176,7 +177,7 @@ class _HomeBodyState extends State<HomeBody>
               ),
               Row(
                 children: [
-                  CustomTextLabel(
+                  BaseTextLabel(
                     AppLocalizations.current.viewMore,
                     color: AppColors.primaryBlue,
                     fontSize: AppDimens.size_12,
@@ -235,7 +236,7 @@ class _HomeBodyState extends State<HomeBody>
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            CustomTextLabel(
+            BaseTextLabel(
               AppLocalizations.current.featuredMedicine,
               fontWeight: FontWeight.bold,
               fontSize: AppDimens.size_14,
@@ -357,7 +358,7 @@ class _HomeBodyState extends State<HomeBody>
                                                   Expanded(
                                                     child: SizedBox(
                                                       width: 140.sw,
-                                                      child: CustomTextLabel(
+                                                      child: BaseTextLabel(
                                                         item.title ?? '',
                                                         fontSize:
                                                             AppDimens.size_12,
@@ -451,11 +452,7 @@ class _HomeBodyState extends State<HomeBody>
 
   Widget _buildNewsItem(BuildContext context, NewsModel news) {
     return InkWell(
-      onTap: () => Navigator.pushNamed(
-        context,
-        Routes.newsDetailScreen,
-        arguments: news,
-      ),
+      onTap: () => context.pushNewsDetail(news),
       splashColor: Colors.transparent,
       child: Container(
         width: 180.sw,
@@ -489,7 +486,7 @@ class _HomeBodyState extends State<HomeBody>
                   vertical: AppDimens.size_4,
                   horizontal: AppDimens.size_2,
                 ),
-                child: CustomTextLabel(
+                child: BaseTextLabel(
                   news.title ?? '',
                   maxLines: 2,
                   fontSize: AppDimens.size_12,

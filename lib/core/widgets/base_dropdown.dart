@@ -334,7 +334,7 @@ class CustomDropDownState extends BasePlatformState<CustomDropDown>
           ),
         );
       },
-      child: CustomTextLabel(
+      child: BaseTextLabel(
         text,
         key: ValueKey('dd-$index-$text'),
         color: isHint ? tokens.hint : (widget.valueColor ?? tokens.title),

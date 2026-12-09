@@ -71,7 +71,7 @@ class CardRowItemWidget extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  CustomTextLabel(
+                  BaseTextLabel(
                     title,
                     fontSize: AppDimens.size_14,
                     fontWeight: FontWeight.w600,
@@ -80,7 +80,7 @@ class CardRowItemWidget extends StatelessWidget {
                   ),
                   SizedBox(height: AppDimens.size_4),
                   summary != null && summary!.isNotEmpty
-                      ? CustomTextLabel(
+                      ? BaseTextLabel(
                           summary!.trim(),
                           fontSize: AppDimens.size_12,
                           fontWeight: FontWeight.w400,
@@ -97,7 +97,7 @@ class CardRowItemWidget extends StatelessWidget {
                         height: AppDimens.size_14,
                       ),
                       const SizedBox(width: AppDimens.size_2),
-                      CustomTextLabel(
+                      BaseTextLabel(
                         Common.formatDate(
                           createdAt,
                           format: 'dd/MM/yyyy HH:mm',

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:codebase_app/app/router/app_router.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:codebase_app/features/auth/presentation/cubit/auth_state.dart';
@@ -13,7 +15,6 @@ import 'package:codebase_app/core/widgets/base_loading.dart';
 import 'package:codebase_app/core/widgets/base_network_image.dart';
 import 'package:codebase_app/core/widgets/base_screen.dart';
 import 'package:codebase_app/core/widgets/custom_text_label.dart';
-import 'package:codebase_app/routes.dart';
 import 'package:codebase_app/blocs/cubit.dart';
 import 'package:codebase_app/services/biometric_auth_service.dart';
 import 'package:codebase_app/services/fcm_service.dart';
@@ -64,9 +65,7 @@ class _SettingScreenState extends State<SettingScreen> {
   void _onLogout() async {
     await context.read<AuthCubit>().doLogout();
     if (!mounted) return;
-    Navigator.of(
-      context,
-    ).pushNamedAndRemoveUntil(Routes.loginScreen, (route) => false);
+    context.go(AppRoutes.login);
   }
 
   @override
@@ -139,7 +138,7 @@ class _SettingScreenState extends State<SettingScreen> {
         children: [
           InkWell(
             onTap: () {
-              Navigator.of(context).pushNamed(Routes.profileScreen);
+              context.push(AppRoutes.profile);
             },
             child: Container(
               width: AppDimens.size_60,
@@ -172,7 +171,7 @@ class _SettingScreenState extends State<SettingScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                CustomTextLabel(
+                BaseTextLabel(
                   user?.fullName ??
                       user?.username ??
                       AppLocalizations.current.noName,
@@ -181,7 +180,7 @@ class _SettingScreenState extends State<SettingScreen> {
                   color: AppColors.white,
                 ),
                 const SizedBox(height: 6),
-                CustomTextLabel(
+                BaseTextLabel(
                   user?.username ?? AppLocalizations.current.noName,
                   fontSize: AppDimens.size_12,
                   color: AppColors.white.withValues(alpha: 0.9),
@@ -207,7 +206,7 @@ class _SettingScreenState extends State<SettingScreen> {
               subtitle: AppLocalizations.current.updateYourInfo,
               color: Colors.blue,
               onTap: () {
-                Navigator.of(context).pushNamed(Routes.updateProfileScreen);
+                context.push(AppRoutes.updateProfile);
               },
             ),
           ),
@@ -219,7 +218,7 @@ class _SettingScreenState extends State<SettingScreen> {
               subtitle: AppLocalizations.current.privacySettings,
               color: Colors.green,
               onTap: () {
-                Navigator.of(context).pushNamed(Routes.privacySecurityScreen);
+                context.push(AppRoutes.privacySecurity);
               },
             ),
           ),
@@ -261,14 +260,14 @@ class _SettingScreenState extends State<SettingScreen> {
               child: Icon(icon, color: color, size: AppDimens.size_24),
             ),
             const SizedBox(height: AppDimens.size_12),
-            CustomTextLabel(
+            BaseTextLabel(
               title,
               fontWeight: FontWeight.w600,
               fontSize: AppDimens.size_14,
               color: AppColors.colorTitle,
             ),
             const SizedBox(height: AppDimens.size_4),
-            CustomTextLabel(
+            BaseTextLabel(
               subtitle,
               fontSize: AppDimens.size_12,
               color: AppColors.textMediumGrey,
@@ -373,7 +372,7 @@ class _SettingScreenState extends State<SettingScreen> {
                   color: AppColors.secondaryBrand,
                 ),
                 onPressed: () async {
-                  Navigator.of(context).pushNamed(Routes.fcmTestScreen);
+                  context.push(AppRoutes.fcmTest);
                 },
               ),
             ),
@@ -408,7 +407,7 @@ class _SettingScreenState extends State<SettingScreen> {
               size: AppDimens.size_16,
             ),
             onTap: () {
-              Navigator.of(context).pushNamed(Routes.supportCenterScreen);
+              context.push(AppRoutes.supportCenter);
             },
           ),
           _buildDivider(),
@@ -421,7 +420,7 @@ class _SettingScreenState extends State<SettingScreen> {
               size: AppDimens.size_16,
             ),
             onTap: () {
-              Navigator.of(context).pushNamed(Routes.feedbackScreen);
+              context.push(AppRoutes.feedback);
             },
           ),
           _buildDivider(),
@@ -434,7 +433,7 @@ class _SettingScreenState extends State<SettingScreen> {
               size: AppDimens.size_16,
             ),
             onTap: () {
-              Navigator.of(context).pushNamed(Routes.aboutAppScreen);
+              context.push(AppRoutes.aboutApp);
             },
           ),
         ],
@@ -476,14 +475,14 @@ class _SettingScreenState extends State<SettingScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  CustomTextLabel(
+                  BaseTextLabel(
                     title,
                     fontWeight: FontWeight.w600,
                     fontSize: AppDimens.size_16,
                     color: AppColors.colorTitle,
                   ),
                   const SizedBox(height: 2),
-                  CustomTextLabel(
+                  BaseTextLabel(
                     subtitle,
                     fontSize: AppDimens.size_14,
                     color: AppColors.textMediumGrey,
@@ -633,7 +632,7 @@ class _SettingScreenState extends State<SettingScreen> {
           shadowColor: Colors.red.withValues(alpha: 0.3),
         ),
         icon: const Icon(Icons.logout, size: AppDimens.size_18),
-        label: CustomTextLabel(
+        label: BaseTextLabel(
           AppLocalizations.current.logout,
           fontSize: AppDimens.size_14,
           fontWeight: FontWeight.bold,
@@ -708,7 +707,7 @@ class _SettingScreenState extends State<SettingScreen> {
   void _showSuccessMessage(String message) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: CustomTextLabel(message, color: AppColors.white),
+        content: BaseTextLabel(message, color: AppColors.white),
         backgroundColor: AppColors.successGreen,
         duration: Duration(seconds: 2),
       ),
@@ -718,7 +717,7 @@ class _SettingScreenState extends State<SettingScreen> {
   void _showErrorMessage(String message) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: CustomTextLabel(message, color: AppColors.white),
+        content: BaseTextLabel(message, color: AppColors.white),
         backgroundColor: AppColors.errorRed,
         duration: Duration(seconds: 3),
       ),

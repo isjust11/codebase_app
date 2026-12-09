@@ -123,7 +123,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
         if (state is ErrorState) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: CustomTextLabel(
+              content: BaseTextLabel(
                 state.message,
                 fontSize: AppDimens.size_16,
                 fontWeight: FontWeight.w600,
@@ -136,7 +136,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
         if (state is LoadedState) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: CustomTextLabel(
+              content: BaseTextLabel(
                 AppLocalizations.current.feedbackSuccess,
                 fontSize: AppDimens.size_16,
                 fontWeight: FontWeight.w600,
@@ -195,7 +195,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const SizedBox(height: 8),
-        CustomTextLabel(
+        BaseTextLabel(
           AppLocalizations.current.feedbackDescription,
           fontSize: AppDimens.size_16,
           color: AppColors.gray,
@@ -348,7 +348,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
   }
 
   Widget _buildSectionTitle(String title) {
-    return CustomTextLabel(
+    return BaseTextLabel(
       title,
       fontSize: AppDimens.size_14,
       fontWeight: FontWeight.w600,
@@ -370,7 +370,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
           items: FeedbackType.values.map((type) {
             return DropdownMenuItem(
               value: type,
-              child: CustomTextLabel(
+              child: BaseTextLabel(
                 type.displayName,
                 fontSize: AppDimens.size_14,
                 fontWeight: FontWeight.w600,
@@ -466,7 +466,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
                   valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
                 ),
               )
-            : CustomTextLabel(
+            : BaseTextLabel(
                 AppLocalizations.current.feedbackSend,
                 fontSize: AppDimens.size_16,
                 fontWeight: FontWeight.w600,

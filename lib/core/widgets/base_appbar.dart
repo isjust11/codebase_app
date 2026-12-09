@@ -77,7 +77,7 @@ class BaseAppBar extends BasePlatformWidget implements PreferredSizeWidget {
     }
     return SizedBox(
       width: 250.sw,
-      child: CustomTextLabel(
+      child: BaseTextLabel(
         title,
         color: tokensOf(context).onPrimary,
         fontSize: AppDimens.size_14,
@@ -293,7 +293,7 @@ class _SearchAppBarState extends State<SearchAppBar>
       );
     }
 
-    return CustomTextLabel(
+    return BaseTextLabel(
       widget.title,
       color: AppColors.white,
       fontSize: AppDimens.size_14,

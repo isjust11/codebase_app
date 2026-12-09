@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:codebase_app/app/router/app_router.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:intl/intl.dart';
@@ -10,7 +12,6 @@ import 'package:codebase_app/gen/assets.gen.dart';
 import 'package:codebase_app/gen/i18n/generated_locales/l10n.dart';
 import 'package:codebase_app/core/theme/colors.dart';
 import 'package:codebase_app/core/theme/dimens.dart';
-import 'package:codebase_app/routes.dart';
 import 'package:codebase_app/core/widgets/base_appbar.dart';
 import 'package:codebase_app/core/widgets/widget.dart';
 
@@ -26,7 +27,7 @@ class ProfileScreen extends StatelessWidget {
         actions: [
           IconButton(
             onPressed: () {
-              Navigator.pushNamed(context, Routes.updateProfileScreen);
+              context.push(AppRoutes.updateProfile);
             },
             icon: Icon(
               Icons.edit,
@@ -121,7 +122,7 @@ class ProfileScreen extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.start,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          CustomTextLabel(
+                          BaseTextLabel(
                             userModel.fullName ?? '',
                             color: AppColors.white,
                             fontSize: AppDimens.size_20,
@@ -129,7 +130,7 @@ class ProfileScreen extends StatelessWidget {
                           ),
                           const SizedBox(height: AppDimens.size_4),
                           // Email
-                          CustomTextLabel(
+                          BaseTextLabel(
                             userModel.email ?? '',
                             color: AppColors.white.withValues(alpha: 0.9),
                             fontSize: AppDimens.size_14,
@@ -278,14 +279,14 @@ class ProfileScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                CustomTextLabel(
+                BaseTextLabel(
                   title,
                   color: AppColors.baseColor,
                   fontSize: AppDimens.size_12,
                   fontWeight: FontWeight.w500,
                 ),
                 const SizedBox(height: AppDimens.size_4),
-                CustomTextLabel(
+                BaseTextLabel(
                   value.isEmpty ? AppLocalizations.current.noInfo : value,
                   color: AppColors.baseColor,
                   fontSize: AppDimens.size_14,

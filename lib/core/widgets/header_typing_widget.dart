@@ -1,10 +1,11 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:codebase_app/app/router/app_router.dart';
 import 'package:codebase_app/gen/i18n/generated_locales/l10n.dart';
 import 'package:codebase_app/core/theme/colors.dart';
 import 'package:codebase_app/core/theme/dimens.dart';
-import 'package:codebase_app/routes.dart';
 import 'package:codebase_app/core/widgets/widget.dart';
 
 class HeaderTypingWidget extends StatefulWidget {
@@ -86,7 +87,7 @@ class _HeaderTypingWidgetState extends State<HeaderTypingWidget> {
       children: [
         InkWell(
           onTap: () {
-            Navigator.pushNamed(context, Routes.searchScreen);
+            context.push(AppRoutes.search);
           },
           child: Container(
             width: double.infinity,
@@ -107,7 +108,7 @@ class _HeaderTypingWidgetState extends State<HeaderTypingWidget> {
                         horizontal: AppDimens.size_12,
                         vertical: AppDimens.size_10,
                       ),
-                      child: CustomTextLabel(
+                      child: BaseTextLabel(
                         _typewriterIndex == 0
                             ? ' '
                             : _typewriterMessages[_currentMessage].substring(

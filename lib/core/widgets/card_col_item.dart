@@ -95,7 +95,7 @@ class _CardColItemWidgetState extends State<CardColItemWidget> {
                             color: AppColors.primaryBlue.withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(4.sw),
                           ),
-                          child: CustomTextLabel(
+                          child: BaseTextLabel(
                             widget.category,
                             fontSize: 10.sw,
                             color: AppColors.primaryBlue,
@@ -105,7 +105,7 @@ class _CardColItemWidgetState extends State<CardColItemWidget> {
                       : const SizedBox.shrink(),
                   SizedBox(height: 8.sw),
                   // Title
-                  CustomTextLabel(
+                  BaseTextLabel(
                     widget.title,
                     fontSize: 16.sw,
                     fontWeight: FontWeight.bold,
@@ -114,7 +114,7 @@ class _CardColItemWidgetState extends State<CardColItemWidget> {
                   ),
                   SizedBox(height: 8.sw),
                   // Summary
-                  CustomTextLabel(
+                  BaseTextLabel(
                     widget.summary,
                     fontSize: 14.sw,
                     color: AppColors.textMediumGrey,
@@ -164,7 +164,7 @@ class _CardColItemWidgetState extends State<CardColItemWidget> {
                         color: AppColors.textMediumGrey,
                       ),
                       SizedBox(width: 4.sw),
-                      CustomTextLabel(
+                      BaseTextLabel(
                         widget.author ?? '',
                         fontSize: 12.sw,
                         color: AppColors.textMediumGrey,
@@ -187,7 +187,7 @@ class _CardColItemWidgetState extends State<CardColItemWidget> {
         Icon(icon, size: 14.sw, color: color),
         SizedBox(width: 4.sw),
         Flexible(
-          child: CustomTextLabel(text, fontSize: 12.sw, color: color),
+          child: BaseTextLabel(text, fontSize: 12.sw, color: color),
         ),
       ],
     );

@@ -140,7 +140,7 @@ class FolkMedicineDetailBodyScreen extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        CustomTextLabel(
+        BaseTextLabel(
           folkMedicine.title ?? '',
           fontSize: 18.sw,
           fontWeight: FontWeight.bold,
@@ -159,7 +159,7 @@ class FolkMedicineDetailBodyScreen extends StatelessWidget {
                   color: AppColors.textMediumGrey,
                 ),
                 SizedBox(width: AppDimens.size_4),
-                CustomTextLabel(
+                BaseTextLabel(
                   folkMedicine.category!.name!,
                   fontSize: 12.sw,
                   color: AppColors.textMediumGrey,
@@ -220,7 +220,7 @@ class FolkMedicineDetailBodyScreen extends StatelessWidget {
       children: [
         Icon(icon, size: 14.sw, color: iconColor),
         const SizedBox(width: AppDimens.size_4),
-        CustomTextLabel(
+        BaseTextLabel(
           isDate ? Common.formatDate(text, format: 'dd/MM/yyyy HH:mm') : text,
           fontSize: 12.sw,
           color: AppColors.textDark,
@@ -235,7 +235,7 @@ class FolkMedicineDetailBodyScreen extends StatelessWidget {
 
     return _buildInfoCard(
       AppLocalizations.current.folkMedicineDescription,
-      CustomTextLabel(summary, fontSize: 14.sw, color: AppColors.textDark),
+      BaseTextLabel(summary, fontSize: 14.sw, color: AppColors.textDark),
       icon: Icons.description,
     );
   }
@@ -248,7 +248,7 @@ class FolkMedicineDetailBodyScreen extends StatelessWidget {
 
     return _buildInfoCard(
       AppLocalizations.current.folkMedicineIngredients,
-      CustomTextLabel(ingredients, fontSize: 14.sw, color: AppColors.textDark),
+      BaseTextLabel(ingredients, fontSize: 14.sw, color: AppColors.textDark),
       icon: Icons.list_alt,
     );
   }
@@ -259,7 +259,7 @@ class FolkMedicineDetailBodyScreen extends StatelessWidget {
 
     return _buildInfoCard(
       AppLocalizations.current.folkMedicinePreparation,
-      CustomTextLabel(prep, fontSize: 14.sw, color: AppColors.textDark),
+      BaseTextLabel(prep, fontSize: 14.sw, color: AppColors.textDark),
       icon: Icons.restaurant,
     );
   }
@@ -270,7 +270,7 @@ class FolkMedicineDetailBodyScreen extends StatelessWidget {
 
     return _buildInfoCard(
       AppLocalizations.current.folkMedicineUsage,
-      CustomTextLabel(usage, fontSize: 14.sw, color: AppColors.textDark),
+      BaseTextLabel(usage, fontSize: 14.sw, color: AppColors.textDark),
       icon: Icons.medical_services,
     );
   }
@@ -281,7 +281,7 @@ class FolkMedicineDetailBodyScreen extends StatelessWidget {
 
     return _buildInfoCard(
       AppLocalizations.current.folkMedicineNote,
-      CustomTextLabel(notes, fontSize: 14.sw, color: AppColors.textDark),
+      BaseTextLabel(notes, fontSize: 14.sw, color: AppColors.textDark),
       icon: Icons.sticky_note_2_outlined,
       isWarning: false,
     );
@@ -335,7 +335,7 @@ class FolkMedicineDetailBodyScreen extends StatelessWidget {
                 SizedBox(width: 8.sw),
               ],
               Expanded(
-                child: CustomTextLabel(
+                child: BaseTextLabel(
                   title,
                   fontSize: 14.sw,
                   fontWeight: FontWeight.bold,

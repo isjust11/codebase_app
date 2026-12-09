@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:codebase_app/app/router/app_router.dart';
 import 'package:codebase_app/gen/i18n/locales/app_localizations.dart';
-import 'package:codebase_app/routes.dart';
 import 'package:codebase_app/core/widgets/custom_dialog.dart';
 
 class NavigationService {
@@ -10,38 +11,58 @@ class NavigationService {
 
   final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
-  pushReplacement(String routeName) {
-    navigatorKey.currentState?.popUntil((route) => route.isFirst);
-    navigatorKey.currentState?.pushReplacementNamed(routeName);
+  BuildContext? get _context => navigatorKey.currentContext;
+
+  void go(String location) {
+    final ctx = _context;
+    if (ctx == null) return;
+    GoRouter.of(ctx).go(location);
   }
 
-  popToRootView() {
-    navigatorKey.currentState?.popUntil((route) => route.isFirst);
+  void push(String location, {Object? extra}) {
+    final ctx = _context;
+    if (ctx == null) return;
+    GoRouter.of(ctx).push(location, extra: extra);
   }
 
-  pop() {
-    navigatorKey.currentState?.pop();
+  void pushReplacement(String location) {
+    go(location);
   }
 
-  popWithParam(param) {
-    navigatorKey.currentState?.pop(param);
-  }
-
-  showDialogTokenExpired() {
-    BuildContext? context = navigatorKey.currentState?.overlay?.context;
-    if (context == null) {
-      return;
+  void popToRootView() {
+    final ctx = _context;
+    if (ctx == null) return;
+    final router = GoRouter.of(ctx);
+    while (router.canPop()) {
+      router.pop();
     }
+  }
+
+  void pop() {
+    final ctx = _context;
+    if (ctx == null) return;
+    GoRouter.of(ctx).pop();
+  }
+
+  void popWithParam(param) {
+    final ctx = _context;
+    if (ctx == null) return;
+    GoRouter.of(ctx).pop(param);
+  }
+
+  void showDialogTokenExpired() {
+    final context = _context;
+    if (context == null) return;
     final localizations = AppLocalizations.of(context);
-    String? message = localizations?.tokenExpiredMessage;
+    final message = localizations?.tokenExpiredMessage;
     showDialog(
       barrierDismissible: false,
       context: context,
-      builder: (BuildContext context) => CustomDialog(
+      builder: (BuildContext dialogContext) => CustomDialog(
         content: message,
         titleSubmit: 'OK',
         onSubmit: () {
-          pushReplacement(Routes.loginScreen);
+          go(AppRoutes.login);
         },
       ),
     );

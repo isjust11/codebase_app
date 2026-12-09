@@ -69,8 +69,9 @@ class CustomDialogUtil {
     String? titleSubmit,
   }) {
     final submit = titleSubmit ?? AppLocalizations.of(context).agree;
-    final cancel =
-        hideCancel ? null : (titleCancel ?? AppLocalizations.current.close);
+    final cancel = hideCancel
+        ? null
+        : (titleCancel ?? AppLocalizations.current.close);
     if (BasePlatform.isCupertino(context)) {
       return showCupertinoDialog<T>(
         context: context,
@@ -349,7 +350,7 @@ class OptionItem extends StatelessWidget {
                   padding: const EdgeInsets.only(left: 16),
                   child: textKey == null
                       ? const SizedBox.shrink()
-                      : CustomTextLabel(
+                      : BaseTextLabel(
                           textKey,
                           fontSize: 16,
                           color: tokens.title,
@@ -420,7 +421,7 @@ class CustomDialog extends StatelessWidget {
             _DialogHero(image: image, variant: variant, tokens: tokens),
             if (title?.isNotEmpty ?? false) ...[
               const SizedBox(height: 16),
-              CustomTextLabel(
+              BaseTextLabel(
                 title,
                 fontSize: 18,
                 fontWeight: FontWeight.w700,
@@ -431,7 +432,7 @@ class CustomDialog extends StatelessWidget {
             if (contentWidget != null || (content?.isNotEmpty ?? false)) ...[
               SizedBox(height: (title?.isNotEmpty ?? false) ? 8 : 16),
               contentWidget ??
-                  CustomTextLabel(
+                  BaseTextLabel(
                     content,
                     fontSize: 15,
                     fontWeight: FontWeight.w400,
@@ -579,11 +580,8 @@ class _DialogHero extends StatelessWidget {
               image!,
               height: 44,
               width: 44,
-              errorBuilder: (_, __, ___) => Icon(
-                _fallbackIcon,
-                size: 32,
-                color: accent,
-              ),
+              errorBuilder: (_, __, ___) =>
+                  Icon(_fallbackIcon, size: 32, color: accent),
             )
           : Icon(_fallbackIcon, size: 32, color: accent),
     );

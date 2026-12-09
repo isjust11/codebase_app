@@ -100,5 +100,5 @@ class _MainShellBodyState extends State<_MainShellBody> {
   }
 }
 
-/// Legacy alias used by [Routes.generateRoute].
+/// Legacy alias for older imports.
 typedef MainScreen = MainShell;

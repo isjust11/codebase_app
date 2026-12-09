@@ -74,9 +74,9 @@ class LoadingTemplate extends StatelessWidget {
     this.cardColor,
     this.size,
     this.animateOnInit = true,
-  })  : overlay = false,
-        blurBarrier = false,
-        backgroundColor = null;
+  }) : overlay = false,
+       blurBarrier = false,
+       backgroundColor = null;
 
   @override
   Widget build(BuildContext context) {
@@ -113,9 +113,7 @@ class LoadingTemplate extends StatelessWidget {
 
     return Material(
       type: MaterialType.transparency,
-      child: SizedBox.expand(
-        child: AbsorbPointer(child: barrier),
-      ),
+      child: SizedBox.expand(child: AbsorbPointer(child: barrier)),
     );
   }
 }
@@ -143,8 +141,8 @@ class _LoadingCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final label = message ??
-        (showMessage ? AppLocalizations.of(context).loading : null);
+    final label =
+        message ?? (showMessage ? AppLocalizations.of(context).loading : null);
     final accent = indicatorColor ?? tokens.primary;
     final surface = cardColor ?? tokens.surface.withValues(alpha: 0.96);
     final isCupertino = BasePlatform.isCupertino(context);
@@ -161,9 +159,7 @@ class _LoadingCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: surface,
           borderRadius: BorderRadius.circular(isCupertino ? 16 : 18),
-          border: Border.all(
-            color: tokens.border.withValues(alpha: 0.45),
-          ),
+          border: Border.all(color: tokens.border.withValues(alpha: 0.45)),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(alpha: 0.08),
@@ -183,7 +179,7 @@ class _LoadingCard extends StatelessWidget {
             ),
             if (label != null) ...[
               const SizedBox(height: AppDimens.size_14),
-              CustomTextLabel(
+              BaseTextLabel(
                 label,
                 fontSize: AppDimens.size_14,
                 fontWeight: FontWeight.w600,
@@ -274,10 +270,7 @@ class _LoadingIndicator extends StatelessWidget {
       case LoadingType.stretchedDots:
         return LoadingAnimationWidget.stretchedDots(color: color, size: size);
       case LoadingType.halfTriangleDot:
-        return LoadingAnimationWidget.halfTriangleDot(
-          color: color,
-          size: size,
-        );
+        return LoadingAnimationWidget.halfTriangleDot(color: color, size: size);
       case LoadingType.dotsTriangle:
         return LoadingAnimationWidget.dotsTriangle(color: color, size: size);
     }

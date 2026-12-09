@@ -119,7 +119,7 @@ class _ForgotPasswordBodyState extends State<_ForgotPasswordBody> {
           ),
         ),
         SizedBox(height: AppDimens.size_24),
-        CustomTextLabel(
+        BaseTextLabel(
           AppLocalizations.current.forgotPassword,
           fontSize: AppDimens.size_24,
           fontWeight: FontWeight.w700,
@@ -137,7 +137,7 @@ class _ForgotPasswordBodyState extends State<_ForgotPasswordBody> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          CustomTextInput(
+          BaseTextInput(
             textController: _emailController,
             hintText: 'email@example.com',
             keyboardType: TextInputType.emailAddress,
@@ -149,8 +149,9 @@ class _ForgotPasswordBodyState extends State<_ForgotPasswordBody> {
               final v = (value).trim();
               if (v.isEmpty) return AppLocalizations.current.plsInputEmail;
               final emailRegex = RegExp(r'^\S+@\S+\.\S+$');
-              if (!emailRegex.hasMatch(v))
+              if (!emailRegex.hasMatch(v)) {
                 return AppLocalizations.current.emailInvalid;
+              }
               return null;
             },
           ),
@@ -170,7 +171,7 @@ class _ForgotPasswordBodyState extends State<_ForgotPasswordBody> {
         ),
       ),
       onPressed: _sendCode,
-      child: CustomTextLabel(
+      child: BaseTextLabel(
         AppLocalizations.current.resend,
         fontSize: AppDimens.size_16,
         fontWeight: FontWeight.w600,
@@ -183,7 +184,7 @@ class _ForgotPasswordBodyState extends State<_ForgotPasswordBody> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        CustomTextLabel(
+        BaseTextLabel(
           AppLocalizations.current.back,
           fontSize: AppDimens.size_14,
           fontWeight: FontWeight.w500,
@@ -194,7 +195,7 @@ class _ForgotPasswordBodyState extends State<_ForgotPasswordBody> {
           onTap: () {
             Navigator.popUntil(context, (route) => route.isFirst);
           },
-          child: CustomTextLabel(
+          child: BaseTextLabel(
             AppLocalizations.current.login,
             fontSize: AppDimens.size_14,
             fontWeight: FontWeight.w600,

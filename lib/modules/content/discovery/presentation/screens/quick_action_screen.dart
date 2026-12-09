@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:codebase_app/app/router/app_router.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:scale_size/scale_size.dart';
 import 'package:codebase_app/domain/data/models/models.dart';
@@ -8,7 +10,6 @@ import 'package:codebase_app/core/theme/colors.dart';
 import 'package:codebase_app/core/widgets/base_appbar.dart';
 import 'package:codebase_app/core/widgets/widget.dart';
 import 'package:codebase_app/modules/content/discovery/presentation/bloc/discovery.dart';
-import 'package:codebase_app/routes.dart';
 
 class QuickActionScreen extends StatefulWidget {
   final String actionType;
@@ -178,7 +179,7 @@ class _QuickActionScreenState extends State<QuickActionScreen> {
             color: AppColors.textMediumGrey,
           ),
           SizedBox(height: 16.sw),
-          CustomTextLabel(
+          BaseTextLabel(
             _getEmptyStateMessage(),
             fontSize: 16.sw,
             color: AppColors.textDark,
@@ -186,7 +187,7 @@ class _QuickActionScreenState extends State<QuickActionScreen> {
             textAlign: TextAlign.center,
           ),
           SizedBox(height: 8.sw),
-          CustomTextLabel(
+          BaseTextLabel(
             _getEmptyStateSubMessage(),
             fontSize: 14.sw,
             color: AppColors.textMediumGrey,
@@ -213,11 +214,7 @@ class _QuickActionScreenState extends State<QuickActionScreen> {
       ),
       child: InkWell(
         onTap: () {
-          Navigator.pushNamed(
-            context,
-            Routes.newsDetailScreen,
-            arguments: item,
-          );
+          context.pushNewsDetail(item);
         },
         borderRadius: BorderRadius.circular(12.sw),
         child: Padding(
@@ -251,7 +248,7 @@ class _QuickActionScreenState extends State<QuickActionScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    CustomTextLabel(
+                    BaseTextLabel(
                       item.title,
                       fontSize: 14.sw,
                       fontWeight: FontWeight.w600,
@@ -260,7 +257,7 @@ class _QuickActionScreenState extends State<QuickActionScreen> {
                     ),
                     if (item.summary != null && item.summary!.isNotEmpty) ...[
                       SizedBox(height: 4.sw),
-                      CustomTextLabel(
+                      BaseTextLabel(
                         item.summary!,
                         fontSize: 12.sw,
                         color: AppColors.textMediumGrey,
@@ -276,7 +273,7 @@ class _QuickActionScreenState extends State<QuickActionScreen> {
                           color: AppColors.textMediumGrey,
                         ),
                         SizedBox(width: 4.sw),
-                        CustomTextLabel(
+                        BaseTextLabel(
                           '${item.interactionStats?.viewCount ?? 0} ${AppLocalizations.current.views}',
                           fontSize: 12.sw,
                           color: AppColors.textMediumGrey,
@@ -288,7 +285,7 @@ class _QuickActionScreenState extends State<QuickActionScreen> {
                           color: AppColors.textMediumGrey,
                         ),
                         SizedBox(width: 4.sw),
-                        CustomTextLabel(
+                        BaseTextLabel(
                           '${item.interactionStats?.likeCount ?? 0} ${AppLocalizations.current.likes}',
                           fontSize: 12.sw,
                           color: AppColors.textMediumGrey,

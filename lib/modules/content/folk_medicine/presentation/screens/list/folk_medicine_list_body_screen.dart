@@ -107,7 +107,7 @@ class _FolkMedicineListBodyScreenState
             return Padding(
               padding: EdgeInsets.symmetric(vertical: AppDimens.size_24),
               child: Center(
-                child: CustomTextLabel(
+                child: BaseTextLabel(
                   AppLocalizations.current.endOfList,
                   fontSize: AppDimens.size_14,
                   color: AppColors.textDark,

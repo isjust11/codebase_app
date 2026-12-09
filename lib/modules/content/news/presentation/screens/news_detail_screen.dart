@@ -172,7 +172,7 @@ class NewsDetailView extends StatelessWidget {
           SizedBox(height: AppDimens.size_16),
 
           // Tiêu đề
-          CustomTextLabel(
+          BaseTextLabel(
             news.title,
             fontSize: AppDimens.size_20,
             fontWeight: FontWeight.bold,
@@ -190,7 +190,7 @@ class NewsDetailView extends StatelessWidget {
                 color: AppColors.textMediumGrey,
               ),
               SizedBox(width: AppDimens.size_8),
-              CustomTextLabel(
+              BaseTextLabel(
                 '${news.formattedDate} - ${news.timeString}',
                 fontSize: AppDimens.size_14,
                 color: AppColors.textMediumGrey,
@@ -203,7 +203,7 @@ class NewsDetailView extends StatelessWidget {
           // Mô tả
           if (news.summary != null && news.summary!.isNotEmpty) ...[
             SizedBox(height: AppDimens.size_8),
-            CustomTextLabel(
+            BaseTextLabel(
               news.summary,
               fontSize: AppDimens.size_14,
               color: AppColors.textDark,

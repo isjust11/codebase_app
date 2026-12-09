@@ -13,7 +13,7 @@ import 'package:intl/intl.dart';
 
 typedef CustomTextFieldValidator<T> = String? Function(String value);
 
-class CustomTextInput extends StatefulWidget {
+class BaseTextInput extends StatefulWidget {
   final ValueChanged<String>? onSubmitted;
   final TextInputType keyboardType;
   final String title;
@@ -76,7 +76,7 @@ class CustomTextInput extends StatefulWidget {
   /// Light haptic on error shake (mobile).
   final bool enableHaptics;
 
-  const CustomTextInput({
+  const BaseTextInput({
     super.key,
     this.getTextFieldValue,
     this.onSubmitted,
@@ -132,7 +132,7 @@ class CustomTextInput extends StatefulWidget {
   }
 }
 
-class TextFieldState extends BasePlatformState<CustomTextInput>
+class TextFieldState extends BasePlatformState<BaseTextInput>
     with TickerProviderStateMixin {
   bool _showText = true;
   bool _focused = false;

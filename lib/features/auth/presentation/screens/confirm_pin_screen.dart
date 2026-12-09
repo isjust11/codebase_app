@@ -176,7 +176,7 @@ class _ConfirmPinBodyState extends State<ConfirmPinBody> {
         SizedBox(height: AppDimens.size_24),
 
         // Title
-        CustomTextLabel(
+        BaseTextLabel(
           AppLocalizations.current.verifyAccount,
           fontSize: AppDimens.size_24,
           fontWeight: FontWeight.w700,
@@ -185,7 +185,7 @@ class _ConfirmPinBodyState extends State<ConfirmPinBody> {
         SizedBox(height: AppDimens.size_12),
 
         // Description
-        CustomTextLabel(
+        BaseTextLabel(
           AppLocalizations.current.weHaveSentThePinTo,
           fontSize: AppDimens.size_16,
           fontWeight: FontWeight.w500,
@@ -194,7 +194,7 @@ class _ConfirmPinBodyState extends State<ConfirmPinBody> {
         ),
         SizedBox(height: AppDimens.size_8),
 
-        CustomTextLabel(
+        BaseTextLabel(
           widget.email,
           fontSize: AppDimens.size_16,
           fontWeight: FontWeight.w600,
@@ -278,7 +278,7 @@ class _ConfirmPinBodyState extends State<ConfirmPinBody> {
         ),
       ),
       onPressed: _pinCode.length == 4 ? _verifyPin : null,
-      child: CustomTextLabel(
+      child: BaseTextLabel(
         AppLocalizations.current.verify,
         fontSize: AppDimens.size_16,
         fontWeight: FontWeight.w600,
@@ -292,7 +292,7 @@ class _ConfirmPinBodyState extends State<ConfirmPinBody> {
   Widget _buildResendButton() {
     return TextButton(
       onPressed: _resendPin,
-      child: CustomTextLabel(
+      child: BaseTextLabel(
         AppLocalizations.current.resend,
         fontSize: AppDimens.size_14,
         fontWeight: FontWeight.w600,
@@ -305,7 +305,7 @@ class _ConfirmPinBodyState extends State<ConfirmPinBody> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        CustomTextLabel(
+        BaseTextLabel(
           AppLocalizations.current.alreadyHaveAccount,
           fontSize: AppDimens.size_14,
           fontWeight: FontWeight.w500,
@@ -315,7 +315,7 @@ class _ConfirmPinBodyState extends State<ConfirmPinBody> {
           onTap: () {
             Navigator.popUntil(context, (route) => route.isFirst);
           },
-          child: CustomTextLabel(
+          child: BaseTextLabel(
             AppLocalizations.current.login,
             fontSize: AppDimens.size_14,
             fontWeight: FontWeight.w600,

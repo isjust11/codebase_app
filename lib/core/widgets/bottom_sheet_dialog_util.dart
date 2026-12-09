@@ -99,7 +99,7 @@ class BottomSheetDialogUtil {
                 ),
               ),
               const SizedBox(height: 16),
-              CustomTextLabel(
+              BaseTextLabel(
                 content,
                 textAlign: TextAlign.center,
                 fontWeight: FontWeight.w500,

@@ -91,14 +91,14 @@ class SearchBodyScreen extends StatelessWidget {
             color: AppColors.textMediumGrey,
           ),
           SizedBox(height: AppDimens.size_16),
-          CustomTextLabel(
+          BaseTextLabel(
             state.message,
             fontSize: AppDimens.size_16,
             fontWeight: FontWeight.w600,
             color: AppColors.textDark,
           ),
           SizedBox(height: AppDimens.size_8),
-          CustomTextLabel(
+          BaseTextLabel(
             'Thử tìm kiếm với từ khóa khác',
             fontSize: AppDimens.size_14,
             color: AppColors.textMediumGrey,
@@ -119,7 +119,7 @@ class SearchBodyScreen extends StatelessWidget {
             color: AppColors.errorRed,
           ),
           SizedBox(height: AppDimens.size_16),
-          CustomTextLabel(
+          BaseTextLabel(
             state.message,
             fontSize: AppDimens.size_16,
             fontWeight: FontWeight.w600,
@@ -168,7 +168,7 @@ class SearchBodyScreen extends StatelessWidget {
             size: AppDimens.size_24,
           ),
         ),
-        title: CustomTextLabel(
+        title: BaseTextLabel(
           result['title'],
           fontSize: AppDimens.size_14,
           fontWeight: FontWeight.w600,
@@ -178,7 +178,7 @@ class SearchBodyScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             SizedBox(height: AppDimens.size_4),
-            CustomTextLabel(
+            BaseTextLabel(
               result['description'],
               fontSize: AppDimens.size_12,
               color: AppColors.textMediumGrey,
@@ -196,7 +196,7 @@ class SearchBodyScreen extends StatelessWidget {
                     color: AppColors.primaryBrand.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(AppDimens.size_12),
                   ),
-                  child: CustomTextLabel(
+                  child: BaseTextLabel(
                     result['type'],
                     fontSize: AppDimens.size_10,
                     color: AppColors.primaryBrand,
@@ -213,7 +213,7 @@ class SearchBodyScreen extends StatelessWidget {
                         color: AppColors.textMediumGrey,
                       ),
                       SizedBox(width: AppDimens.size_4),
-                      CustomTextLabel(
+                      BaseTextLabel(
                         '${result['views']}',
                         fontSize: AppDimens.size_10,
                         color: AppColors.textMediumGrey,
@@ -244,7 +244,7 @@ class SearchBodyScreen extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          CustomTextLabel(
+          BaseTextLabel(
             'Gợi ý tìm kiếm',
             fontSize: AppDimens.size_14,
             fontWeight: FontWeight.w600,
@@ -269,7 +269,7 @@ class SearchBodyScreen extends StatelessWidget {
                     borderRadius: BorderRadius.circular(AppDimens.size_20),
                     border: Border.all(color: AppColors.border, width: 1),
                   ),
-                  child: CustomTextLabel(
+                  child: BaseTextLabel(
                     suggestion,
                     fontSize: AppDimens.size_12,
                     color: AppColors.textMediumGrey,
@@ -294,7 +294,7 @@ class SearchBodyScreen extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              CustomTextLabel(
+              BaseTextLabel(
                 'Lịch sử tìm kiếm',
                 fontSize: AppDimens.size_14,
                 fontWeight: FontWeight.w600,
@@ -311,7 +311,7 @@ class SearchBodyScreen extends StatelessWidget {
                       size: AppDimens.size_16,
                     ),
                     const SizedBox(width: AppDimens.size_4),
-                    CustomTextLabel(
+                    BaseTextLabel(
                       'Xóa tất cả',
                       fontSize: AppDimens.size_12,
                       color: AppColors.errorRed,
@@ -335,7 +335,7 @@ class SearchBodyScreen extends StatelessWidget {
                   color: AppColors.textMediumGrey,
                   size: AppDimens.size_16,
                 ),
-                title: CustomTextLabel(
+                title: BaseTextLabel(
                   history,
                   fontSize: AppDimens.size_14,
                   color: AppColors.textMediumGrey,

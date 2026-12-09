@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:codebase_app/app/router/app_router.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:scale_size/scale_size.dart';
 import 'package:codebase_app/domain/data/models/models.dart';
 import 'package:codebase_app/core/network/network.dart';
 import 'package:codebase_app/gen/i18n/generated_locales/l10n.dart';
-import 'package:codebase_app/routes.dart';
 import 'package:codebase_app/core/theme/colors.dart';
 import 'package:codebase_app/core/widgets/base_appbar.dart';
 import 'package:codebase_app/core/widgets/widget.dart';
@@ -84,7 +84,7 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
                     color: AppColors.errorRed,
                   ),
                   SizedBox(height: 16.sw),
-                  CustomTextLabel(
+                  BaseTextLabel(
                     state.message,
                     fontSize: 16.sw,
                     color: AppColors.textDark,
@@ -171,14 +171,14 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
         children: [
           Icon(Icons.search_off, size: 48.sw, color: AppColors.textMediumGrey),
           SizedBox(height: 16.sw),
-          CustomTextLabel(
+          BaseTextLabel(
             AppLocalizations.current.noSearchResults,
             fontSize: 16.sw,
             color: AppColors.textDark,
             fontWeight: FontWeight.w600,
           ),
           SizedBox(height: 8.sw),
-          CustomTextLabel(
+          BaseTextLabel(
             AppLocalizations.current.tryDifferentKeywords,
             fontSize: 14.sw,
             color: AppColors.textMediumGrey,
@@ -200,7 +200,7 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
             color: AppColors.textMediumGrey,
           ),
           SizedBox(height: 16.sw),
-          CustomTextLabel(
+          BaseTextLabel(
             message,
             fontSize: 16.sw,
             color: AppColors.textDark,
@@ -262,7 +262,7 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    CustomTextLabel(
+                    BaseTextLabel(
                       item.title,
                       fontSize: 14.sw,
                       fontWeight: FontWeight.w600,
@@ -271,7 +271,7 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
                     ),
                     if (item.summary != null && item.summary!.isNotEmpty) ...[
                       SizedBox(height: 4.sw),
-                      CustomTextLabel(
+                      BaseTextLabel(
                         item.summary!,
                         fontSize: 12.sw,
                         color: AppColors.textMediumGrey,
@@ -287,7 +287,7 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
                           color: AppColors.textMediumGrey,
                         ),
                         SizedBox(width: 4.sw),
-                        CustomTextLabel(
+                        BaseTextLabel(
                           '${item.interactionStats?.viewCount} ${AppLocalizations.current.views}',
                           fontSize: 12.sw,
                           color: AppColors.textMediumGrey,
@@ -327,7 +327,7 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        CustomTextLabel(
+        BaseTextLabel(
           AppLocalizations.current.featuredContent,
           fontSize: 18.sw,
           fontWeight: FontWeight.bold,
@@ -380,7 +380,7 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
   Widget _buildFeaturedCard(NewsModel item) {
     return InkWell(
       onTap: () {
-        Navigator.pushNamed(context, Routes.newsDetailScreen, arguments: item);
+        context.pushNewsDetail(item);
       },
       child: Container(
         margin: EdgeInsets.symmetric(horizontal: 4.sw),
@@ -439,7 +439,7 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
                           color: AppColors.primaryBlue,
                           borderRadius: BorderRadius.circular(4.sw),
                         ),
-                        child: CustomTextLabel(
+                        child: BaseTextLabel(
                           _getTypeLabel(item.category?.name ?? ''),
                           fontSize: 10.sw,
                           color: AppColors.white,
@@ -448,7 +448,7 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
                       ),
                       SizedBox(height: 8.sw),
                       // Title
-                      CustomTextLabel(
+                      BaseTextLabel(
                         item.title,
                         fontSize: 16.sw,
                         fontWeight: FontWeight.bold,
@@ -465,7 +465,7 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
                             color: AppColors.white.withValues(alpha: 0.8),
                           ),
                           SizedBox(width: 4.sw),
-                          CustomTextLabel(
+                          BaseTextLabel(
                             '${item.interactionStats?.viewCount} ${AppLocalizations.current.views}',
                             fontSize: 12.sw,
                             color: AppColors.white.withValues(alpha: 0.8),
@@ -477,7 +477,7 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
                             color: AppColors.white.withValues(alpha: 0.8),
                           ),
                           SizedBox(width: 4.sw),
-                          CustomTextLabel(
+                          BaseTextLabel(
                             '${item.interactionStats?.likeCount} ${AppLocalizations.current.likes}',
                             fontSize: 12.sw,
                             color: AppColors.white.withValues(alpha: 0.8),
@@ -499,7 +499,7 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        CustomTextLabel(
+        BaseTextLabel(
           AppLocalizations.current.quickActions,
           fontSize: 18.sw,
           fontWeight: FontWeight.bold,
@@ -515,13 +515,9 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
                 subtitle: AppLocalizations.current.exploreTrending,
                 color: AppColors.primaryBlue,
                 onTap: () {
-                  Navigator.pushNamed(
-                    context,
-                    Routes.quickActionScreen,
-                    arguments: {
-                      'actionType': 'trending',
-                      'title': AppLocalizations.current.trending,
-                    },
+                  context.pushQuickAction(
+                    actionType: 'trending',
+                    title: AppLocalizations.current.trending,
                   );
                 },
               ),
@@ -534,13 +530,9 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
                 subtitle: AppLocalizations.current.yourFavorites,
                 color: AppColors.primaryBlue,
                 onTap: () {
-                  Navigator.pushNamed(
-                    context,
-                    Routes.quickActionScreen,
-                    arguments: {
-                      'actionType': 'favorites',
-                      'title': AppLocalizations.current.favorites,
-                    },
+                  context.pushQuickAction(
+                    actionType: 'favorites',
+                    title: AppLocalizations.current.favorites,
                   );
                 },
               ),
@@ -557,13 +549,9 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
                 subtitle: AppLocalizations.current.recentlyViewed,
                 color: AppColors.primaryBlue,
                 onTap: () {
-                  Navigator.pushNamed(
-                    context,
-                    Routes.quickActionScreen,
-                    arguments: {
-                      'actionType': 'recent',
-                      'title': AppLocalizations.current.recent,
-                    },
+                  context.pushQuickAction(
+                    actionType: 'recent',
+                    title: AppLocalizations.current.recent,
                   );
                 },
               ),
@@ -576,13 +564,9 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
                 subtitle: AppLocalizations.current.savedItems,
                 color: AppColors.primaryBlue,
                 onTap: () {
-                  Navigator.pushNamed(
-                    context,
-                    Routes.quickActionScreen,
-                    arguments: {
-                      'actionType': 'bookmarks',
-                      'title': AppLocalizations.current.bookmark,
-                    },
+                  context.pushQuickAction(
+                    actionType: 'bookmarks',
+                    title: AppLocalizations.current.bookmark,
                   );
                 },
               ),
@@ -629,14 +613,14 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
               child: Icon(icon, color: color, size: 20.sw),
             ),
             SizedBox(height: 8.sw),
-            CustomTextLabel(
+            BaseTextLabel(
               title,
               fontSize: 14.sw,
               fontWeight: FontWeight.w600,
               color: AppColors.textDark,
             ),
             SizedBox(height: 4.sw),
-            CustomTextLabel(
+            BaseTextLabel(
               subtitle,
               fontSize: 12.sw,
               color: AppColors.textMediumGrey,
@@ -654,7 +638,7 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          CustomTextLabel(
+          BaseTextLabel(
             AppLocalizations.current.trending,
             fontSize: 18.sw,
             fontWeight: FontWeight.bold,
@@ -692,11 +676,7 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
       child: InkWell(
         onTap: () {
           // Track view and navigate to item detail
-          Navigator.pushNamed(
-            context,
-            Routes.newsDetailScreen,
-            arguments: item,
-          );
+          context.pushNewsDetail(item);
         },
         borderRadius: BorderRadius.circular(12.sw),
         child: Row(
@@ -732,7 +712,7 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
                           color: AppColors.primaryBlue,
                         ),
                         SizedBox(width: 4.sw),
-                        CustomTextLabel(
+                        BaseTextLabel(
                           AppLocalizations.current.trending,
                           fontSize: 12.sw,
                           color: AppColors.primaryBlue,
@@ -742,7 +722,7 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
                     ),
                     SizedBox(height: 8.sw),
                     // Title
-                    CustomTextLabel(
+                    BaseTextLabel(
                       item.title,
                       fontSize: 14.sw,
                       fontWeight: FontWeight.bold,
@@ -751,7 +731,7 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
                     ),
                     SizedBox(height: 4.sw),
                     // Category
-                    CustomTextLabel(
+                    BaseTextLabel(
                       item.category?.name ?? '',
                       fontSize: 12.sw,
                       color: AppColors.textMediumGrey,
@@ -766,7 +746,7 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
                           color: AppColors.textMediumGrey,
                         ),
                         SizedBox(width: 4.sw),
-                        CustomTextLabel(
+                        BaseTextLabel(
                           '${item.interactionStats?.viewCount} ${AppLocalizations.current.views}',
                           fontSize: 12.sw,
                           color: AppColors.textMediumGrey,
@@ -778,7 +758,7 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
                           color: AppColors.textMediumGrey,
                         ),
                         SizedBox(width: 4.sw),
-                        CustomTextLabel(
+                        BaseTextLabel(
                           '${item.interactionStats?.likeCount} ${AppLocalizations.current.likesCount}',
                           fontSize: 12.sw,
                           color: AppColors.textMediumGrey,
@@ -801,7 +781,7 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          CustomTextLabel(
+          BaseTextLabel(
             AppLocalizations.current.recommendedForYou,
             fontSize: 18.sw,
             fontWeight: FontWeight.bold,
@@ -871,7 +851,7 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    CustomTextLabel(
+                    BaseTextLabel(
                       item.title,
                       fontSize: 12.sw,
                       fontWeight: FontWeight.w600,
@@ -887,7 +867,7 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
                           color: AppColors.textMediumGrey,
                         ),
                         SizedBox(width: 2.sw),
-                        CustomTextLabel(
+                        BaseTextLabel(
                           '${item.interactionStats?.viewCount} ${AppLocalizations.current.views}',
                           fontSize: 10.sw,
                           color: AppColors.textMediumGrey,

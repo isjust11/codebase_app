@@ -2,13 +2,29 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:codebase_app/core/navigation/navigation_service.dart';
+import 'package:codebase_app/domain/data/models/news_model.dart';
 import 'package:codebase_app/features/auth/presentation/screens/signin_screen.dart';
 import 'package:codebase_app/features/auth/presentation/screens/signup_screen.dart';
 import 'package:codebase_app/features/auth/presentation/screens/forgot_password_screen.dart';
 import 'package:codebase_app/features/splash/presentation/splash_screen.dart';
 import 'package:codebase_app/features/home/presentation/main_shell.dart';
 import 'package:codebase_app/features/dev_gallery/presentation/ui_gallery_screen.dart';
-import 'package:codebase_app/routes.dart';
+import 'package:codebase_app/modules/content/news/presentation/screens/news_detail_screen.dart';
+import 'package:codebase_app/modules/content/news/presentation/screens/news_list_screen.dart';
+import 'package:codebase_app/modules/content/discovery/presentation/screens/discovery_screen.dart';
+import 'package:codebase_app/modules/content/discovery/presentation/screens/quick_action_screen.dart';
+import 'package:codebase_app/modules/content/knowledge/presentation/screens/knowledge_screen.dart';
+import 'package:codebase_app/modules/content/tip/presentation/screens/tip_screen.dart';
+import 'package:codebase_app/modules/content/tip/presentation/screens/tip_detail_screen.dart';
+import 'package:codebase_app/modules/content/search/presentation/screens/search_screen.dart';
+import 'package:codebase_app/ui/screen/setting/settings_screen.dart';
+import 'package:codebase_app/ui/screen/setting/page/pravicy_security_screen.dart';
+import 'package:codebase_app/ui/screen/setting/page/support_center_screen.dart';
+import 'package:codebase_app/ui/screen/setting/page/about_app_screen.dart';
+import 'package:codebase_app/ui/screen/setting/page/feedback_screen.dart';
+import 'package:codebase_app/ui/screen/profile/profile_screen.dart';
+import 'package:codebase_app/ui/screen/profile/update_profile_screen.dart';
+import 'package:codebase_app/ui/screen/test/fcm_test_screen.dart';
 
 class AppRoutes {
   static const splash = '/';
@@ -16,7 +32,76 @@ class AppRoutes {
   static const signup = '/signup';
   static const forgotPassword = '/forgot-password';
   static const home = '/home';
+  static const settings = '/settings';
+  static const newsList = '/news';
+  static const newsDetail = '/news/detail';
+  static const search = '/search';
+  static const privacySecurity = '/privacy-security';
+  static const supportCenter = '/support-center';
+  static const aboutApp = '/about';
+  static const feedback = '/feedback';
+  static const profile = '/profile';
+  static const updateProfile = '/profile/update';
+  static const tipList = '/tips';
+  static const tipDetail = '/tips/detail';
+  static const knowledgeList = '/knowledge';
+  static const discovery = '/discovery';
+  static const quickAction = '/discovery/quick-action';
+  static const fcmTest = '/fcm-test';
   static const devGallery = '/dev';
+}
+
+enum _AppTransition { fade, slideRight, none }
+
+CustomTransitionPage<void> _page(
+  GoRouterState state,
+  Widget child, {
+  _AppTransition transition = _AppTransition.fade,
+}) {
+  return CustomTransitionPage<void>(
+    key: state.pageKey,
+    child: child,
+    transitionDuration: const Duration(milliseconds: 350),
+    reverseTransitionDuration: const Duration(milliseconds: 300),
+    transitionsBuilder: (context, animation, secondaryAnimation, child) {
+      final curved = CurvedAnimation(
+        parent: animation,
+        curve: Curves.easeOutCubic,
+        reverseCurve: Curves.easeInCubic,
+      );
+
+      switch (transition) {
+        case _AppTransition.none:
+          return child;
+        case _AppTransition.fade:
+          return FadeTransition(opacity: curved, child: child);
+        case _AppTransition.slideRight:
+          return SlideTransition(
+            position: Tween<Offset>(
+              begin: const Offset(1, 0),
+              end: Offset.zero,
+            ).animate(curved),
+            child: FadeTransition(opacity: curved, child: child),
+          );
+      }
+    },
+  );
+}
+
+GoRoute _fadeRoute(String path, WidgetBuilder builder) {
+  return GoRoute(
+    path: path,
+    pageBuilder: (context, state) =>
+        _page(state, builder(context), transition: _AppTransition.fade),
+  );
+}
+
+GoRoute _slideRoute(String path, WidgetBuilder builder) {
+  return GoRoute(
+    path: path,
+    pageBuilder: (context, state) =>
+        _page(state, builder(context), transition: _AppTransition.slideRight),
+  );
 }
 
 GoRouter createAppRouter() {
@@ -26,75 +111,92 @@ GoRouter createAppRouter() {
     routes: [
       GoRoute(
         path: AppRoutes.splash,
-        builder: (context, state) => const SplashScreen(),
+        pageBuilder: (context, state) =>
+            _page(state, const SplashScreen(), transition: _AppTransition.fade),
       ),
-      GoRoute(
-        path: AppRoutes.login,
-        builder: (context, state) => const SignInScreen(),
-      ),
-      GoRoute(
-        path: AppRoutes.signup,
-        builder: (context, state) => const SignUpScreen(),
-      ),
-      GoRoute(
-        path: AppRoutes.forgotPassword,
-        builder: (context, state) => const ForgotPasswordScreen(),
+      _slideRoute(AppRoutes.login, (_) => const SignInScreen()),
+      _slideRoute(AppRoutes.signup, (_) => const SignUpScreen()),
+      _slideRoute(
+        AppRoutes.forgotPassword,
+        (_) => const ForgotPasswordScreen(),
       ),
       GoRoute(
         path: AppRoutes.home,
-        builder: (context, state) => const MainShell(),
+        pageBuilder: (context, state) =>
+            _page(state, const MainShell(), transition: _AppTransition.fade),
       ),
-      if (kDebugMode)
-        GoRoute(
-          path: AppRoutes.devGallery,
-          builder: (context, state) => const UiGalleryScreen(),
-        ),
-      // Bridge legacy Routes.* names used by Navigator.pushNamed
+      _fadeRoute(AppRoutes.settings, (_) => const SettingScreen()),
+      _fadeRoute(AppRoutes.newsList, (_) => const NewsListScreen()),
       GoRoute(
-        path: '/splashScreen',
-        redirect: (_, __) => AppRoutes.splash,
-      ),
-      GoRoute(
-        path: '/loginScreen',
-        redirect: (_, __) => AppRoutes.login,
-      ),
-      GoRoute(
-        path: '/signupScreen',
-        redirect: (_, __) => AppRoutes.signup,
-      ),
-      GoRoute(
-        path: '/forgotPasswordScreen',
-        redirect: (_, __) => AppRoutes.forgotPassword,
-      ),
-      GoRoute(
-        path: '/mainScreen',
-        redirect: (_, __) => AppRoutes.home,
-      ),
-      GoRoute(
-        path: '/:legacy',
-        builder: (context, state) {
-          final name = '/${state.pathParameters['legacy']}';
-          final route = Routes.generateRoute(
-            RouteSettings(name: name, arguments: state.extra),
-          );
-          return _LegacyHost(route: route);
+        path: AppRoutes.newsDetail,
+        pageBuilder: (context, state) {
+          final news = state.extra;
+          final child = news is NewsModel
+              ? NewsDetailScreen(news: news)
+              : const Scaffold(body: Center(child: Text('Missing news')));
+          return _page(state, child, transition: _AppTransition.slideRight);
         },
       ),
+      _fadeRoute(AppRoutes.search, (_) => const SearchScreen()),
+      _fadeRoute(
+        AppRoutes.privacySecurity,
+        (_) => const PrivacySecurityScreen(),
+      ),
+      _fadeRoute(AppRoutes.supportCenter, (_) => const SupportCenterScreen()),
+      _fadeRoute(AppRoutes.aboutApp, (_) => const AboutAppScreen()),
+      _fadeRoute(AppRoutes.feedback, (_) => const FeedbackScreen()),
+      _fadeRoute(AppRoutes.profile, (_) => const ProfileScreen()),
+      _fadeRoute(AppRoutes.updateProfile, (_) => const UpdateProfileScreen()),
+      _fadeRoute(AppRoutes.tipList, (_) => const TipScreen()),
+      GoRoute(
+        path: AppRoutes.tipDetail,
+        pageBuilder: (context, state) {
+          final tipId = state.extra is String
+              ? state.extra as String
+              : state.uri.queryParameters['id'];
+          final child = (tipId == null || tipId.isEmpty)
+              ? const Scaffold(body: Center(child: Text('Missing tip')))
+              : TipDetailScreen(tipId: tipId);
+          return _page(state, child, transition: _AppTransition.slideRight);
+        },
+      ),
+      _fadeRoute(AppRoutes.knowledgeList, (_) => const KnowledgeScreen()),
+      _fadeRoute(AppRoutes.discovery, (_) => const DiscoveryScreen()),
+      GoRoute(
+        path: AppRoutes.quickAction,
+        pageBuilder: (context, state) {
+          final args = state.extra;
+          final Widget child;
+          if (args is Map) {
+            child = QuickActionScreen(
+              actionType: args['actionType']?.toString() ?? '',
+              title: args['title']?.toString() ?? '',
+            );
+          } else {
+            child = const Scaffold(body: Center(child: Text('Missing action')));
+          }
+          return _page(state, child, transition: _AppTransition.slideRight);
+        },
+      ),
+      _fadeRoute(AppRoutes.fcmTest, (_) => const FCMTestScreen()),
+      if (kDebugMode)
+        _fadeRoute(AppRoutes.devGallery, (_) => const UiGalleryScreen()),
     ],
   );
-}
-
-class _LegacyHost extends StatelessWidget {
-  final Route<dynamic> route;
-  const _LegacyHost({required this.route});
-
-  @override
-  Widget build(BuildContext context) {
-    return Navigator(onGenerateRoute: (_) => route);
-  }
 }
 
 extension GoRouterAuthNav on BuildContext {
   void goLogin() => go(AppRoutes.login);
   void goHome() => go(AppRoutes.home);
+
+  void pushNewsDetail(NewsModel news) =>
+      push(AppRoutes.newsDetail, extra: news);
+
+  void pushTipDetail(String tipId) => push(AppRoutes.tipDetail, extra: tipId);
+
+  void pushQuickAction({required String actionType, required String title}) =>
+      push(
+        AppRoutes.quickAction,
+        extra: {'actionType': actionType, 'title': title},
+      );
 }

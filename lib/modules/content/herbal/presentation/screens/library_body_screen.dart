@@ -201,7 +201,7 @@ class _LibraryBodyScreenState extends State<LibraryBodyScreen>
             );
           },
           child: Center(
-            child: CustomTextLabel(
+            child: BaseTextLabel(
               AppLocalizations.current.noDataAvailable,
               color: AppColors.disabledGrey,
               fontSize: AppDimens.size_14,
@@ -240,7 +240,7 @@ class _LibraryBodyScreenState extends State<LibraryBodyScreen>
             );
           },
           child: Center(
-            child: CustomTextLabel(
+            child: BaseTextLabel(
               AppLocalizations.current.noDataAvailable,
               color: AppColors.disabledGrey,
               fontSize: AppDimens.size_14,
@@ -334,7 +334,7 @@ class _LibraryBodyScreenState extends State<LibraryBodyScreen>
             //             children: [
             //               const Icon(Icons.visibility, size: AppDimens.size_16),
             //               const SizedBox(width: AppDimens.size_4),
-            //               CustomTextLabel('${author.viewCount}'),
+            //               BaseTextLabel('${author.viewCount}'),
             //             ],
             //           ),
             //           const SizedBox(width: AppDimens.size_16),
@@ -343,7 +343,7 @@ class _LibraryBodyScreenState extends State<LibraryBodyScreen>
             //               children: [
             //                 const Icon(Icons.favorite, size: AppDimens.size_16),
             //                 const SizedBox(width: AppDimens.size_4),
-            //                 CustomTextLabel('${author.likeCount}'),
+            //                 BaseTextLabel('${author.likeCount}'),
             //               ],
             //             ),
             //         ],

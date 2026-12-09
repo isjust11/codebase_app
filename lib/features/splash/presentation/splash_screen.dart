@@ -62,7 +62,7 @@ class _SplashState extends State<SplashScreen> {
               left: AppDimens.size_16,
               child: Column(
                 children: [
-                  CustomTextLabel(
+                  BaseTextLabel(
                     AppLocalizations.current.welcomeTo,
                     fontSize: AppDimens.size_24,
                     color: AppColors.white,
@@ -77,7 +77,7 @@ class _SplashState extends State<SplashScreen> {
               child: Column(
                 children: [
                   const SizedBox(height: AppDimens.size_16),
-                  CustomTextLabel(
+                  BaseTextLabel(
                     AppLocalizations.current.appName,
                     fontSize: AppDimens.size_36,
                     color: AppColors.baseColor,

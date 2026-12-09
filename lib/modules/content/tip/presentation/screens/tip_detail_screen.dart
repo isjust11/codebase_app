@@ -160,7 +160,7 @@ class _TipDetailScreenState extends State<TipDetailScreen> {
         children: [
           CircularProgressIndicator(color: AppColors.primaryBlue),
           SizedBox(height: 16.sw),
-          CustomTextLabel(
+          BaseTextLabel(
             AppLocalizations.current.loading,
             fontSize: 14.sw,
             color: AppColors.textMediumGrey,
@@ -177,7 +177,7 @@ class _TipDetailScreenState extends State<TipDetailScreen> {
         children: [
           Icon(Icons.error_outline, size: 48.sw, color: AppColors.errorRed),
           SizedBox(height: 16.sw),
-          CustomTextLabel(
+          BaseTextLabel(
             message,
             fontSize: 14.sw,
             color: AppColors.textDark,
@@ -188,7 +188,7 @@ class _TipDetailScreenState extends State<TipDetailScreen> {
             onPressed: () {
               context.read<TipBloc>().add(LoadTipDetail(widget.tipId));
             },
-            child: CustomTextLabel(
+            child: BaseTextLabel(
               AppLocalizations.current.retry,
               color: AppColors.white,
             ),
@@ -209,7 +209,7 @@ class _TipDetailScreenState extends State<TipDetailScreen> {
             color: AppColors.textMediumGrey,
           ),
           SizedBox(height: 16.sw),
-          CustomTextLabel(
+          BaseTextLabel(
             AppLocalizations.current.noTipsFound,
             fontSize: 16.sw,
             color: AppColors.textDark,
@@ -275,7 +275,7 @@ class _TipDetailScreenState extends State<TipDetailScreen> {
   }
 
   Widget _buildTitle(TipModel tip) {
-    return CustomTextLabel(
+    return BaseTextLabel(
       tip.title ?? '',
       fontSize: 16.sw,
       fontWeight: FontWeight.bold,
@@ -319,7 +319,7 @@ class _TipDetailScreenState extends State<TipDetailScreen> {
       children: [
         Icon(icon, size: 16.sw, color: color),
         SizedBox(width: 4.sw),
-        CustomTextLabel(text, fontSize: 12.sw, color: color),
+        BaseTextLabel(text, fontSize: 12.sw, color: color),
       ],
     );
   }
@@ -335,7 +335,7 @@ class _TipDetailScreenState extends State<TipDetailScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        CustomTextLabel(
+        BaseTextLabel(
           'Tags',
           fontSize: 16.sw,
           fontWeight: FontWeight.bold,
@@ -359,7 +359,7 @@ class _TipDetailScreenState extends State<TipDetailScreen> {
         borderRadius: BorderRadius.circular(16.sw),
         border: Border.all(color: AppColors.primaryBlue.withValues(alpha: 0.3)),
       ),
-      child: CustomTextLabel(
+      child: BaseTextLabel(
         tag,
         fontSize: 12.sw,
         color: AppColors.primaryBlue,
@@ -372,7 +372,7 @@ class _TipDetailScreenState extends State<TipDetailScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        CustomTextLabel(
+        BaseTextLabel(
           'Mẹo liên quan',
           fontSize: 18.sw,
           fontWeight: FontWeight.bold,
@@ -452,7 +452,7 @@ class _TipDetailScreenState extends State<TipDetailScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    CustomTextLabel(
+                    BaseTextLabel(
                       tip.title ?? '',
                       fontSize: 12.sw,
                       fontWeight: FontWeight.bold,
@@ -460,7 +460,7 @@ class _TipDetailScreenState extends State<TipDetailScreen> {
                       maxLines: 2,
                     ),
                     SizedBox(height: 4.sw),
-                    CustomTextLabel(
+                    BaseTextLabel(
                       tip.summary ?? '',
                       fontSize: 10.sw,
                       color: AppColors.textMediumGrey,
@@ -475,7 +475,7 @@ class _TipDetailScreenState extends State<TipDetailScreen> {
                           color: AppColors.textMediumGrey,
                         ),
                         SizedBox(width: 4.sw),
-                        CustomTextLabel(
+                        BaseTextLabel(
                           tip.estimatedTime ?? '5 phút',
                           fontSize: 10.sw,
                           color: AppColors.textMediumGrey,
@@ -500,7 +500,7 @@ class _TipDetailScreenState extends State<TipDetailScreen> {
           children: [
             Icon(Icons.error_outline, size: 24.sw, color: AppColors.errorRed),
             SizedBox(height: 8.sw),
-            CustomTextLabel(
+            BaseTextLabel(
               message,
               fontSize: 12.sw,
               color: AppColors.textMediumGrey,
@@ -516,7 +516,7 @@ class _TipDetailScreenState extends State<TipDetailScreen> {
     return Center(
       child: Padding(
         padding: EdgeInsets.all(20.sw),
-        child: CustomTextLabel(
+        child: BaseTextLabel(
           'Không có mẹo liên quan',
           fontSize: 12.sw,
           color: AppColors.textMediumGrey,

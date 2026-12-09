@@ -118,11 +118,13 @@ class _BaseScreenState extends State<BaseScreen> {
       body: GestureDetector(
         behavior: HitTestBehavior.translucent,
         onTap: () => FocusScope.of(context).unfocus(),
+        // StackFit.expand: login/auth pass messageNotify: SizedBox.shrink()
+        // as a non-positioned child; without expand the stack collapses to 0.
         child: Stack(
+          fit: StackFit.expand,
           children: [
-            Positioned.fill(child: widget.body ?? const SizedBox.shrink()),
-            if (widget.stateWidget != null)
-              Positioned.fill(child: widget.stateWidget!),
+            widget.body ?? const SizedBox.shrink(),
+            if (widget.stateWidget != null) widget.stateWidget!,
             if (widget.messageNotify != null) widget.messageNotify!,
           ],
         ),
@@ -163,7 +165,7 @@ class _BaseScreenState extends State<BaseScreen> {
     final Widget? customTitle = widget.title is Widget
         ? widget.title as Widget
         : (widget.colorTitle != null
-              ? CustomTextLabel(
+              ? BaseTextLabel(
                   widget.title?.toString(),
                   maxLines: 2,
                   fontWeight: FontWeight.w700,

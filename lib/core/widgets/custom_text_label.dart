@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:codebase_app/core/theme/resources.dart';
 import 'package:codebase_app/core/utils/common.dart';
 
-class CustomTextLabel extends StatelessWidget {
+class BaseTextLabel extends StatelessWidget {
   final dynamic title;
   final double? fontSize;
   final FontWeight fontWeight;
@@ -14,7 +14,7 @@ class CustomTextLabel extends StatelessWidget {
   final String? fontFamily;
   final bool isRequired;
 
-  const CustomTextLabel(
+  const BaseTextLabel(
     this.title, {
     super.key,
     this.fontSize,
@@ -82,7 +82,7 @@ class CustomTextLabel extends StatelessWidget {
   }) {
     return Container(
       padding: EdgeInsets.only(bottom: 5),
-      child: CustomTextLabel(
+      child: BaseTextLabel(
         title,
         color: titleColor ?? AppColors.colorTitle,
         fontSize: 14,
@@ -119,7 +119,7 @@ class ErrorTextWidget extends StatelessWidget {
           ),
           SizedBox(width: 2),
           Expanded(
-            child: CustomTextLabel(
+            child: BaseTextLabel(
               errorText,
               color: errorTextColor ?? Colors.red,
               fontSize: 14,
